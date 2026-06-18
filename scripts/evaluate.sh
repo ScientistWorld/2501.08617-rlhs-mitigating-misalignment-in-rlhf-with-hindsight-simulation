@@ -30,12 +30,22 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  paths=(
+  default_paths=(
     checkpoints/baseline/optimistic/predictions.jsonl
     checkpoints/rlhs_dpo/immediate/predictions.jsonl
     checkpoints/rlhs_dpo/hindsight/predictions.jsonl
     checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl
   )
+  paths=()
+  for path in "${default_paths[@]}"; do
+    if [ -e "$path" ]; then
+      paths+=("$path")
+    fi
+  done
+  if [ "${#paths[@]}" -eq 0 ]; then
+    echo "No prediction files found. Run scripts/reproduce.sh first, or pass prediction JSONL paths." >&2
+    exit 1
+  fi
 else
   paths=("$@")
 fi

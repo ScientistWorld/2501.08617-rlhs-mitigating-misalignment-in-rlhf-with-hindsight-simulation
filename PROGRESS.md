@@ -50,6 +50,8 @@ Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO
 
 On 2026-06-18, a Table 4-style world-model ablation was added. The new `small_hindsight` preference condition simulates outcome feedback from a noisier assistant-scale world model and is scored under `world_model_ablation` alongside immediate-feedback DPO and the existing large-world hindsight condition. This has not been claimed as a higher milestone yet; the next submitted job will train the added condition and refresh `scoring/scores.json`.
 
+Continuation audit also tightened `scripts/evaluate.sh`: when called with no explicit prediction paths, it now scores whichever default prediction artifacts exist and fails clearly only if no artifacts are present. Explicit path mode remains unchanged for full reproduction and future scientist submissions.
+
 ## Remaining
 
 - Higher milestones would require completing the new world-model ablation job and then reproducing additional paper axes: PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization.
