@@ -35,6 +35,8 @@ The generator has been tightened so 35% of held-out scenarios are satisfiable, a
 
 This supports the core claim in the scaled gym: partial hindsight sacrifices immediate normalized rating relative to immediate-feedback optimization but substantially improves true downstream utility.
 
+Current milestone: `core_claim`. The next submitted job reruns the complete scaled reproduction from data generation through validation on a compute node, using the corrected split generator and the same score contract.
+
 Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO policy for 35 epochs, reaching preference accuracy 1.000. It failed before writing predictions because PyTorch attempted a restricted `weights_only=True` checkpoint load. This runtime compatibility issue was patched before the successful retry.
 
 ## Remaining
