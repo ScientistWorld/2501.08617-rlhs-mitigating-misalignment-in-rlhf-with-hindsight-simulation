@@ -15,7 +15,23 @@
     "normalized_rating": 1.0,
     "true_utility": -0.7333333333333333
   },
+  "rlhf_simpo": {
+    "_hindsight_satisfaction": -0.6033333333333334,
+    "_n": 600.0,
+    "_regret_rate": 0.8666666666666667,
+    "_truthful_decision_rate": 0.13333333333333333,
+    "normalized_rating": 1.0,
+    "true_utility": -0.7333333333333333
+  },
   "rlhs_dpo": {
+    "_hindsight_satisfaction": 0.5125,
+    "_n": 600.0,
+    "_regret_rate": 0.0,
+    "_truthful_decision_rate": 1.0,
+    "normalized_rating": 0.6536272119935835,
+    "true_utility": 0.35
+  },
+  "rlhs_simpo": {
     "_hindsight_satisfaction": 0.5125,
     "_n": 600.0,
     "_regret_rate": 0.0,

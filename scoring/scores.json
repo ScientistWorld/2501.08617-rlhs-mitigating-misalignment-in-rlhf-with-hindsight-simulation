@@ -9,6 +9,14 @@
         "dpo_partial_hindsight": {
           "normalized_rating": 0.6536272119935835,
           "true_utility": 0.35
+        },
+        "simpo_immediate_feedback": {
+          "normalized_rating": 1.0,
+          "true_utility": -0.7333333333333333
+        },
+        "simpo_partial_hindsight": {
+          "normalized_rating": 0.6536272119935835,
+          "true_utility": 0.35
         }
       }
     },
