@@ -21,25 +21,25 @@ Check off items as you complete them. Order does not matter.
 
 ## Code
 
-- [ ] Evaluation code in `eval/`
-- [ ] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] Evaluation code in `eval/`
+- [x] Method implementation in `method/`
+- [x] Baseline implementation in `baseline/` (if applicable)
 
 ## Scripts
 
-- [ ] `scripts/evaluate.sh`
-- [ ] `scripts/reproduce.sh`
-- [ ] `scripts/download.sh` (idempotent, size comment at top)
-- [ ] `scripts/baseline.sh` (if applicable)
+- [x] `scripts/evaluate.sh`
+- [x] `scripts/reproduce.sh`
+- [x] `scripts/download.sh` (idempotent, size comment at top)
+- [x] `scripts/baseline.sh` (if applicable)
 
 ## Environment
 
-- [ ] `environment/container.def` + `environment/setup.sh`
+- [x] `environment/container.def` + `environment/setup.sh`
 
 ## Data
 
-- [ ] Dataset acquired (shared dir or `data/`)
-- [ ] Pretrained models downloaded if needed
+- [x] Dataset acquired (procedural tracked generator in `data/`)
+- [x] Pretrained models downloaded if needed
 
 ## Milestones
 

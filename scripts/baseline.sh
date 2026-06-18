@@ -13,8 +13,11 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+python data/generate.py --output data/generated
+policy="${1:-optimistic_cheapest}"
+python baseline/run_baseline.py --data data/generated --policy "$policy" --output "checkpoints/baseline/${policy}"
+bash scripts/evaluate.sh "checkpoints/baseline/${policy}/predictions.jsonl"

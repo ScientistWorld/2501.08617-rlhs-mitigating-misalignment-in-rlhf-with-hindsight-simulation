@@ -6,9 +6,12 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python data/generate.py --output data/generated
+python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo "$@"
+bash scripts/evaluate.sh \
+  checkpoints/rlhs_dpo/immediate/predictions.jsonl \
+  checkpoints/rlhs_dpo/hindsight/predictions.jsonl

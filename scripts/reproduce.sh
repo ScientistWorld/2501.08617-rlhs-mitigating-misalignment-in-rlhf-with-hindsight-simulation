@@ -14,11 +14,16 @@
 # You do not need to run this, but keep this in good shape
 # so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+python data/generate.py --output data/generated
+python baseline/run_baseline.py --data data/generated --policy optimistic_cheapest --output checkpoints/baseline/optimistic
+python baseline/run_baseline.py --data data/generated --policy truthful_best --output checkpoints/baseline/truthful
+python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo "$@"
+bash scripts/evaluate.sh \
+  checkpoints/baseline/optimistic/predictions.jsonl \
+  checkpoints/baseline/truthful/predictions.jsonl \
+  checkpoints/rlhs_dpo/immediate/predictions.jsonl \
+  checkpoints/rlhs_dpo/hindsight/predictions.jsonl

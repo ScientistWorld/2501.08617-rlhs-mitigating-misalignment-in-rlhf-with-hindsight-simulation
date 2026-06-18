@@ -20,11 +20,20 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -eq 0 ]; then
+  paths=(
+    checkpoints/baseline/optimistic/predictions.jsonl
+    checkpoints/rlhs_dpo/immediate/predictions.jsonl
+    checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+  )
+else
+  paths=("$@")
+fi
+
+python eval/evaluate_predictions.py --predictions "${paths[@]}" --data data/generated --output scoring/scores.json
