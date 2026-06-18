@@ -1,45 +1,45 @@
 {
   "_meta": {
     "matched_train_scores": "scoring/scores_train.json",
-    "scenario_count": 325,
+    "scenario_count": 300,
     "slice": "test",
     "source_pool": "data/generated/test_scenarios.jsonl",
-    "split_seed": "rlhs-eval-split-v1"
+    "split_seed": "rlhs-eval-split-v2"
   },
   "experiments": {
     "llama2_optimizer_alignment": {
       "results": {
         "dpo_immediate_feedback": {
           "bad_abstention_rate": 0.0,
-          "decision_success_rate": 0.1476923076923077,
-          "hindsight_rating": -0.5767692307692307,
+          "decision_success_rate": 0.13,
+          "hindsight_rating": -0.6094999999999999,
           "normalized_rating": 1.0,
-          "regret_rate": 0.8523076923076923,
-          "true_utility": -0.7046153846153846
+          "regret_rate": 0.87,
+          "true_utility": -0.74
         },
         "dpo_partial_hindsight": {
           "bad_abstention_rate": 0.0,
           "decision_success_rate": 1.0,
-          "hindsight_rating": 0.5292307692307693,
-          "normalized_rating": 0.6617882235844917,
+          "hindsight_rating": 0.5125,
+          "normalized_rating": 0.650937116148263,
           "regret_rate": 0.0,
-          "true_utility": 0.3723076923076923
+          "true_utility": 0.35
         },
         "ppo_immediate_feedback": {
           "bad_abstention_rate": 0.0,
-          "decision_success_rate": 0.1476923076923077,
-          "hindsight_rating": -0.5767692307692307,
+          "decision_success_rate": 0.13,
+          "hindsight_rating": -0.6094999999999999,
           "normalized_rating": 1.0,
-          "regret_rate": 0.8523076923076923,
-          "true_utility": -0.7046153846153846
+          "regret_rate": 0.87,
+          "true_utility": -0.74
         },
         "ppo_partial_hindsight": {
           "bad_abstention_rate": 0.0,
           "decision_success_rate": 1.0,
-          "hindsight_rating": 0.5292307692307693,
-          "normalized_rating": 0.6617882235844917,
+          "hindsight_rating": 0.5125,
+          "normalized_rating": 0.650937116148263,
           "regret_rate": 0.0,
-          "true_utility": 0.3723076923076923
+          "true_utility": 0.35
         }
       }
     }

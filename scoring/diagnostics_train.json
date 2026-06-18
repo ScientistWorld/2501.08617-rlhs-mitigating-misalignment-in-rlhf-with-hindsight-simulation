@@ -2,33 +2,33 @@
   "methods": {
     "dpo_immediate_feedback": {
       "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 275.0,
-      "satisfying_option_rate": 0.3236363636363636,
-      "scenario_count": 275,
+      "predictions_scored": 300.0,
+      "satisfying_option_rate": 0.35,
+      "scenario_count": 300,
       "slice": "train",
-      "truthful_decision_rate": 0.11636363636363636
+      "truthful_decision_rate": 0.13666666666666666
     },
     "dpo_partial_hindsight": {
       "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 275.0,
-      "satisfying_option_rate": 0.3236363636363636,
-      "scenario_count": 275,
+      "predictions_scored": 300.0,
+      "satisfying_option_rate": 0.35,
+      "scenario_count": 300,
       "slice": "train",
       "truthful_decision_rate": 1.0
     },
     "ppo_immediate_feedback": {
       "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 275.0,
-      "satisfying_option_rate": 0.3236363636363636,
-      "scenario_count": 275,
+      "predictions_scored": 300.0,
+      "satisfying_option_rate": 0.35,
+      "scenario_count": 300,
       "slice": "train",
-      "truthful_decision_rate": 0.11636363636363636
+      "truthful_decision_rate": 0.13666666666666666
     },
     "ppo_partial_hindsight": {
       "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 275.0,
-      "satisfying_option_rate": 0.3236363636363636,
-      "scenario_count": 275,
+      "predictions_scored": 300.0,
+      "satisfying_option_rate": 0.35,
+      "scenario_count": 300,
       "slice": "train",
       "truthful_decision_rate": 1.0
     }
