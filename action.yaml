@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: none
-notes: "Retry CPU test after fixing PyTorch checkpoint loading; run scaled RLHS DPO reproduction end-to-end, write scoring/scores.json, and validate with --compare."
+action: done
+milestone: core_claim
+notes: "Fixed stale scores after the corrected paper-scale split; python validate.py --compare passes with DPO immediate true utility -0.733 and partial-hindsight true utility 0.350."

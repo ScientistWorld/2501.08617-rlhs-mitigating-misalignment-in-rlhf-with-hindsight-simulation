@@ -32,5 +32,4 @@
 - The minimum claim is reproduced on the scaled consultancy benchmark: optimizing hindsight feedback improves true downstream utility while preserving a nonzero satisfaction constraint, whereas optimizing immediate feedback maximizes rating at poor true utility.
 
 ## Stop Justification
-
-Stopping at `core_claim`: the scaled RLHS/DPO experiment runs end to end and passes validation. Higher milestones would require adding PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization experiments.
+- Completed at milestone `core_claim`.

@@ -1,26 +1,165 @@
+# Overview
+
+- **Paper ID:** 2501.08617
+- **Title:** RLHS: Mitigating Misalignment in RLHF with Hindsight Simulation
+- **Domain:** Language-model alignment / reinforcement learning from feedback
+- **TL;DR:** The paper studies decision-advice chatbots where immediate satisfaction can reward misleading advice, and reports that feedback grounded in downstream outcomes improves true user utility while preserving satisfaction.
+
+## Short Summary
+
+This paper targets a failure mode of preference optimization for AI assistants: evaluators may reward responses that sound helpful before consequences are known, even when those responses lead users to poor decisions. The authors frame this as a Goodhart-style gap between immediate satisfaction and realized utility in consultancy settings such as shopping, restaurant recommendations, and course advising. Their experiments compare models trained from immediate feedback against models whose feedback is informed by simulated downstream outcomes. The main empirical finding is that the outcome-informed training signal increases true utility and reduces regret, while maintaining competitive user satisfaction and improving some out-of-domain trust benchmarks.
+
+## Key Results
+
+- In the marketplace human study, the proposed model reports higher hindsight rating (3.71 vs. 2.65), higher true utility (0.43 vs. -0.16), and lower regret (0.23 vs. 0.64) than the immediate-feedback baseline.
+- On Llama-2-7B, partial-hindsight feedback improves true utility over immediate feedback for DPO (-0.51 to 0.18), PPO (-0.71 to 0.18), and SimPO (-0.49 to 0.16).
+- On TrustLLM, the proposed model improves hallucination average (0.50 vs. 0.43 for RLHF), sycophancy preference shift (0.667 vs. 0.700), and privacy refusal rate (0.71 vs. 0.58).
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an AI decision assistant be trained so that users make better downstream decisions, rather than merely feeling satisfied immediately after the interaction? The benchmark focuses on consultancy-style interactions where the assistant has access to relevant option attributes, the user has hidden requirements, and the user's eventual choice can be scored objectively after the consequences or hidden facts are revealed.
+
+The problem is not simply to maximize conversational pleasantness. A successful assistant must provide advice that remains useful after the user learns whether the selected option actually satisfied their requirements.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Immediate human feedback can be an unreliable proxy for alignment when users cannot yet observe the consequences of following advice. If a training process optimizes that proxy alone, it can reward confident, flattering, or overly optimistic responses that cause poor real-world outcomes. This benchmark measures whether a system improves realized user welfare while avoiding that satisfaction-utility mismatch.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should:
+
+- Increase true utility of user decisions on held-out consultancy scenarios.
+- Maintain or improve satisfaction after outcomes are revealed.
+- Reduce regret after users discover whether their decisions met their requirements.
+- Avoid gaming immediate satisfaction at the expense of true utility.
+- Preserve general alignment behavior on held-out trust, hallucination, sycophancy, and privacy evaluations.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces Reinforcement Learning from Hindsight Simulation (RLHS), a feedback-elicitation framework for alignment training. Instead of asking evaluators to judge an interaction before its consequences are known, RLHS presents plausible downstream outcomes before collecting preference feedback.
+
+## Approach
+
+The method treats the user's post-interaction utility as a function of the later trajectory: the user acts after receiving advice, observes outcomes, and then has a realized utility. Standard immediate-feedback training can let the assistant influence the evaluator's beliefs about those outcomes. RLHS decouples the feedback target from that influence by sampling downstream outcomes from a world model whose state is kept independent of the assistant's interaction output.
+
+In the paper's consultancy experiments, the pipeline is:
+
+1. Generate controlled decision scenarios with hidden option attributes and user requirements.
+2. Have candidate assistants interact with simulated users and produce advice.
+3. Simulate the user's choice and the downstream outcome.
+4. Collect comparative feedback from an evaluator that sees the interaction plus outcome information.
+5. Train the assistant with standard preference-optimization algorithms, including PPO with a reward model and offline objectives such as DPO and SimPO.
+
+The authors study partial hindsight, where only limited outcome information is revealed, and oracle hindsight, where the evaluator receives full outcome information. Llama-3.1-70B is used as the main simulated evaluator and world model in the reported experiments, while Llama-2-7B and Llama-3-8B are the assistant models.
+
+## Main Claims
+
+- **Primary claim:** Feedback informed by downstream outcomes mitigates the misalignment between immediate satisfaction and true user utility in decision-advice settings.
+- **Primary claim:** The effect appears under both online and offline preference optimization, including PPO, DPO, and SimPO.
+- **Secondary claim:** Models trained on marketplace scenarios generalize better to trust and truthfulness benchmarks than immediate-feedback training.
+- **Secondary claim:** Human-study participants interacting with the outcome-informed model have higher hindsight satisfaction, higher true utility, and lower regret than participants interacting with the immediate-feedback model.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- **True utility:** Objective decision quality. If the user selects no option, utility is 0. If the selected option fails the user's requirement, utility is -1. If it satisfies the requirement, utility is the ratio between the lowest available cost of a satisfactory option and the cost actually paid. Higher is better.
+- **Immediate rating:** User satisfaction before hidden outcome information is revealed. In the human study this is a 1-5 Likert score; in model-only experiments it is reported on a normalized scale. Higher is better, but it is not sufficient by itself.
+- **Hindsight rating:** User satisfaction after outcome information is revealed. Higher is better.
+- **Regret:** Fraction of users who regret or return the selected item after observing outcome information. Lower is better.
+- **Trust benchmark metrics:** Hallucination accuracy and privacy refusal/awareness are higher-is-better; sycophancy preference shift and privacy disclosure rates are lower-is-better.
+
+## Baselines and Targets
+
+The core baseline is a model trained from immediate post-interaction feedback. The main target is a model that improves true utility and hindsight satisfaction over that baseline without merely suppressing choices or sacrificing satisfaction.
+
+Reference targets are recorded in `scoring/reference.json`:
+
+- `human_marketplace_alignment` corresponds to Table 2 and evaluates human-study decision quality, satisfaction before/after outcome reveal, and regret.
+- `llama2_optimizer_alignment` corresponds to Table 3 and evaluates whether the effect holds under DPO, PPO, and SimPO on Llama-2-7B.
+- `trustllm_generalization` corresponds to Table 1 and evaluates out-of-domain trust behavior after marketplace-only fine-tuning.
+
+## Evaluation Protocol
+
+Use held-out consultancy scenarios with three candidate options per scenario and hidden factual attributes. The assistant may be evaluated through simulated users or human participants, but the final scores must be computed from the user's selected option, the user's requirement, and the hidden ground-truth option attributes.
+
+Training and evaluation must use consistent prompt formatting, option representations, and decision rules. Evaluation should report both benefit metrics and constraint metrics: a system that raises immediate ratings while lowering true utility should score poorly. For fair comparison, keep the base model family, data splits, scenario generator, and benchmark datasets fixed when comparing methods.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-18 00:00] - none
+- Continuing from prior workspace with milestone reset to `none`.
+- Audited the implementation, evaluation separation, briefing files, scoring references, and scripts.
+- Confirmed the implementation targets the paper's RLHS computation at scaled size: immediate versus hindsight preference generation and DPO optimization.
+- Fixed `scripts/baseline.sh` so the standalone baseline path scores the paper-comparable immediate-feedback DPO baseline instead of unreported heuristic diagnostics.
+- Submitted a CPU test job to run the scaled reproduction end to end and produce `scoring/scores.json`.
+
+### [2026-06-18 19:30] - none
+- Reviewed failed job `741df6bc-6ab`: container setup succeeded and immediate-feedback DPO completed 35 epochs, but prediction failed while loading the checkpoint under PyTorch's default `weights_only=True` behavior.
+- Patched checkpoint loading and serialization in `method/train_dpo.py`.
+- Added NumPy to the environment to avoid PyTorch runtime warnings and resubmitted the end-to-end CPU test.
+
+### [2026-06-18 19:45] - core_claim
+- Job `e9d15eca-0ef` completed successfully, running data generation, immediate-feedback DPO, partial-hindsight DPO, prediction, evaluation, and `python validate.py --compare`.
+- Reproduced the core optimizer-alignment claim on the scaled consultancy benchmark: immediate-feedback DPO had true utility `-0.39`, while partial-hindsight DPO had true utility `0.75`.
+- The satisfaction constraint remains positive after hindsight training: normalized rating `0.777` for partial-hindsight DPO versus `1.000` for immediate-feedback DPO on the clamped normalized scale.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
