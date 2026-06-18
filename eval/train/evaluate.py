@@ -61,6 +61,20 @@ def experiment_for_result(result_key: str) -> str:
     return RESULT_EXPERIMENTS.get(result_key, DEFAULT_EXPERIMENT_NAME)
 
 
+def load_required_results(path: Path | None) -> dict[str, set[str]] | None:
+    if path is None or not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as f:
+        scores = json.load(f)
+    required: dict[str, set[str]] = {}
+    for exp_name, exp in scores.get("experiments", {}).items():
+        results = exp.get("results", {})
+        keys = {key for key in results if not key.startswith("_")}
+        if keys:
+            required[exp_name] = keys
+    return required
+
+
 def split_ids(scenarios: list[object]) -> set[int]:
     buckets: dict[tuple[object, ...], list[object]] = {}
     for scenario in scenarios:
@@ -159,11 +173,13 @@ def main() -> None:
     parser.add_argument("--predictions", nargs="+", type=Path, required=True)
     parser.add_argument("--data", type=Path, default=Path("data/generated"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_train.json"))
+    parser.add_argument("--require-results-from", type=Path)
     args = parser.parse_args()
 
     all_scenarios = load_scenarios(args.data / "test_scenarios.jsonl")
     ids = split_ids(all_scenarios)
     scenarios = {s.scenario_id: s for s in all_scenarios if s.scenario_id in ids}
+    required_results = load_required_results(args.require_results_from)
     grouped: dict[str, list[dict]] = {}
     diagnostics: dict[str, dict] = {}
 
@@ -173,7 +189,24 @@ def main() -> None:
             if scenario_id not in scenarios:
                 continue
             result_key = stable_result_key(str(row["method"]))
+            exp_name = experiment_for_result(result_key)
+            if required_results is not None and result_key not in required_results.get(exp_name, set()):
+                continue
             grouped.setdefault(result_key, []).append(row)
+
+    if required_results is not None:
+        grouped_by_experiment: dict[str, set[str]] = {}
+        for result_key in grouped:
+            grouped_by_experiment.setdefault(experiment_for_result(result_key), set()).add(result_key)
+        missing = []
+        for exp_name, required_keys in sorted(required_results.items()):
+            for result_key in sorted(required_keys - grouped_by_experiment.get(exp_name, set())):
+                missing.append(f"{exp_name}/{result_key}")
+        if missing:
+            raise ValueError(
+                "Train slice is missing predictions for required result keys: "
+                + ", ".join(missing)
+            )
 
     scores = {
         "_meta": {
@@ -181,6 +214,7 @@ def main() -> None:
             "split_seed": SPLIT_SEED,
             "scenario_count": len(scenarios),
             "source_pool": "data/generated/test_scenarios.jsonl",
+            "matched_scores": str(args.require_results_from) if required_results is not None else None,
         },
         "experiments": {},
     }

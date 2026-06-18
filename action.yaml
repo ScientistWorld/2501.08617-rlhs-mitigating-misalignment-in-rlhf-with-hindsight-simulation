@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over /home/user/checkpoints to produce split scores."
+notes: "Rerun split scoring after filtering train results to the validated result keys in scoring/scores.json."

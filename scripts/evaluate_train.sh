@@ -39,4 +39,9 @@ if [ "${#paths[@]}" -eq 0 ]; then
   exit 1
 fi
 
-python eval/train/evaluate.py --predictions "${paths[@]}" --data data/generated --output scoring/scores_train.json
+extra_args=()
+if [ -f scoring/scores.json ]; then
+  extra_args=(--require-results-from scoring/scores.json)
+fi
+
+python eval/train/evaluate.py --predictions "${paths[@]}" --data data/generated --output scoring/scores_train.json "${extra_args[@]}"
