@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Digest-checked rerun cdbbb78b-770 completed successfully. Core RLHS-vs-immediate DPO claim is reproduced at reduced scale and validate.py --compare passes."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
