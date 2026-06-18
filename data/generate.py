@@ -13,8 +13,9 @@ def main() -> None:
     parser.add_argument("--train-n", type=int, default=2500)
     parser.add_argument("--test-n", type=int, default=600)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--force", action="store_true", help="Overwrite existing generated split files")
     args = parser.parse_args()
-    ensure_dataset(args.output, args.train_n, args.test_n, args.seed)
+    ensure_dataset(args.output, args.train_n, args.test_n, args.seed, force=args.force)
 
 
 if __name__ == "__main__":

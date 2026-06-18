@@ -18,7 +18,7 @@ set -euo pipefail
 
 cd /home/user
 
-python data/generate.py --output data/generated
+python data/generate.py --output data/generated --force
 python baseline/run_baseline.py --data data/generated --policy optimistic_cheapest --output checkpoints/baseline/optimistic
 python baseline/run_baseline.py --data data/generated --policy truthful_best --output checkpoints/baseline/truthful
 python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo "$@"

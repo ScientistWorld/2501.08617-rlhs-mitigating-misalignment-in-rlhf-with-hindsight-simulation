@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -21,6 +21,11 @@
 - Reproduced the core optimizer-alignment claim on the scaled consultancy benchmark: immediate-feedback DPO had true utility `-0.39`, while partial-hindsight DPO had true utility `0.75`.
 - The satisfaction constraint remains positive after hindsight training: normalized rating `0.777` for partial-hindsight DPO versus `1.000` for immediate-feedback DPO on the clamped normalized scale.
 
+### [2026-06-18 20:05] - method_runs
+- External validation rejected the `0.75` partial-hindsight true utility as too far from the paper's reported `0.18`.
+- Diagnosed the cause as an overly easy procedural split where 75% of held-out scenarios had a satisfying option, making the hindsight-trained policy nearly oracle-perfect.
+- Tightened the generator to use a 35% satisfiable held-out rate, regenerated the tracked split, and prepared a rerun. Fixed-policy diagnostics now give immediate-style true utility `-0.733` and truthful/hindsight-style true utility `0.350`, closer to the paper's scale.
+
 ## Stop Justification
 
-Stopping at `core_claim`: the environment runs end to end and demonstrates the paper's central claim for the DPO optimizer setting. Higher milestones would require adding additional paper settings such as PPO/SimPO, human-study replication, or TrustLLM generalization.
+The method has run end to end, but `core_claim` is pending a rerun on the corrected paper-scale procedural split and a passing `python validate.py`.

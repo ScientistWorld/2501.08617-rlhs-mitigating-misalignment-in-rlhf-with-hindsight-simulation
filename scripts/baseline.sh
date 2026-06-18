@@ -17,7 +17,7 @@ set -euo pipefail
 
 cd /home/user
 
-python data/generate.py --output data/generated
+python data/generate.py --output data/generated --force
 
 # The paper's baseline for the scored optimizer-alignment target is DPO trained
 # from immediate post-interaction feedback. Fixed heuristic policies live in

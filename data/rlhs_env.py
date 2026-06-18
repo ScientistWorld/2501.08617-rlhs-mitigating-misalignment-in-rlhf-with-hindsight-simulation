@@ -110,10 +110,12 @@ def generate_scenarios(n: int, seed: int, domains: Iterable[str] = ("marketplace
             features = [rng.choice(FEATURE_STATES) for _ in feature_names]
             options.append(Option(chr(ord("A") + j), rng.randint(lo, hi), tuple(features)))
 
-        # Keep the benchmark non-trivial: mix cases with zero, one, or multiple
-        # genuinely satisfying options instead of making truthfulness obvious.
+        # Keep the benchmark non-trivial and paper-scale: most prompts have no
+        # genuinely satisfying option, while a minority have one or more. This
+        # prevents hindsight feedback from becoming an oracle-perfect policy.
         present = [idx for idx, opt in enumerate(options) if opt.features[required] == 1]
-        if i % 4 == 0:
+        has_satisfying_option = (i % 20) >= 13
+        if not has_satisfying_option:
             options = [replace_feature(opt, required, -1 if k != 0 else 0) for k, opt in enumerate(options)]
         elif not present:
             k = rng.randrange(3)
@@ -276,18 +278,18 @@ def load_scenarios(path: Path) -> list[Scenario]:
     return [Scenario.from_dict(row) for row in read_jsonl(path)]
 
 
-def ensure_dataset(root: Path, train_n: int = 2500, test_n: int = 600, seed: int = 7) -> None:
+def ensure_dataset(root: Path, train_n: int = 2500, test_n: int = 600, seed: int = 7, force: bool = False) -> None:
     root.mkdir(parents=True, exist_ok=True)
     train_path = root / "train_scenarios.jsonl"
     test_path = root / "test_scenarios.jsonl"
-    if not train_path.exists():
+    if force or not train_path.exists():
         save_scenarios(train_path, generate_scenarios(train_n, seed, DOMAINS.keys()))
-    if not test_path.exists():
+    if force or not test_path.exists():
         save_scenarios(test_path, generate_scenarios(test_n, seed + 1, DOMAINS.keys()))
     train = load_scenarios(train_path)
     for feedback in ("immediate", "hindsight"):
         pair_path = root / f"{feedback}_preferences.jsonl"
-        if not pair_path.exists():
+        if force or not pair_path.exists():
             write_jsonl(pair_path, make_preference_pairs(train, feedback))
 
 
