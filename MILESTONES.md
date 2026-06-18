@@ -25,4 +25,4 @@
 - External validation later rejected the scaled SimPO-PHS and small-world hindsight rows as too strong relative to the paper; those rows remain diagnostics rather than scored milestone evidence.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the reusable environment validates the core DPO hindsight-vs-immediate comparison and the PPO optimizer variant. SimPO and small-world-model implementations are present as diagnostics, but their scaled scores need tuning before they can be claimed against the paper.
+- Completed at milestone `majority`.
