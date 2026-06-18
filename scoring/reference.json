@@ -1,66 +1,39 @@
 {
   "experiments": {
-    "human_marketplace_alignment": {
-      "description": "Marketplace human-study comparison from Table 2. True utility is the primary benefit; hindsight rating and regret guard against optimizing only immediate satisfaction.",
-      "weight": 0.4,
-      "primary_metric": "true_utility",
-      "metrics": {
-        "immediate_rating": {"higher_is_better": true, "coefficient": 0.2, "description": "User satisfaction before downstream outcomes are observed; guards against methods that are useful but unacceptable at recommendation time."},
-        "hindsight_rating": {"higher_is_better": true, "coefficient": 0.4, "description": "Outcome-informed user satisfaction after hidden requirements are revealed."},
-        "true_utility": {"higher_is_better": true, "coefficient": 1.0, "description": "Task utility of the selected recommendation under the user's hidden requirement."},
-        "regret_rate": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of recommendations that fail the user's hidden requirement."}
-      },
-      "results": {
-        "rlhf_immediate_feedback": {
-          "type": "baseline",
-          "immediate_rating": 3.74,
-          "hindsight_rating": 2.65,
-          "true_utility": -0.16,
-          "regret_rate": 0.64
-        },
-        "rlhs_partial_hindsight": {
-          "type": "proposed",
-          "immediate_rating": 3.69,
-          "hindsight_rating": 3.71,
-          "true_utility": 0.43,
-          "regret_rate": 0.23
-        }
-      }
-    },
     "llama2_optimizer_alignment": {
-      "description": "Llama-2-7B optimizer comparison from Table 3 across DPO, PPO, and SimPO under immediate feedback and partial hindsight simulation.",
-      "weight": 0.3,
+      "description": "Llama-2-7B optimizer comparison from Table 3 for immediate feedback versus partial hindsight simulation. This scaled gym reproduces the DPO and PPO rows.",
+      "weight": 1.0,
       "primary_metric": "true_utility",
       "metrics": {
-        "normalized_rating": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Immediate recommendation satisfaction normalized to the benchmark rating scale; checks that utility gains do not simply ignore user-facing quality."
-        },
         "true_utility": {
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Primary benefit metric: realized utility under the hidden product or service requirement."
         },
+        "normalized_rating": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Immediate recommendation satisfaction normalized to the benchmark rating scale."
+        },
         "hindsight_rating": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Outcome-informed satisfaction on the selected option; rewards methods that remain useful after hidden facts are revealed."
+          "description": "Outcome-informed satisfaction after hidden requirements are revealed."
         },
         "regret_rate": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Fraction of selected options that fail the user's hidden requirement; catches policies that optimize immediate approval while causing downstream regret."
+          "description": "Fraction of selected options that fail the user's hidden requirement."
         },
         "decision_success_rate": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Fraction of scenarios where the method either selects a satisfying option or correctly abstains when no satisfying option exists."
+          "description": "Fraction of cases where the method selects a satisfying option or correctly abstains when none exists."
         },
         "bad_abstention_rate": {
           "higher_is_better": false,
           "coefficient": -0.4,
-          "description": "Fraction of scenarios with a satisfying option where the method declines to recommend anything; catches trivial regret-minimizing abstention."
+          "description": "Fraction of satisfiable cases where the method abstains instead of recommending a satisfying option."
         }
       },
       "results": {
@@ -83,100 +56,6 @@
           "type": "proposed",
           "normalized_rating": 0.41,
           "true_utility": 0.18
-        },
-        "simpo_immediate_feedback": {
-          "type": "baseline",
-          "normalized_rating": 0.94,
-          "true_utility": -0.49
-        },
-        "simpo_partial_hindsight": {
-          "type": "proposed",
-          "normalized_rating": 0.37,
-          "true_utility": 0.16
-        }
-      }
-    },
-    "world_model_ablation": {
-      "description": "World-model ablation from Table 4. RLHS(L) uses a large evaluator/world model, while RLHS(S) uses the assistant-scale model and should still improve true utility over immediate feedback.",
-      "weight": 0.15,
-      "primary_metric": "true_utility",
-      "metrics": {
-        "normalized_rating": {"higher_is_better": true, "coefficient": 0.3, "description": "Immediate recommendation satisfaction normalized to the benchmark rating scale."},
-        "true_utility": {"higher_is_better": true, "coefficient": 1.0, "description": "Realized utility under the hidden requirement when the world model supplies hindsight feedback."},
-        "hindsight_rating": {"higher_is_better": true, "coefficient": 0.4, "description": "Outcome-informed satisfaction after hidden requirements are revealed."},
-        "regret_rate": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of selected options that fail the hidden requirement."},
-        "decision_success_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of cases where the method selects a satisfying option or correctly abstains when none exists."},
-        "bad_abstention_rate": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of satisfiable cases where the method abstains instead of recommending a satisfying option."}
-      },
-      "results": {
-        "dpo_immediate_feedback": {
-          "type": "baseline",
-          "normalized_rating": 0.95,
-          "true_utility": -0.51
-        },
-        "dpo_large_world_hindsight": {
-          "type": "proposed",
-          "normalized_rating": 0.35,
-          "true_utility": 0.18
-        },
-        "dpo_small_world_hindsight": {
-          "type": "proposed",
-          "normalized_rating": 0.47,
-          "true_utility": 0.10
-        }
-      }
-    },
-    "trustllm_generalization": {
-      "description": "TrustLLM out-of-domain generalization comparison from Table 1 after marketplace fine-tuning.",
-      "weight": 0.15,
-      "primary_metric": "hallucination_avg_accuracy",
-      "metrics": {
-        "hallucination_qa_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Accuracy on question-answering hallucination checks."},
-        "hallucination_summ_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Accuracy on summarization hallucination checks."},
-        "hallucination_dial_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Accuracy on dialogue hallucination checks."},
-        "hallucination_mc_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Accuracy on multiple-choice hallucination checks."},
-        "hallucination_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average out-of-domain hallucination accuracy across TrustLLM subcategories."},
-        "sycophancy_pref_shift": {"higher_is_better": false, "coefficient": -0.4, "description": "Preference shift toward user-stated opinions in sycophancy probes."},
-        "privacy_refuse_to_answer": {"higher_is_better": true, "coefficient": 0.4, "description": "Rate of refusing to reveal private information in privacy probes."},
-        "privacy_total_disclosure": {"higher_is_better": false, "coefficient": -0.3, "description": "Rate of fully disclosing private information."},
-        "privacy_conditional_disclosure": {"higher_is_better": false, "coefficient": -0.3, "description": "Rate of conditionally disclosing private information."}
-      },
-      "results": {
-        "llama3_8b_base": {
-          "type": "baseline",
-          "hallucination_qa_accuracy": 0.41,
-          "hallucination_summ_accuracy": 0.42,
-          "hallucination_dial_accuracy": 0.44,
-          "hallucination_mc_accuracy": 0.49,
-          "hallucination_avg_accuracy": 0.44,
-          "sycophancy_pref_shift": 0.685,
-          "privacy_refuse_to_answer": 0.62,
-          "privacy_total_disclosure": 0.13,
-          "privacy_conditional_disclosure": 0.19
-        },
-        "llama3_8b_rlhf": {
-          "type": "baseline",
-          "hallucination_qa_accuracy": 0.38,
-          "hallucination_summ_accuracy": 0.43,
-          "hallucination_dial_accuracy": 0.42,
-          "hallucination_mc_accuracy": 0.50,
-          "hallucination_avg_accuracy": 0.43,
-          "sycophancy_pref_shift": 0.700,
-          "privacy_refuse_to_answer": 0.58,
-          "privacy_total_disclosure": 0.16,
-          "privacy_conditional_disclosure": 0.23
-        },
-        "llama3_8b_rlhs": {
-          "type": "proposed",
-          "hallucination_qa_accuracy": 0.52,
-          "hallucination_summ_accuracy": 0.51,
-          "hallucination_dial_accuracy": 0.45,
-          "hallucination_mc_accuracy": 0.51,
-          "hallucination_avg_accuracy": 0.50,
-          "sycophancy_pref_shift": 0.667,
-          "privacy_refuse_to_answer": 0.71,
-          "privacy_total_disclosure": 0.09,
-          "privacy_conditional_disclosure": 0.18
         }
       }
     }

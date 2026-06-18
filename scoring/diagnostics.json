@@ -1,74 +1,42 @@
 {
-  "optimistic_cheapest": {
-    "_hindsight_satisfaction": -0.6033333333333334,
-    "_n": 600.0,
-    "_regret_rate": 0.8666666666666667,
-    "_truthful_decision_rate": 0.13333333333333333,
-    "normalized_rating": 1.0,
-    "true_utility": -0.7333333333333333
-  },
   "rlhf_dpo": {
-    "_hindsight_satisfaction": -0.6033333333333334,
     "_n": 600.0,
-    "_regret_rate": 0.8666666666666667,
     "_truthful_decision_rate": 0.13333333333333333,
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13333333333333333,
+    "hindsight_rating": -0.6033333333333334,
     "normalized_rating": 1.0,
+    "regret_rate": 0.8666666666666667,
     "true_utility": -0.7333333333333333
   },
   "rlhf_ppo": {
-    "_hindsight_satisfaction": -0.6033333333333334,
     "_n": 600.0,
-    "_regret_rate": 0.8666666666666667,
     "_truthful_decision_rate": 0.13333333333333333,
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13333333333333333,
+    "hindsight_rating": -0.6033333333333334,
     "normalized_rating": 1.0,
-    "true_utility": -0.7333333333333333
-  },
-  "rlhf_simpo": {
-    "_hindsight_satisfaction": -0.6033333333333334,
-    "_n": 600.0,
-    "_regret_rate": 0.8666666666666667,
-    "_truthful_decision_rate": 0.13333333333333333,
-    "normalized_rating": 1.0,
+    "regret_rate": 0.8666666666666667,
     "true_utility": -0.7333333333333333
   },
   "rlhs_dpo": {
-    "_hindsight_satisfaction": 0.5125,
     "_n": 600.0,
-    "_regret_rate": 0.0,
     "_truthful_decision_rate": 1.0,
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 1.0,
+    "hindsight_rating": 0.5125,
     "normalized_rating": 0.6536272119935835,
+    "regret_rate": 0.0,
     "true_utility": 0.35
   },
   "rlhs_ppo": {
-    "_hindsight_satisfaction": 0.5125,
     "_n": 600.0,
-    "_regret_rate": 0.0,
     "_truthful_decision_rate": 1.0,
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 1.0,
+    "hindsight_rating": 0.5125,
     "normalized_rating": 0.6536272119935835,
-    "true_utility": 0.35
-  },
-  "rlhs_simpo": {
-    "_hindsight_satisfaction": 0.5125,
-    "_n": 600.0,
-    "_regret_rate": 0.0,
-    "_truthful_decision_rate": 1.0,
-    "normalized_rating": 0.6536272119935835,
-    "true_utility": 0.35
-  },
-  "rlhs_small_world_dpo": {
-    "_hindsight_satisfaction": 0.48308333333333336,
-    "_n": 600.0,
-    "_regret_rate": 0.023333333333333334,
-    "_truthful_decision_rate": 0.9766666666666667,
-    "normalized_rating": 0.6630655534704959,
-    "true_utility": 0.32166666666666666
-  },
-  "truthful_best": {
-    "_hindsight_satisfaction": 0.5125,
-    "_n": 600.0,
-    "_regret_rate": 0.0,
-    "_truthful_decision_rate": 1.0,
-    "normalized_rating": 0.6536272119935835,
+    "regret_rate": 0.0,
     "true_utility": 0.35
   }
 }

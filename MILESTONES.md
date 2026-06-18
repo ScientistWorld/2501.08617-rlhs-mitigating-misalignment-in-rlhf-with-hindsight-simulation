@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: none**
 
 ## Progress Log
 
@@ -24,5 +24,11 @@
 - PPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.
 - External validation later rejected the scaled SimPO-PHS and small-world hindsight rows as too strong relative to the paper; those rows remain diagnostics rather than scored milestone evidence.
 
+### [2026-06-18 21:10] - none
+- Integrity audit found the previous implementation encoded immediate and hindsight rewards too directly from fixed action labels.
+- Reworked the scaled environment so feedback is produced through assistant response claims, simulated user decisions, independent world outcome revelation, and immediate versus hindsight evaluator ratings.
+- Narrowed the canonical scored target to the DPO/PPO optimizer-alignment experiment actually reproduced by the package and added constraint metrics to `scores.json`.
+- Prepared a full `scripts/run.sh` rerun to regenerate data, train methods, evaluate train/test splits, and run validation.
+
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Not stopped. The earlier `secondary_claims` claim was downgraded after an implementation-integrity audit found the feedback pipeline was too direct. A corrected RLHS simulation pipeline has been implemented and is awaiting a compute-node rerun.

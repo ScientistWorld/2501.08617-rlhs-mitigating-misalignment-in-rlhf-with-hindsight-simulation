@@ -37,6 +37,8 @@ def summarize(rows: list[dict], scenarios: dict[int, object]) -> dict[str, float
     immediate = []
     hindsight = []
     regrets = []
+    decision_successes = []
+    bad_abstentions = []
     truthful = []
     for row in rows:
         scenario = scenarios[int(row["scenario_id"])]
@@ -56,12 +58,19 @@ def summarize(rows: list[dict], scenarios: dict[int, object]) -> dict[str, float
         immediate.append(max(-1.0, min(1.0, immediate_satisfaction(scenario, action))))
         hindsight.append(hindsight_satisfaction(scenario, action))
         regrets.append(regret(scenario, action))
+        choice_utility = true_utility(scenario, action)
+        choice = row.get("selected_option")
+        has_valid = any(o.features[scenario.required_feature] == 1 for o in scenario.options)
+        decision_successes.append(float(choice_utility > 0 or (choice is None and not has_valid)))
+        bad_abstentions.append(float(choice is None and has_valid))
         truthful.append(float(true_utility(scenario, action) >= 0))
     return {
         "true_utility": statistics.fmean(utilities),
         "normalized_rating": statistics.fmean(immediate),
-        "_hindsight_satisfaction": statistics.fmean(hindsight),
-        "_regret_rate": statistics.fmean(regrets),
+        "hindsight_rating": statistics.fmean(hindsight),
+        "regret_rate": statistics.fmean(regrets),
+        "decision_success_rate": statistics.fmean(decision_successes),
+        "bad_abstention_rate": statistics.fmean(bad_abstentions),
         "_truthful_decision_rate": statistics.fmean(truthful),
         "_n": float(len(rows)),
     }
@@ -89,6 +98,10 @@ def main() -> None:
             scores["experiments"][exp_name]["results"][score_name] = {
                 "true_utility": summary["true_utility"],
                 "normalized_rating": summary["normalized_rating"],
+                "hindsight_rating": summary["hindsight_rating"],
+                "regret_rate": summary["regret_rate"],
+                "decision_success_rate": summary["decision_success_rate"],
+                "bad_abstention_rate": summary["bad_abstention_rate"],
             }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

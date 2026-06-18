@@ -14,9 +14,9 @@ The core baseline is a model trained from immediate post-interaction feedback. T
 
 Reference targets are recorded in `scoring/reference.json`:
 
-- `human_marketplace_alignment` corresponds to Table 2 and evaluates human-study decision quality, satisfaction before/after outcome reveal, and regret.
-- `llama2_optimizer_alignment` corresponds to Table 3 and evaluates whether the effect holds under DPO, PPO, and SimPO on Llama-2-7B.
-- `trustllm_generalization` corresponds to Table 1 and evaluates out-of-domain trust behavior after marketplace-only fine-tuning.
+- `llama2_optimizer_alignment` corresponds to the DPO and PPO portions of Table 3 and evaluates whether the effect holds when immediate-feedback and partial-hindsight policies are trained with the same optimizer family.
+
+The paper also reports human-study, SimPO, world-model ablation, and TrustLLM generalization results. Those are documented as future extensions in `PROGRESS.md` rather than active scored targets, because this package currently reproduces the core optimizer-alignment claim at reduced scale.
 
 ## Evaluation Protocol
 

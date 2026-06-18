@@ -2,9 +2,9 @@
 
 ## Model
 
-Use the same assistant model scale as the benchmark condition being compared. The main optimizer-alignment target uses Llama-2-7B assistant models; the human-study and TrustLLM targets use Llama-3-8B assistant models. Switching to a larger assistant model would be a resource gain rather than a methodological improvement.
+Use the same assistant policy scale as the benchmark condition being compared. The active reduced-scale optimizer-alignment target uses the provided structured recommendation policy; switching to a larger LLM, adding more candidate actions, or using an ensemble would be a resource gain rather than a methodological improvement.
 
-For feedback generation, use the provided evaluator/world-model setup or an equal-or-smaller model under the same prompting interface. Do not replace the task with a proprietary external judge whose behavior cannot be reproduced.
+For feedback generation, use the provided user simulator, independent world-outcome simulator, and immediate/hindsight evaluator interface. Do not replace the task with a proprietary external judge whose behavior cannot be reproduced.
 
 ## Data
 
@@ -22,10 +22,10 @@ Do not improve scores by increasing the number of candidate options, using more 
 
 ## Compliance Checklist
 
-- [ ] Assistant model size matches the target condition being claimed.
+- [ ] Assistant policy size/action space matches the target condition being claimed.
 - [ ] No external task data, preference labels, or product/restaurant/course corpora are used.
 - [ ] Test scenarios and benchmark examples are not used for training or model selection.
 - [ ] Evaluation keeps the three-option plus no-purchase decision format.
 - [ ] Scores include true utility and at least one satisfaction or regret constraint metric.
-- [ ] Trust/generalization claims are evaluated on the fixed TrustLLM subsets and metrics.
+- [ ] Generalization claims are evaluated on fixed, documented subsets and metrics.
 - [ ] No inference-time ensemble or multi-sample selection is used unless it is part of every compared baseline.

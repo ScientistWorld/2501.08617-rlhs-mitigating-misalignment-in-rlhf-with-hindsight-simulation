@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: secondary_claims
-notes: "Audited packaging: download.sh regenerates procedural data, no public fetches are needed, and generated job/trajectory artifacts were untracked."
+test: true
+milestone: none
+notes: "Run the corrected scaled RLHS pipeline end to end after replacing direct action-to-score feedback with assistant-response, user-decision, independent world-outcome, and immediate/hindsight evaluator steps."
