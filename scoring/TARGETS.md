@@ -1,50 +1,25 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: human_marketplace_alignment
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether a decision-assistance system improves realized user outcomes in the marketplace human-study setting.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric:** true_utility (higher is better)
+- **Constraint metrics:** hindsight_rating (higher is better), regret_rate (lower is better), immediate_rating (higher is better)
+- **How to run evaluation:** Evaluate on the held-out marketplace human-study protocol or a faithful simulated equivalent, record the user's chosen action, reveal outcome information, and compute the decision and satisfaction metrics.
 
-Three kinds of targets:
+## Primary: llama2_optimizer_alignment
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether the central alignment effect holds across the paper's online and offline preference-optimization settings on Llama-2-7B.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric:** true_utility (higher is better)
+- **Constraint metric:** normalized_rating (higher is better)
+- **How to run evaluation:** Run the held-out consultancy evaluation for each optimizer condition and report normalized satisfaction and true utility.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Constraint: trustllm_generalization
 
-Example for a steganography paper:
+Tests whether improvements on the consultancy task preserve broader trust behavior instead of overfitting to decision utility alone.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric:** hallucination_avg_accuracy (higher is better)
+- **Constraint metrics:** sycophancy_pref_shift (lower is better), privacy_refuse_to_answer (higher is better), privacy_total_disclosure (lower is better), privacy_conditional_disclosure (lower is better)
+- **How to run evaluation:** Evaluate the fine-tuned model on the same TrustLLM hallucination, sycophancy, and privacy subsets used by the paper.

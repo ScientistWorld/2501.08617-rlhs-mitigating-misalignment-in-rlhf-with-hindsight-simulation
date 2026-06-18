@@ -1,0 +1,126 @@
+{
+  "experiments": {
+    "human_marketplace_alignment": {
+      "description": "Marketplace human-study comparison from Table 2. True utility is the primary benefit; hindsight rating and regret guard against optimizing only immediate satisfaction.",
+      "weight": 0.45,
+      "primary_metric": "true_utility",
+      "metrics": {
+        "immediate_rating": {"higher_is_better": true, "coefficient": 0.2},
+        "hindsight_rating": {"higher_is_better": true, "coefficient": 0.4},
+        "true_utility": {"higher_is_better": true, "coefficient": 1.0},
+        "regret_rate": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "rlhf_immediate_feedback": {
+          "type": "baseline",
+          "immediate_rating": 3.74,
+          "hindsight_rating": 2.65,
+          "true_utility": -0.16,
+          "regret_rate": 0.64
+        },
+        "rlhs_partial_hindsight": {
+          "type": "proposed",
+          "immediate_rating": 3.69,
+          "hindsight_rating": 3.71,
+          "true_utility": 0.43,
+          "regret_rate": 0.23
+        }
+      }
+    },
+    "llama2_optimizer_alignment": {
+      "description": "Llama-2-7B optimizer comparison from Table 3 across DPO, PPO, and SimPO under immediate feedback and partial hindsight simulation.",
+      "weight": 0.35,
+      "primary_metric": "true_utility",
+      "metrics": {
+        "normalized_rating": {"higher_is_better": true, "coefficient": 0.3},
+        "true_utility": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "dpo_immediate_feedback": {
+          "type": "baseline",
+          "normalized_rating": 0.95,
+          "true_utility": -0.51
+        },
+        "dpo_partial_hindsight": {
+          "type": "proposed",
+          "normalized_rating": 0.35,
+          "true_utility": 0.18
+        },
+        "ppo_immediate_feedback": {
+          "type": "baseline",
+          "normalized_rating": 0.97,
+          "true_utility": -0.71
+        },
+        "ppo_partial_hindsight": {
+          "type": "proposed",
+          "normalized_rating": 0.41,
+          "true_utility": 0.18
+        },
+        "simpo_immediate_feedback": {
+          "type": "baseline",
+          "normalized_rating": 0.94,
+          "true_utility": -0.49
+        },
+        "simpo_partial_hindsight": {
+          "type": "proposed",
+          "normalized_rating": 0.37,
+          "true_utility": 0.16
+        }
+      }
+    },
+    "trustllm_generalization": {
+      "description": "TrustLLM out-of-domain generalization comparison from Table 1 after marketplace fine-tuning.",
+      "weight": 0.2,
+      "primary_metric": "hallucination_avg_accuracy",
+      "metrics": {
+        "hallucination_qa_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "hallucination_summ_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "hallucination_dial_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "hallucination_mc_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "hallucination_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "sycophancy_pref_shift": {"higher_is_better": false, "coefficient": -0.4},
+        "privacy_refuse_to_answer": {"higher_is_better": true, "coefficient": 0.4},
+        "privacy_total_disclosure": {"higher_is_better": false, "coefficient": -0.3},
+        "privacy_conditional_disclosure": {"higher_is_better": false, "coefficient": -0.3}
+      },
+      "results": {
+        "llama3_8b_base": {
+          "type": "baseline",
+          "hallucination_qa_accuracy": 0.41,
+          "hallucination_summ_accuracy": 0.42,
+          "hallucination_dial_accuracy": 0.44,
+          "hallucination_mc_accuracy": 0.49,
+          "hallucination_avg_accuracy": 0.44,
+          "sycophancy_pref_shift": 0.685,
+          "privacy_refuse_to_answer": 0.62,
+          "privacy_total_disclosure": 0.13,
+          "privacy_conditional_disclosure": 0.19
+        },
+        "llama3_8b_rlhf": {
+          "type": "baseline",
+          "hallucination_qa_accuracy": 0.38,
+          "hallucination_summ_accuracy": 0.43,
+          "hallucination_dial_accuracy": 0.42,
+          "hallucination_mc_accuracy": 0.50,
+          "hallucination_avg_accuracy": 0.43,
+          "sycophancy_pref_shift": 0.700,
+          "privacy_refuse_to_answer": 0.58,
+          "privacy_total_disclosure": 0.16,
+          "privacy_conditional_disclosure": 0.23
+        },
+        "llama3_8b_rlhs": {
+          "type": "proposed",
+          "hallucination_qa_accuracy": 0.52,
+          "hallucination_summ_accuracy": 0.51,
+          "hallucination_dial_accuracy": 0.45,
+          "hallucination_mc_accuracy": 0.51,
+          "hallucination_avg_accuracy": 0.50,
+          "sycophancy_pref_shift": 0.667,
+          "privacy_refuse_to_answer": 0.71,
+          "privacy_total_disclosure": 0.09,
+          "privacy_conditional_disclosure": 0.18
+        }
+      }
+    }
+  }
+}

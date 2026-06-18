@@ -2,20 +2,11 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+- Documentation and scoring reference files were populated for paper 2501.08617.
+- No method implementation or reproduced experiment has been completed in this pass.
 
 ## Stop Justification
-- Completed at milestone `none`.
+
+The current milestone remains `none` because this pass only created documentation and paper-reference scoring metadata. No executable method or reproduced result was produced.
