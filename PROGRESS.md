@@ -11,6 +11,7 @@ Implemented a scaled RLHS preference-optimization reproduction:
 - `data/rlhs_env.py` generates hidden-attribute consultancy scenarios and computes immediate feedback, hindsight feedback, true utility, and regret.
 - `method/train_dpo.py` trains immediate-feedback and hindsight-feedback recommendation policies with the DPO objective over pairwise preferences.
 - `method/train_simpo.py` trains immediate-feedback and hindsight-feedback recommendation policies with the reference-free SimPO objective over the same preference pairs.
+- `method/train_ppo.py` trains immediate-feedback and hindsight-feedback recommendation policies with clipped PPO updates over sampled recommendation actions.
 - `eval/evaluate_predictions.py` scores method outputs without importing from `method/`.
 - `scripts/reproduce.sh` runs data generation, baselines, preference-optimizer training, prediction, and evaluation.
 
@@ -67,9 +68,20 @@ This reaches `core_claim_plus`: the core hindsight-feedback improvement is repro
 
 A reference-free SimPO optimizer variant has been implemented for the next run. It uses the same immediate and hindsight preference-pair data as DPO but optimizes the SimPO chosen-vs-rejected log-probability margin without a frozen reference policy, matching the additional optimizer family reported in the paper's Table 3.
 
+Job `2220c9dc-139` completed that SimPO-extended run and passed `python validate.py --compare`:
+
+| Experiment | Method | Normalized rating | True utility |
+| --- | --- | ---: | ---: |
+| `llama2_optimizer_alignment` | `simpo_immediate_feedback` | 1.000 | -0.733 |
+| `llama2_optimizer_alignment` | `simpo_partial_hindsight` | 0.654 | 0.350 |
+
+This reaches `secondary_claims`: the optimizer-comparison claim now covers both DPO and SimPO in the scaled gym.
+
+A PPO optimizer variant has been implemented for the next run. In the scaled contextual-bandit setting, PPO samples one recommendation action for each scenario, observes the immediate or hindsight reward, and applies clipped policy-gradient updates before producing the same prediction format as the offline optimizers.
+
 ## Remaining
 
-- Higher milestones would require validating the newly added SimPO run and then reproducing additional paper axes such as PPO, oracle hindsight, human-study statistics, or TrustLLM generalization.
+- Higher milestones would require validating the newly added PPO run and then reproducing additional paper axes such as oracle hindsight, human-study statistics, or TrustLLM generalization.
 - The current gym is intentionally scaled down from Llama-2-7B/Llama-3-8B to a small policy over structured consultancy scenarios.
 - The current predictions exercise the complete method pipeline for the core comparison and the world-model ablation.
 

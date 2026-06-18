@@ -23,6 +23,7 @@ python baseline/run_baseline.py --data data/generated --policy optimistic_cheape
 python baseline/run_baseline.py --data data/generated --policy truthful_best --output checkpoints/baseline/truthful
 python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo --feedback all "$@"
 python method/train_simpo.py --data data/generated --output checkpoints/rlhs_simpo --feedback both "$@"
+python method/train_ppo.py --data data/generated --output checkpoints/rlhs_ppo --feedback both "$@"
 bash scripts/evaluate.sh \
   checkpoints/baseline/optimistic/predictions.jsonl \
   checkpoints/baseline/truthful/predictions.jsonl \
@@ -30,4 +31,6 @@ bash scripts/evaluate.sh \
   checkpoints/rlhs_dpo/hindsight/predictions.jsonl \
   checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl \
   checkpoints/rlhs_simpo/immediate/predictions.jsonl \
-  checkpoints/rlhs_simpo/hindsight/predictions.jsonl
+  checkpoints/rlhs_simpo/hindsight/predictions.jsonl \
+  checkpoints/rlhs_ppo/immediate/predictions.jsonl \
+  checkpoints/rlhs_ppo/hindsight/predictions.jsonl

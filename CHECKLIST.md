@@ -46,7 +46,7 @@ Check off items as you complete them. Order does not matter.
 - [x] `method_runs` - executes end-to-end without errors
 - [x] `core_claim` - minimum experiment supports central claim
 - [x] `core_claim_plus` - additional settings
-- [ ] `secondary_claims`
+- [x] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`
 - [ ] `full`

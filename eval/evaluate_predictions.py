@@ -34,6 +34,12 @@ METHOD_TO_RESULTS = {
     "rlhs_simpo": (
         ("llama2_optimizer_alignment", "simpo_partial_hindsight"),
     ),
+    "rlhf_ppo": (
+        ("llama2_optimizer_alignment", "ppo_immediate_feedback"),
+    ),
+    "rlhs_ppo": (
+        ("llama2_optimizer_alignment", "ppo_partial_hindsight"),
+    ),
 }
 
 

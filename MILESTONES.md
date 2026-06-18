@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Trained the added small-world-model hindsight DPO condition end to end.
 - The world-model ablation now shows both large-world and small-world hindsight feedback improve true utility over immediate-feedback DPO while lowering immediate normalized rating, matching the paper's claimed trade-off direction.
 
+### [2026-06-18 20:20] - secondary_claims
+- Job `2220c9dc-139` completed the SimPO-extended reproduction and passed `python validate.py --compare`.
+- SimPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.
+- SimPO matches the paper's optimizer-comparison claim direction: hindsight feedback lowers immediate normalized rating but improves true utility over immediate-feedback optimization.
+
 ## Stop Justification
-- Not stopping; a SimPO optimizer variant has been added and the next job will test whether the optimizer-comparison axis can raise the milestone beyond `core_claim_plus`.
+- Not stopping; a PPO optimizer variant is being added to complete the lightweight Table 3 optimizer comparison before wrap-up.
