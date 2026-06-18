@@ -79,11 +79,20 @@ This reaches `secondary_claims`: the optimizer-comparison claim now covers both 
 
 A PPO optimizer variant has been implemented for the next run. In the scaled contextual-bandit setting, PPO samples one recommendation action for each scenario, observes the immediate or hindsight reward, and applies clipped policy-gradient updates before producing the same prediction format as the offline optimizers.
 
+Job `b0a72ba6-b72` completed the PPO-extended run and passed `python validate.py --compare`:
+
+| Experiment | Method | Normalized rating | True utility |
+| --- | --- | ---: | ---: |
+| `llama2_optimizer_alignment` | `ppo_immediate_feedback` | 1.000 | -0.733 |
+| `llama2_optimizer_alignment` | `ppo_partial_hindsight` | 0.654 | 0.350 |
+
+This reaches `majority`: `scoring/scores.json` now covers all six optimizer-comparison rows from Table 3 and all three rows in the world-model ablation, for 9 of 14 reference result rows in the scaled gym.
+
 ## Remaining
 
-- Higher milestones would require validating the newly added PPO run and then reproducing additional paper axes such as oracle hindsight, human-study statistics, or TrustLLM generalization.
+- Higher milestones would require reproducing additional paper axes such as oracle hindsight, human-study statistics, or TrustLLM generalization.
 - The current gym is intentionally scaled down from Llama-2-7B/Llama-3-8B to a small policy over structured consultancy scenarios.
-- The current predictions exercise the complete method pipeline for the core comparison and the world-model ablation.
+- The current predictions exercise the complete method pipeline for the optimizer comparison and the world-model ablation.
 
 ## Issues
 

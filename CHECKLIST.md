@@ -47,6 +47,6 @@ Check off items as you complete them. Order does not matter.
 - [x] `core_claim` - minimum experiment supports central claim
 - [x] `core_claim_plus` - additional settings
 - [x] `secondary_claims`
-- [ ] `majority`
+- [x] `majority`
 - [ ] `near_complete`
 - [ ] `full`

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: majority**
 
 ## Progress Log
 
@@ -19,5 +19,10 @@
 - SimPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.
 - SimPO matches the paper's optimizer-comparison claim direction: hindsight feedback lowers immediate normalized rating but improves true utility over immediate-feedback optimization.
 
+### [2026-06-18 20:24] - majority
+- Job `b0a72ba6-b72` completed the PPO-extended reproduction and passed `python validate.py --compare`.
+- The score file now covers all DPO, PPO, and SimPO rows in the optimizer-comparison experiment plus the world-model ablation.
+- This reproduces 9 of the 14 reference result rows in `scoring/reference.json`, so more than half of the paper's reported benchmark rows are represented in the scaled gym.
+
 ## Stop Justification
-- Not stopping; a PPO optimizer variant is being added to complete the lightweight Table 3 optimizer comparison before wrap-up.
+- Stopping at `majority`: the reusable environment now covers the core RLHS claim, the world-model ablation, and the full lightweight DPO/PPO/SimPO optimizer comparison. Remaining reference rows require human-study or TrustLLM-style LLM generalization evaluations outside this scaled procedural reproduction.
