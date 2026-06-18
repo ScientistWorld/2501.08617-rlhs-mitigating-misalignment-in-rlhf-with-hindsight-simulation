@@ -23,6 +23,14 @@
     "normalized_rating": 0.6536272119935835,
     "true_utility": 0.35
   },
+  "rlhs_small_world_dpo": {
+    "_hindsight_satisfaction": 0.48308333333333336,
+    "_n": 600.0,
+    "_regret_rate": 0.023333333333333334,
+    "_truthful_decision_rate": 0.9766666666666667,
+    "normalized_rating": 0.6630655534704959,
+    "true_utility": 0.32166666666666666
+  },
   "truthful_best": {
     "_hindsight_satisfaction": 0.5125,
     "_n": 600.0,
