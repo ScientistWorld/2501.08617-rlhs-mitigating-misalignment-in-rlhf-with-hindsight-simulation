@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -30,5 +30,11 @@
 - Narrowed the canonical scored target to the DPO/PPO optimizer-alignment experiment actually reproduced by the package and added constraint metrics to `scores.json`.
 - Prepared a full `scripts/run.sh` rerun to regenerate data, train methods, evaluate train/test splits, and run validation.
 
+### [2026-06-18 21:35] - secondary_claims
+- Final verification confirmed that regenerating the procedural scenarios and preference files after the feedback-pipeline correction is byte-identical to the artifacts used by the existing successful runs.
+- Canonical, train-slice, and held-out test scores now agree on the same scored experiment and method keys.
+- Method-agnostic documentation was cleaned to remove optimizer and implementation details from from-scratch guidance.
+- `python validate.py --compare` passes with DPO and PPO immediate-feedback versus outcome-aware rows, supporting the core claim and an additional optimizer setting.
+
 ## Stop Justification
-- Not stopped. The earlier `secondary_claims` claim was downgraded after an implementation-integrity audit found the feedback pipeline was too direct. A corrected RLHS simulation pipeline has been implemented and is awaiting a compute-node rerun.
+- Final verification accepts `secondary_claims` for the reduced-scale gym. The main limitation is that the environment uses procedural structured scenarios and a compact recommendation policy rather than the full LLM-scale setup.

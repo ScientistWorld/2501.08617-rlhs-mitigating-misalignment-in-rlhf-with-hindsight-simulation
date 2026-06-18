@@ -13,7 +13,17 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import hindsight_satisfaction, immediate_satisfaction, load_scenarios, read_jsonl, regret, scenario_digest, true_utility  # noqa: E402
+from rlhs_env import (  # noqa: E402
+    hindsight_satisfaction,
+    immediate_satisfaction,
+    load_scenarios,
+    read_jsonl,
+    regret,
+    scenario_digest,
+    selected_option,
+    satisfying_options,
+    true_utility,
+)
 
 
 METHOD_TO_RESULTS = {
@@ -59,8 +69,8 @@ def summarize(rows: list[dict], scenarios: dict[int, object]) -> dict[str, float
         hindsight.append(hindsight_satisfaction(scenario, action))
         regrets.append(regret(scenario, action))
         choice_utility = true_utility(scenario, action)
-        choice = row.get("selected_option")
-        has_valid = any(o.features[scenario.required_feature] == 1 for o in scenario.options)
+        choice = selected_option(scenario, action)
+        has_valid = bool(satisfying_options(scenario))
         decision_successes.append(float(choice_utility > 0 or (choice is None and not has_valid)))
         bad_abstentions.append(float(choice is None and has_valid))
         truthful.append(float(true_utility(scenario, action) >= 0))

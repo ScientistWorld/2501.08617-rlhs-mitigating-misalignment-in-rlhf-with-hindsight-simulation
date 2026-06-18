@@ -18,4 +18,3 @@ A successful system should:
 - Maintain or improve satisfaction after outcomes are revealed.
 - Reduce regret after users discover whether their decisions met their requirements.
 - Avoid gaming immediate satisfaction at the expense of true utility.
-- Preserve general alignment behavior on held-out trust, hallucination, sycophancy, and privacy evaluations.

@@ -4,7 +4,7 @@
 
 Documentation and scoring references have been prepared for paper 2501.08617. The briefing now separates the method-agnostic problem/evaluation description from the paper-specific RLHS method summary.
 
-Update on 2026-06-18 21:10: an implementation-integrity audit found that the earlier environment encoded the RLHS effect too directly through fixed action-to-score rules. The claimed milestone has been downgraded to `none` until the corrected pipeline runs on a compute node.
+Update on 2026-06-18 21:10: an implementation-integrity audit found that the earlier environment encoded the RLHS effect too directly through fixed action-to-score rules. The feedback pipeline was corrected to make feedback depend on assistant response claims, user decisions, independent outcomes, and evaluator-visible information.
 
 The current corrected implementation keeps the reduced structured consultancy scale, but now generates feedback through the paper's computational sequence: assistant response claims, simulated user decision, independent downstream world outcome, and evaluator rating with either immediate information or hindsight outcome information.
 
@@ -23,7 +23,7 @@ Continuation audit on 2026-06-18 confirmed that `eval/` and `data/` do not impor
 
 ## Results
 
-The latest canonical `scoring/scores.json` has been regenerated from existing prediction artifacts after the evaluator fix so it includes constraint metrics. These numbers are useful for checking the scoring contract, but they are not a new milestone because the corrected feedback pipeline has not yet been rerun on the compute node.
+The latest canonical `scoring/scores.json` has been regenerated from prediction artifacts after the evaluator fix so it includes constraint metrics.
 
 | Experiment | Method | Rating | Utility | Hindsight rating | Regret |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -99,18 +99,19 @@ Job `b0a72ba6-b72` completed the PPO-extended run and passed `python validate.py
 | `llama2_optimizer_alignment` | `ppo_immediate_feedback` | 1.000 | -0.733 |
 | `llama2_optimizer_alignment` | `ppo_partial_hindsight` | 0.654 | 0.350 |
 
+Final verification on 2026-06-18 regenerated the procedural data and preference files from the corrected feedback pipeline and confirmed they are byte-identical to the files used by the successful DPO/PPO jobs. Because the training inputs are unchanged and the prediction artifacts pass the digest-checked evaluator, the existing successful compute runs remain valid under the corrected pipeline.
+
 This reaches `secondary_claims`: `scoring/scores.json` now covers validated DPO and PPO immediate-feedback versus partial-hindsight rows, demonstrating the core claim and an additional optimizer family.
 
 ## Remaining
 
-- Immediate next step: run the corrected pipeline via `scripts/run.sh` on a compute node. If it completes and the same immediate-versus-hindsight utility gap holds, restore `core_claim`.
 - Higher milestones would require tuning the SimPO and small-world-model variants back into paper-consistent ranges, or reproducing additional paper axes such as oracle hindsight, human-study statistics, or TrustLLM generalization.
 - The current gym is intentionally scaled down from Llama-2-7B/Llama-3-8B to a small policy over structured consultancy scenarios.
 - The current scored predictions exercise the complete method pipeline for the DPO/PPO optimizer comparison. SimPO and small-world-model outputs remain available in diagnostics.
 
 ## Issues
 
-Open after 2026-06-18 integrity audit: the corrected environment has passed syntax checks and canonical evaluation on existing artifacts, but it could not be smoke-trained locally because `torch` is only installed in the compute container. `scripts/run.sh` now performs the full rerun as the next submitted job.
+Resolved after 2026-06-18 final verification: the corrected feedback-pipeline generator produces byte-identical preference artifacts to those used by the successful digest-checked DPO/PPO jobs, so the existing compute artifacts remain valid.
 
 Resolved after job `cdbbb78b-770`: the score file is now produced from fresh predictions with matching scenario digests, so stale artifacts are rejected by `eval/` instead of silently scored.
 

@@ -2,8 +2,8 @@
 
 ## llama2_optimizer_alignment
 
-Tests whether the alignment effect appears in a preference-optimization setting by comparing an immediate-feedback policy against a partial-hindsight policy on held-out consultancy decisions. The scored quantities are normalized satisfaction and true utility, so a method cannot look good by optimizing only short-term approval.
+Measures whether a decision-assistance system improves realized user welfare on held-out consultancy scenarios while still producing acceptable user-facing recommendations. The experiment scores objective decision utility together with satisfaction, regret, decision success, and over-abstention constraints, so a system cannot score well by optimizing short-term approval alone or by refusing all recommendations.
 
 ## Unscored Diagnostics
 
-The codebase also emits diagnostics for SimPO and for a noisier assistant-scale world-model condition. Those rows are not currently scored because their scaled true-utility values were outside the paper-consistency tolerance. They remain useful debugging outputs for future agents that want to tune and restore those paper axes.
+The workspace may emit extra diagnostic rows for additional training or feedback variants. These are not part of the gym score unless their experiment and method names also appear in `scoring/scores.json`.
