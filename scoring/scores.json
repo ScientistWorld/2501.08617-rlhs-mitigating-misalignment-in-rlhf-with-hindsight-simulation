@@ -3,7 +3,7 @@
     "llama2_optimizer_alignment": {
       "results": {
         "dpo_immediate_feedback": {
-          "normalized_rating": 1.25,
+          "normalized_rating": 1.0,
           "true_utility": -0.39
         },
         "dpo_partial_hindsight": {

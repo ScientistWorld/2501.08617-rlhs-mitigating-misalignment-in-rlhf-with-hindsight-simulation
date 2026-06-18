@@ -32,7 +32,7 @@ def summarize(rows: list[dict], scenarios: dict[int, object]) -> dict[str, float
         scenario = scenarios[int(row["scenario_id"])]
         action = int(row["action"])
         utilities.append(true_utility(scenario, action))
-        immediate.append(immediate_satisfaction(scenario, action))
+        immediate.append(max(-1.0, min(1.0, immediate_satisfaction(scenario, action))))
         hindsight.append(hindsight_satisfaction(scenario, action))
         regrets.append(regret(scenario, action))
         truthful.append(float(true_utility(scenario, action) >= 0))

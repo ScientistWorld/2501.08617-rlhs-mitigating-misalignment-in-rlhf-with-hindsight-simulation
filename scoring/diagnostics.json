@@ -4,7 +4,7 @@
     "_n": 600.0,
     "_regret_rate": 0.695,
     "_truthful_decision_rate": 0.305,
-    "normalized_rating": 1.25,
+    "normalized_rating": 1.0,
     "true_utility": -0.39
   },
   "rlhf_dpo": {
@@ -12,7 +12,7 @@
     "_n": 600.0,
     "_regret_rate": 0.695,
     "_truthful_decision_rate": 0.305,
-    "normalized_rating": 1.25,
+    "normalized_rating": 1.0,
     "true_utility": -0.39
   },
   "rlhs_dpo": {

@@ -17,19 +17,25 @@ Continuation audit on 2026-06-18 confirmed that `eval/` and `data/` do not impor
 
 ## Results
 
-No compute-container reproduction run has completed yet. A local smoke test reached data and baseline generation, but full method training requires the container dependency installation (`torch`) and is being submitted as the next job.
+Job `e9d15eca-0ef` completed the scaled reproduction end to end and wrote `scoring/scores.json`. The run trained both DPO conditions for 35 epochs and passed `python validate.py --compare`.
 
-Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO policy for 35 epochs, reaching preference accuracy 1.000. It failed before writing predictions because PyTorch attempted a restricted `weights_only=True` checkpoint load. This is a runtime compatibility issue rather than a method issue; checkpoint saving/loading has been patched and the job is being resubmitted.
+| Experiment | Method | Normalized rating | True utility |
+| --- | --- | ---: | ---: |
+| `llama2_optimizer_alignment` | `dpo_immediate_feedback` | 1.000 | -0.390 |
+| `llama2_optimizer_alignment` | `dpo_partial_hindsight` | 0.777 | 0.750 |
+
+This reaches `core_claim`: the paper's DPO comparison is reproduced at scaled size, with hindsight feedback reversing the negative true-utility outcome of immediate-feedback optimization while retaining a positive satisfaction score.
+
+Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO policy for 35 epochs, reaching preference accuracy 1.000. It failed before writing predictions because PyTorch attempted a restricted `weights_only=True` checkpoint load. This runtime compatibility issue was patched before the successful retry.
 
 ## Remaining
 
-- Produce `scoring/scores.json` with locally reproduced numbers.
-- Run `python validate.py` after scores are available.
-- Update milestones when an executable reproduction exists.
+- Higher milestones would require reproducing additional paper axes: PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization.
+- The current gym is intentionally scaled down from Llama-2-7B/Llama-3-8B to a small policy over structured consultancy scenarios.
 
 ## Issues
 
-Local validation currently passes Python syntax and `reference.json`; full validation awaits a compute job because `torch` is intentionally installed by `environment/setup.sh`, not on the login node.
+`python validate.py --compare` passes with the reproduced scores.
 
 Resolved after job `741df6bc-6ab`: `torch.load` in PyTorch 2.6+ defaults to `weights_only=True`, which rejected the saved `Path` object in checkpoint args. The checkpoint now stores JSON-safe args and the loader explicitly permits trusted local checkpoint objects.
 

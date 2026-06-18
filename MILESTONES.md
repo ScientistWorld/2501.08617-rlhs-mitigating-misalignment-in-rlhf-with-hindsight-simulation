@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,6 +16,11 @@
 - Patched checkpoint loading and serialization in `method/train_dpo.py`.
 - Added NumPy to the environment to avoid PyTorch runtime warnings and resubmitted the end-to-end CPU test.
 
+### [2026-06-18 19:45] - core_claim
+- Job `e9d15eca-0ef` completed successfully, running data generation, immediate-feedback DPO, partial-hindsight DPO, prediction, evaluation, and `python validate.py --compare`.
+- Reproduced the core optimizer-alignment claim on the scaled consultancy benchmark: immediate-feedback DPO had true utility `-0.39`, while partial-hindsight DPO had true utility `0.75`.
+- The satisfaction constraint remains positive after hindsight training: normalized rating `0.777` for partial-hindsight DPO versus `1.000` for immediate-feedback DPO on the clamped normalized scale.
+
 ## Stop Justification
 
-The current milestone remains `none` until a compute-container job confirms that the method executes end to end and produces plausible reproduced scores.
+Stopping at `core_claim`: the environment runs end to end and demonstrates the paper's central claim for the DPO optimizer setting. Higher milestones would require adding additional paper settings such as PPO/SimPO, human-study replication, or TrustLLM generalization.
