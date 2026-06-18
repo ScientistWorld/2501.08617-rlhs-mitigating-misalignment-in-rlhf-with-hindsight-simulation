@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Rerun split scoring after filtering train results to the validated result keys in scoring/scores.json."
+notes: "Rerun split scoring after deterministic split rebalance to 300/300 with matched satisfiable-case rates."

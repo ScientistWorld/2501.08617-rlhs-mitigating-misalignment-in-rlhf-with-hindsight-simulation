@@ -33,7 +33,7 @@ from rlhs_env import (  # noqa: E402
 DEFAULT_EXPERIMENT_NAME = "llama2_optimizer_alignment"
 WORLD_MODEL_EXPERIMENT_NAME = "world_model_ablation"
 SLICE = "train"
-SPLIT_SEED = "rlhs-eval-split-v1"
+SPLIT_SEED = "rlhs-eval-split-v2"
 
 KNOWN_RESULT_KEYS = {
     "rlhf_dpo": "dpo_immediate_feedback",
@@ -88,6 +88,7 @@ def split_ids(scenarios: list[object]) -> set[int]:
         buckets.setdefault(key, []).append(scenario)
 
     ids: set[int] = set()
+    odd_bucket_extras = []
     for bucket in buckets.values():
         ranked = sorted(
             bucket,
@@ -97,6 +98,36 @@ def split_ids(scenarios: list[object]) -> set[int]:
         )
         half = len(ranked) // 2
         ids.update(s.scenario_id for s in ranked[:half])
+        if len(ranked) % 2:
+            odd_bucket_extras.append(ranked[half])
+
+    target_count = len(scenarios) // 2
+    target_satisfying = sum(bool(satisfying_options(s)) for s in scenarios) // 2
+    current_satisfying = sum(
+        bool(satisfying_options(s)) for s in scenarios if s.scenario_id in ids
+    )
+    needed_count = target_count - len(ids)
+    needed_satisfying = target_satisfying - current_satisfying
+    if needed_count <= 0:
+        return ids
+
+    ranked_extras = sorted(
+        odd_bucket_extras,
+        key=lambda s: hashlib.sha256(
+            f"{SPLIT_SEED}:extra:{s.scenario_id}:{scenario_digest(s)}".encode("utf-8")
+        ).hexdigest(),
+    )
+    satisfying_extras = [s for s in ranked_extras if satisfying_options(s)]
+    unsatisfying_extras = [s for s in ranked_extras if not satisfying_options(s)]
+
+    selected = satisfying_extras[: max(0, needed_satisfying)]
+    remaining = needed_count - len(selected)
+    selected.extend(unsatisfying_extras[: max(0, remaining)])
+    remaining = needed_count - len(selected)
+    if remaining > 0:
+        already = {s.scenario_id for s in selected}
+        selected.extend([s for s in ranked_extras if s.scenario_id not in already][:remaining])
+    ids.update(s.scenario_id for s in selected)
     return ids
 
 
