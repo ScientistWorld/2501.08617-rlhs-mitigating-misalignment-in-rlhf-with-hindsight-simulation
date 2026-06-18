@@ -1,4 +1,4 @@
-"""Small DPO policy used for the scaled RLHS reproduction."""
+"""Small recommendation policy used for scaled RLHS preference optimization."""
 
 from __future__ import annotations
 

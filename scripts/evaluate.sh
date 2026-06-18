@@ -35,6 +35,8 @@ if [ "$#" -eq 0 ]; then
     checkpoints/rlhs_dpo/immediate/predictions.jsonl
     checkpoints/rlhs_dpo/hindsight/predictions.jsonl
     checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl
+    checkpoints/rlhs_simpo/immediate/predictions.jsonl
+    checkpoints/rlhs_simpo/hindsight/predictions.jsonl
   )
   paths=()
   for path in "${default_paths[@]}"; do

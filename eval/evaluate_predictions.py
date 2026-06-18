@@ -28,6 +28,12 @@ METHOD_TO_RESULTS = {
     "rlhs_small_world_dpo": (
         ("world_model_ablation", "dpo_small_world_hindsight"),
     ),
+    "rlhf_simpo": (
+        ("llama2_optimizer_alignment", "simpo_immediate_feedback"),
+    ),
+    "rlhs_simpo": (
+        ("llama2_optimizer_alignment", "simpo_partial_hindsight"),
+    ),
 }
 
 

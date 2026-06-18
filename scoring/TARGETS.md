@@ -6,7 +6,7 @@ Tests whether the central alignment effect holds in the paper's offline preferen
 
 - **Metric:** true_utility (higher is better)
 - **Constraint metric:** normalized_rating (higher is better)
-- **How to run evaluation:** Run `bash scripts/reproduce.sh` or `bash scripts/method.sh`, then `bash scripts/evaluate.sh`. The reproduced scores are written as DPO immediate-feedback and partial-hindsight rows under this experiment.
+- **How to run evaluation:** Run `bash scripts/reproduce.sh` or `bash scripts/method.sh`, then `bash scripts/evaluate.sh`. The reproduced scores are written as immediate-feedback and partial-hindsight rows for the implemented optimizer variants under this experiment.
 
 ## Extension: world_model_ablation
 
