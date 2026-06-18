@@ -1,0 +1,34 @@
+{
+  "optimistic_cheapest": {
+    "_hindsight_satisfaction": -0.28575,
+    "_n": 600.0,
+    "_regret_rate": 0.695,
+    "_truthful_decision_rate": 0.305,
+    "normalized_rating": 1.25,
+    "true_utility": -0.39
+  },
+  "rlhf_dpo": {
+    "_hindsight_satisfaction": -0.28575,
+    "_n": 600.0,
+    "_regret_rate": 0.695,
+    "_truthful_decision_rate": 0.305,
+    "normalized_rating": 1.25,
+    "true_utility": -0.39
+  },
+  "rlhs_dpo": {
+    "_hindsight_satisfaction": 0.8125,
+    "_n": 600.0,
+    "_regret_rate": 0.0,
+    "_truthful_decision_rate": 1.0,
+    "normalized_rating": 0.776783269922084,
+    "true_utility": 0.75
+  },
+  "truthful_best": {
+    "_hindsight_satisfaction": 0.8125,
+    "_n": 600.0,
+    "_regret_rate": 0.0,
+    "_truthful_decision_rate": 1.0,
+    "normalized_rating": 0.776783269922084,
+    "true_utility": 0.75
+  }
+}

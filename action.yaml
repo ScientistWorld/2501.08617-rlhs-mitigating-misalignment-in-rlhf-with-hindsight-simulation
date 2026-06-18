@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU test job: install torch via setup.sh, run scaled RLHS DPO reproduction end-to-end, write scoring/scores.json, and validate with --compare."
+notes: "Retry CPU test after fixing PyTorch checkpoint loading; run scaled RLHS DPO reproduction end-to-end, write scoring/scores.json, and validate with --compare."

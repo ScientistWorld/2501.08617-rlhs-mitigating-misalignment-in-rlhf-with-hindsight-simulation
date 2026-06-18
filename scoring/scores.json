@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "normalized_rating": 1.25,
+          "true_utility": -0.39
+        },
+        "dpo_partial_hindsight": {
+          "normalized_rating": 0.776783269922084,
+          "true_utility": 0.75
+        }
+      }
+    }
+  }
+}
