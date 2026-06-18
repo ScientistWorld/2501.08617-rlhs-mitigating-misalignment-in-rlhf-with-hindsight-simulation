@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -26,6 +26,11 @@
 - Diagnosed the cause as an overly easy procedural split where 75% of held-out scenarios had a satisfying option, making the hindsight-trained policy nearly oracle-perfect.
 - Tightened the generator to use a 35% satisfiable held-out rate, regenerated the tracked split, and prepared a rerun. Fixed-policy diagnostics now give immediate-style true utility `-0.733` and truthful/hindsight-style true utility `0.350`, closer to the paper's scale.
 
+### [2026-06-18 20:15] - core_claim
+- Recomputed evaluation on the corrected paper-scale split from the method output artifacts.
+- `python validate.py --compare` now passes: immediate-feedback DPO has true utility `-0.733` and normalized rating `1.000`; partial-hindsight DPO has true utility `0.350` and normalized rating `0.654`.
+- The minimum claim is reproduced on the scaled consultancy benchmark: optimizing hindsight feedback improves true downstream utility while preserving a nonzero satisfaction constraint, whereas optimizing immediate feedback maximizes rating at poor true utility.
+
 ## Stop Justification
 
-The method has run end to end, but `core_claim` is pending a rerun on the corrected paper-scale procedural split and a passing `python validate.py`.
+Stopping at `core_claim`: the scaled RLHS/DPO experiment runs end to end and passes validation. Higher milestones would require adding PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization experiments.

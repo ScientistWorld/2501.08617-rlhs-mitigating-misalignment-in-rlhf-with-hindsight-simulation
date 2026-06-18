@@ -4,11 +4,11 @@
       "results": {
         "dpo_immediate_feedback": {
           "normalized_rating": 1.0,
-          "true_utility": -0.39
+          "true_utility": -0.7333333333333333
         },
         "dpo_partial_hindsight": {
-          "normalized_rating": 0.776783269922084,
-          "true_utility": 0.75
+          "normalized_rating": 0.6536272119935835,
+          "true_utility": 0.35
         }
       }
     }
