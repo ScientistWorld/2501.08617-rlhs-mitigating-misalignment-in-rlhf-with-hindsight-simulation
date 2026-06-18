@@ -1,3 +1,9 @@
-action: done
-milestone: secondary_claims
-notes: "Fixed validation by scoring only paper-consistent DPO/PPO rows; SimPO and small-world outputs remain diagnostics for future tuning."
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: majority
+notes: ""
