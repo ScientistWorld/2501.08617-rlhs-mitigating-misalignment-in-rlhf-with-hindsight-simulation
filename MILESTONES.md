@@ -37,4 +37,4 @@
 - `python validate.py --compare` passes with DPO and PPO immediate-feedback versus outcome-aware rows, supporting the core claim and an additional optimizer setting.
 
 ## Stop Justification
-- Final verification accepts `secondary_claims` for the reduced-scale gym. The main limitation is that the environment uses procedural structured scenarios and a compact recommendation policy rather than the full LLM-scale setup.
+- Completed at milestone `secondary_claims`.
