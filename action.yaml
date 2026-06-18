@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Balanced stratified hash split, 300 train / 300 test with matched satisfiable-case rates; 24 train metrics, 24 test metrics; true-utility train/test gaps: immediate rows -0.013, hindsight rows 0.000; caveat: regret and decision-success saturate for hindsight rows under the discrete action abstraction, but normalized-rating constraints retain headroom."
+milestone: secondary_claims
+notes: "Validated reproduction: scores.json contains digest-checked DPO and PPO immediate-vs-partial-hindsight optimizer rows; partial hindsight improves true utility from -0.733 to 0.350 while normalized rating drops from 1.000 to 0.654; python validate.py --post-reproducer passes."

@@ -25,4 +25,4 @@
 - External validation later rejected the scaled SimPO-PHS and small-world hindsight rows as too strong relative to the paper; those rows remain diagnostics rather than scored milestone evidence.
 
 ## Stop Justification
-- Completed at milestone `majority`.
+- Completed at milestone `secondary_claims`.
