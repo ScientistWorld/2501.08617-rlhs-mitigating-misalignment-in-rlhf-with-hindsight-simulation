@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: majority
-notes: "Improvements: complete per-slice prediction coverage, stratified split calibration, abstention shortcut metrics, world-model result routing, per-experiment test mirroring, metric descriptions. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh over /home/user/checkpoints to produce split scores."
