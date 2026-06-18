@@ -13,6 +13,8 @@ Implemented a scaled RLHS/DPO reproduction:
 - `eval/evaluate_predictions.py` scores method outputs without importing from `method/`.
 - `scripts/reproduce.sh` runs data generation, baselines, DPO training, prediction, and evaluation.
 
+Continuation audit on 2026-06-18 confirmed that `eval/` and `data/` do not import from `method/`, `reference.json` validates, and the implemented computation matches the scaled RLHS/DPO target. The standalone baseline script was corrected to evaluate the paper-comparable immediate-feedback DPO baseline; heuristic fixed policies remain available as diagnostics in the full reproduction script.
+
 ## Results
 
 No compute-container reproduction run has completed yet. A local smoke test reached data and baseline generation, but full method training requires the container dependency installation (`torch`) and is being submitted as the next job.

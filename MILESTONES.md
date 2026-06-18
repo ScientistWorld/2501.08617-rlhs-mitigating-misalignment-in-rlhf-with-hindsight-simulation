@@ -4,10 +4,13 @@
 
 ## Progress Log
 
-- Documentation and scoring reference files were populated for paper 2501.08617.
-- Implemented a scaled procedural RLHS environment, DPO method, baseline runner, and evaluator.
-- Submitted first compute job to verify the method end-to-end and produce `scoring/scores.json`.
+### [2026-06-18 00:00] - none
+- Continuing from prior workspace with milestone reset to `none`.
+- Audited the implementation, evaluation separation, briefing files, scoring references, and scripts.
+- Confirmed the implementation targets the paper's RLHS computation at scaled size: immediate versus hindsight preference generation and DPO optimization.
+- Fixed `scripts/baseline.sh` so the standalone baseline path scores the paper-comparable immediate-feedback DPO baseline instead of unreported heuristic diagnostics.
+- Submitted a CPU test job to run the scaled reproduction end to end and produce `scoring/scores.json`.
 
 ## Stop Justification
 
-The current milestone remains `none` until the submitted job confirms that the actual method executes end-to-end in the container.
+The current milestone remains `none` until a compute-container job confirms that the method executes end to end and produces plausible reproduced scores.
