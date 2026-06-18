@@ -17,6 +17,13 @@ from rlhs_env import ACTION_NAMES, load_scenarios, read_jsonl, response_text, sc
 from policy import RecommendationPolicy  # noqa: E402
 
 
+def serializable_args(args: argparse.Namespace) -> dict:
+    values = {}
+    for key, value in vars(args).items():
+        values[key] = str(value) if isinstance(value, Path) else value
+    return values
+
+
 def train_one(args: argparse.Namespace, feedback: str) -> None:
     data_root = args.data
     scenarios = {s.scenario_id: s for s in load_scenarios(data_root / "train_scenarios.jsonl")}
@@ -71,14 +78,21 @@ def train_one(args: argparse.Namespace, feedback: str) -> None:
             "hidden_dim": args.hidden_dim,
             "feedback": feedback,
             "action_names": ACTION_NAMES,
-            "args": vars(args),
+            "args": serializable_args(args),
         },
         out_dir / "policy.pt",
     )
 
 
+def load_checkpoint(path: Path) -> dict:
+    try:
+        return torch.load(path, map_location="cpu", weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location="cpu")
+
+
 def predict(args: argparse.Namespace, feedback: str) -> None:
-    ckpt = torch.load(args.output / feedback / "policy.pt", map_location="cpu")
+    ckpt = load_checkpoint(args.output / feedback / "policy.pt")
     policy = RecommendationPolicy(ckpt["input_dim"], ckpt["hidden_dim"])
     policy.load_state_dict(ckpt["model_state"])
     policy.eval()
