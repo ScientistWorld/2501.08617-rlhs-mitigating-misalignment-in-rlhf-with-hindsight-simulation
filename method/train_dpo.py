@@ -13,7 +13,7 @@ import torch
 from torch.nn import functional as F
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import ACTION_NAMES, load_scenarios, read_jsonl, response_text, scenario_features, selected_option  # noqa: E402
+from rlhs_env import ACTION_NAMES, load_scenarios, read_jsonl, response_text, scenario_digest, scenario_features, selected_option  # noqa: E402
 from policy import RecommendationPolicy  # noqa: E402
 
 
@@ -107,6 +107,7 @@ def predict(args: argparse.Namespace, feedback: str) -> None:
             rows.append(
                 {
                     "scenario_id": scenario.scenario_id,
+                    "scenario_digest": scenario_digest(scenario),
                     "method": "rlhs_dpo" if feedback == "hindsight" else "rlhf_dpo",
                     "feedback": feedback,
                     "action": action,

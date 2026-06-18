@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Clean CPU compute-node rerun: regenerate procedural RLHS data, train immediate and hindsight DPO policies, evaluate outputs, and run validate.py --compare."
+milestone: method_runs
+notes: "Audit found stale-artifact risk and fixed it with scenario digests. Run a clean CPU compute-node reproduction to generate digest-matched predictions, evaluate, and validate before restoring core_claim."

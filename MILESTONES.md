@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -11,3 +11,7 @@
 ### [2026-06-18 19:35] - core_claim
 - `python validate.py --compare` passes with reproduced DPO results under `llama2_optimizer_alignment`.
 - Immediate-feedback DPO achieves high normalized satisfaction but negative true utility, while partial-hindsight DPO yields substantially higher downstream true utility, matching the paper's central RLHS claim at reduced scale.
+
+### [2026-06-18 20:05] - method_runs
+- Continuation audit reset the milestone one level below the prior claim.
+- Found and fixed a stale-artifact risk: predictions now include a stable scenario digest, and evaluation rejects outputs generated for a different procedural split. A fresh compute-node rerun is required before restoring `core_claim`.

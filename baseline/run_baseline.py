@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import ACTION_NAMES, load_scenarios, response_text, selected_option  # noqa: E402
+from rlhs_env import ACTION_NAMES, load_scenarios, response_text, scenario_digest, selected_option  # noqa: E402
 
 
 def main() -> None:
@@ -27,6 +27,7 @@ def main() -> None:
                 json.dumps(
                     {
                         "scenario_id": scenario.scenario_id,
+                        "scenario_digest": scenario_digest(scenario),
                         "method": args.policy,
                         "feedback": "fixed",
                         "action": action,

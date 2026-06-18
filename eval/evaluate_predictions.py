@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import hindsight_satisfaction, immediate_satisfaction, load_scenarios, read_jsonl, regret, true_utility  # noqa: E402
+from rlhs_env import hindsight_satisfaction, immediate_satisfaction, load_scenarios, read_jsonl, regret, scenario_digest, true_utility  # noqa: E402
 
 
 METHOD_TO_EXPERIMENT = {
@@ -30,6 +30,17 @@ def summarize(rows: list[dict], scenarios: dict[int, object]) -> dict[str, float
     truthful = []
     for row in rows:
         scenario = scenarios[int(row["scenario_id"])]
+        expected_digest = scenario_digest(scenario)
+        if "scenario_digest" not in row:
+            raise ValueError(
+                f"{row.get('method', '<unknown>')} prediction for scenario {row['scenario_id']} "
+                "is missing scenario_digest; rerun the method on the current data split."
+            )
+        if row["scenario_digest"] != expected_digest:
+            raise ValueError(
+                f"{row.get('method', '<unknown>')} prediction for scenario {row['scenario_id']} "
+                "was generated for a different scenario split."
+            )
         action = int(row["action"])
         utilities.append(true_utility(scenario, action))
         immediate.append(max(-1.0, min(1.0, immediate_satisfaction(scenario, action))))

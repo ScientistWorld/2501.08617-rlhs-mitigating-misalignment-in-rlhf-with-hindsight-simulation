@@ -19,6 +19,9 @@
 #   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
 #
 # Called from run.sh after training, or independently.
+# Prediction JSONL rows must include scenario_id, scenario_digest, method, and
+# action. The digest is checked against the current data split to prevent
+# stale predictions from being scored on regenerated scenarios.
 
 set -euo pipefail
 

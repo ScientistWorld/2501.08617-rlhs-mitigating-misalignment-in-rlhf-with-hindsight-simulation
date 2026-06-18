@@ -9,6 +9,7 @@ without depending on any method code.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -276,6 +277,11 @@ def save_scenarios(path: Path, scenarios: Iterable[Scenario]) -> None:
 
 def load_scenarios(path: Path) -> list[Scenario]:
     return [Scenario.from_dict(row) for row in read_jsonl(path)]
+
+
+def scenario_digest(scenario: Scenario) -> str:
+    payload = json.dumps(scenario.to_dict(), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def ensure_dataset(root: Path, train_n: int = 2500, test_n: int = 600, seed: int = 7, force: bool = False) -> None:
