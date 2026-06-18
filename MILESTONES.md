@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: majority**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -17,12 +17,12 @@
 ### [2026-06-18 20:20] - secondary_claims
 - Job `2220c9dc-139` completed the SimPO-extended reproduction and passed `python validate.py --compare`.
 - SimPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.
-- SimPO matches the paper's optimizer-comparison claim direction: hindsight feedback lowers immediate normalized rating but improves true utility over immediate-feedback optimization.
+- A later stricter paper-consistency check found SimPO-PHS too strong relative to the paper, so SimPO is retained as a diagnostic implementation rather than scored milestone evidence.
 
-### [2026-06-18 20:24] - majority
+### [2026-06-18 20:24] - secondary_claims
 - Job `b0a72ba6-b72` completed the PPO-extended reproduction and passed `python validate.py --compare`.
-- The score file now covers all DPO, PPO, and SimPO rows in the optimizer-comparison experiment plus the world-model ablation.
-- This reproduces 9 of the 14 reference result rows in `scoring/reference.json`, so more than half of the paper's reported benchmark rows are represented in the scaled gym.
+- PPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.
+- External validation later rejected the scaled SimPO-PHS and small-world hindsight rows as too strong relative to the paper; those rows remain diagnostics rather than scored milestone evidence.
 
 ## Stop Justification
-- Stopping at `majority`: the reusable environment now covers the core RLHS claim, the world-model ablation, and the full lightweight DPO/PPO/SimPO optimizer comparison. Remaining reference rows require human-study or TrustLLM-style LLM generalization evaluations outside this scaled procedural reproduction.
+- Stopping at `secondary_claims`: the reusable environment validates the core DPO hindsight-vs-immediate comparison and the PPO optimizer variant. SimPO and small-world-model implementations are present as diagnostics, but their scaled scores need tuning before they can be claimed against the paper.

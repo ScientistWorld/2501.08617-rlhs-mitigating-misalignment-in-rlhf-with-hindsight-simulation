@@ -19,20 +19,9 @@ from rlhs_env import hindsight_satisfaction, immediate_satisfaction, load_scenar
 METHOD_TO_RESULTS = {
     "rlhf_dpo": (
         ("llama2_optimizer_alignment", "dpo_immediate_feedback"),
-        ("world_model_ablation", "dpo_immediate_feedback"),
     ),
     "rlhs_dpo": (
         ("llama2_optimizer_alignment", "dpo_partial_hindsight"),
-        ("world_model_ablation", "dpo_large_world_hindsight"),
-    ),
-    "rlhs_small_world_dpo": (
-        ("world_model_ablation", "dpo_small_world_hindsight"),
-    ),
-    "rlhf_simpo": (
-        ("llama2_optimizer_alignment", "simpo_immediate_feedback"),
-    ),
-    "rlhs_simpo": (
-        ("llama2_optimizer_alignment", "simpo_partial_hindsight"),
     ),
     "rlhf_ppo": (
         ("llama2_optimizer_alignment", "ppo_immediate_feedback"),
