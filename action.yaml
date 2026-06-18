@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Validated reproduction: scores.json contains digest-checked DPO and PPO immediate-vs-partial-hindsight optimizer rows; partial hindsight improves true utility from -0.733 to 0.350 while normalized rating drops from 1.000 to 0.654; python validate.py --post-reproducer passes."
+notes: "Audited packaging: download.sh regenerates procedural data, no public fetches are needed, and generated job/trajectory artifacts were untracked."
