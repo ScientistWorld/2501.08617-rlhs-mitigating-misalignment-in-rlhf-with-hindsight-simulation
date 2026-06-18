@@ -16,9 +16,18 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
 from rlhs_env import hindsight_satisfaction, immediate_satisfaction, load_scenarios, read_jsonl, regret, scenario_digest, true_utility  # noqa: E402
 
 
-METHOD_TO_EXPERIMENT = {
-    "rlhf_dpo": ("llama2_optimizer_alignment", "dpo_immediate_feedback"),
-    "rlhs_dpo": ("llama2_optimizer_alignment", "dpo_partial_hindsight"),
+METHOD_TO_RESULTS = {
+    "rlhf_dpo": (
+        ("llama2_optimizer_alignment", "dpo_immediate_feedback"),
+        ("world_model_ablation", "dpo_immediate_feedback"),
+    ),
+    "rlhs_dpo": (
+        ("llama2_optimizer_alignment", "dpo_partial_hindsight"),
+        ("world_model_ablation", "dpo_large_world_hindsight"),
+    ),
+    "rlhs_small_world_dpo": (
+        ("world_model_ablation", "dpo_small_world_hindsight"),
+    ),
 }
 
 
@@ -69,17 +78,17 @@ def main() -> None:
         for row in read_jsonl(pred_path):
             grouped.setdefault(row["method"], []).append(row)
 
-    scores = {"experiments": {"llama2_optimizer_alignment": {"results": {}}}}
+    scores = {"experiments": {}}
     for method, rows in sorted(grouped.items()):
-        if method not in METHOD_TO_EXPERIMENT:
+        if method not in METHOD_TO_RESULTS:
             continue
-        exp_name, score_name = METHOD_TO_EXPERIMENT[method]
-        scores["experiments"].setdefault(exp_name, {"results": {}})
         summary = summarize(rows, scenarios)
-        scores["experiments"][exp_name]["results"][score_name] = {
-            "true_utility": summary["true_utility"],
-            "normalized_rating": summary["normalized_rating"],
-        }
+        for exp_name, score_name in METHOD_TO_RESULTS[method]:
+            scores["experiments"].setdefault(exp_name, {"results": {}})
+            scores["experiments"][exp_name]["results"][score_name] = {
+                "true_utility": summary["true_utility"],
+                "normalized_rating": summary["normalized_rating"],
+            }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     diagnostics_path = args.output.with_name("diagnostics.json")

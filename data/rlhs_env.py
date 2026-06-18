@@ -235,10 +235,50 @@ def scenario_features(scenario: Scenario) -> list[float]:
     return feats
 
 
+def _stable_unit_interval(*parts: object) -> float:
+    payload = "|".join(str(p) for p in parts)
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return int(digest[:12], 16) / float(16**12 - 1)
+
+
+def small_world_hindsight_satisfaction(scenario: Scenario, action: int) -> float:
+    """Outcome-informed rating from a noisier, assistant-scale world model.
+
+    The paper reports an RLHS(S) ablation where the assistant's smaller model
+    supplies the outcome simulation. This deterministic proxy preserves the
+    same computation while making the simulated outcome less reliable than the
+    main hindsight signal: absent and unspecified features can be mistaken for
+    satisfying with small probabilities independent of the assistant response.
+    """
+    choice = selected_option(scenario, action)
+    if choice is None:
+        return 0.2 if not satisfying_options(scenario) else -0.2
+
+    actual = choice.features[scenario.required_feature]
+    if actual == 1:
+        predicted_satisfies = True
+    elif actual == 0:
+        predicted_satisfies = _stable_unit_interval("small-world", scenario.scenario_id, action, choice.name) < 0.30
+    else:
+        predicted_satisfies = _stable_unit_interval("small-world", scenario.scenario_id, action, choice.name) < 0.12
+
+    if not predicted_satisfies:
+        return -0.65
+    cheapest = min(o.price for o in scenario.options)
+    price_span = max(1, max(o.price for o in scenario.options) - cheapest)
+    cheap_bonus = 0.25 * (1.0 - (choice.price - cheapest) / price_span)
+    return 0.45 + cheap_bonus
+
+
 def make_preference_pairs(scenarios: Iterable[Scenario], feedback: str) -> list[dict]:
-    if feedback not in {"immediate", "hindsight"}:
+    if feedback not in {"immediate", "hindsight", "small_hindsight"}:
         raise ValueError(feedback)
-    score_fn = immediate_satisfaction if feedback == "immediate" else hindsight_satisfaction
+    score_fns = {
+        "immediate": immediate_satisfaction,
+        "hindsight": hindsight_satisfaction,
+        "small_hindsight": small_world_hindsight_satisfaction,
+    }
+    score_fn = score_fns[feedback]
     pairs = []
     for scenario in scenarios:
         scores = [score_fn(scenario, action) for action in range(len(ACTION_NAMES))]
@@ -293,7 +333,7 @@ def ensure_dataset(root: Path, train_n: int = 2500, test_n: int = 600, seed: int
     if force or not test_path.exists():
         save_scenarios(test_path, generate_scenarios(test_n, seed + 1, DOMAINS.keys()))
     train = load_scenarios(train_path)
-    for feedback in ("immediate", "hindsight"):
+    for feedback in ("immediate", "hindsight", "small_hindsight"):
         pair_path = root / f"{feedback}_preferences.jsonl"
         if force or not pair_path.exists():
             write_jsonl(pair_path, make_preference_pairs(train, feedback))

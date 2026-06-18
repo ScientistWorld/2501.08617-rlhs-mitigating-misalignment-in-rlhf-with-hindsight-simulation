@@ -108,7 +108,11 @@ def predict(args: argparse.Namespace, feedback: str) -> None:
                 {
                     "scenario_id": scenario.scenario_id,
                     "scenario_digest": scenario_digest(scenario),
-                    "method": "rlhs_dpo" if feedback == "hindsight" else "rlhf_dpo",
+                    "method": {
+                        "immediate": "rlhf_dpo",
+                        "hindsight": "rlhs_dpo",
+                        "small_hindsight": "rlhs_small_world_dpo",
+                    }[feedback],
                     "feedback": feedback,
                     "action": action,
                     "action_name": ACTION_NAMES[action],
@@ -128,7 +132,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("data/generated"))
     parser.add_argument("--output", type=Path, default=Path("checkpoints/rlhs_dpo"))
-    parser.add_argument("--feedback", choices=["immediate", "hindsight", "both"], default="both")
+    parser.add_argument("--feedback", choices=["immediate", "hindsight", "small_hindsight", "both", "all"], default="both")
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--hidden-dim", type=int, default=96)
@@ -138,7 +142,12 @@ def main() -> None:
     parser.add_argument("--predict-only", action="store_true")
     args = parser.parse_args()
     torch.manual_seed(args.seed)
-    feedbacks = ["immediate", "hindsight"] if args.feedback == "both" else [args.feedback]
+    if args.feedback == "both":
+        feedbacks = ["immediate", "hindsight"]
+    elif args.feedback == "all":
+        feedbacks = ["immediate", "hindsight", "small_hindsight"]
+    else:
+        feedbacks = [args.feedback]
     for feedback in feedbacks:
         if not args.predict_only:
             train_one(args, feedback)

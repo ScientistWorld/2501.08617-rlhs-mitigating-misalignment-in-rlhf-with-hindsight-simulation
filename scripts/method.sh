@@ -11,7 +11,8 @@ set -euo pipefail
 cd /home/user
 
 python data/generate.py --output data/generated --force
-python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo "$@"
+python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo --feedback all "$@"
 bash scripts/evaluate.sh \
   checkpoints/rlhs_dpo/immediate/predictions.jsonl \
-  checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+  checkpoints/rlhs_dpo/hindsight/predictions.jsonl \
+  checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl

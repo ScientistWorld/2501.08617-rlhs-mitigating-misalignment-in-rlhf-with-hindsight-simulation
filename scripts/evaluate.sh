@@ -34,6 +34,7 @@ if [ "$#" -eq 0 ]; then
     checkpoints/baseline/optimistic/predictions.jsonl
     checkpoints/rlhs_dpo/immediate/predictions.jsonl
     checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+    checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl
   )
 else
   paths=("$@")

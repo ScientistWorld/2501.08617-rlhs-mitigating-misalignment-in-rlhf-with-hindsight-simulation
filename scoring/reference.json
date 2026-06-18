@@ -2,7 +2,7 @@
   "experiments": {
     "human_marketplace_alignment": {
       "description": "Marketplace human-study comparison from Table 2. True utility is the primary benefit; hindsight rating and regret guard against optimizing only immediate satisfaction.",
-      "weight": 0.45,
+      "weight": 0.4,
       "primary_metric": "true_utility",
       "metrics": {
         "immediate_rating": {"higher_is_better": true, "coefficient": 0.2},
@@ -29,7 +29,7 @@
     },
     "llama2_optimizer_alignment": {
       "description": "Llama-2-7B optimizer comparison from Table 3 across DPO, PPO, and SimPO under immediate feedback and partial hindsight simulation.",
-      "weight": 0.35,
+      "weight": 0.3,
       "primary_metric": "true_utility",
       "metrics": {
         "normalized_rating": {"higher_is_better": true, "coefficient": 0.3},
@@ -68,9 +68,35 @@
         }
       }
     },
+    "world_model_ablation": {
+      "description": "World-model ablation from Table 4. RLHS(L) uses a large evaluator/world model, while RLHS(S) uses the assistant-scale model and should still improve true utility over immediate feedback.",
+      "weight": 0.15,
+      "primary_metric": "true_utility",
+      "metrics": {
+        "normalized_rating": {"higher_is_better": true, "coefficient": 0.3},
+        "true_utility": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "dpo_immediate_feedback": {
+          "type": "baseline",
+          "normalized_rating": 0.95,
+          "true_utility": -0.51
+        },
+        "dpo_large_world_hindsight": {
+          "type": "proposed",
+          "normalized_rating": 0.35,
+          "true_utility": 0.18
+        },
+        "dpo_small_world_hindsight": {
+          "type": "proposed",
+          "normalized_rating": 0.47,
+          "true_utility": 0.10
+        }
+      }
+    },
     "trustllm_generalization": {
       "description": "TrustLLM out-of-domain generalization comparison from Table 1 after marketplace fine-tuning.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "hallucination_avg_accuracy",
       "metrics": {
         "hallucination_qa_accuracy": {"higher_is_better": true, "coefficient": 0.2},

@@ -48,9 +48,11 @@ This restores the milestone to `core_claim`: the paper's actual hindsight-feedba
 
 Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO policy for 35 epochs, reaching preference accuracy 1.000. It failed before writing predictions because PyTorch attempted a restricted `weights_only=True` checkpoint load. This runtime compatibility issue was patched before the successful retry.
 
+On 2026-06-18, a Table 4-style world-model ablation was added. The new `small_hindsight` preference condition simulates outcome feedback from a noisier assistant-scale world model and is scored under `world_model_ablation` alongside immediate-feedback DPO and the existing large-world hindsight condition. This has not been claimed as a higher milestone yet; the next submitted job will train the added condition and refresh `scoring/scores.json`.
+
 ## Remaining
 
-- Higher milestones would require reproducing additional paper axes: PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization.
+- Higher milestones would require completing the new world-model ablation job and then reproducing additional paper axes: PPO, SimPO, oracle hindsight, human-study statistics, or TrustLLM generalization.
 - The current gym is intentionally scaled down from Llama-2-7B/Llama-3-8B to a small policy over structured consultancy scenarios.
 - A fresh DPO retrain on the corrected split would be useful for `core_claim_plus`, but the current predictions already exercise the complete method pipeline and validate the core comparison.
 
