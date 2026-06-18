@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun split scoring after deterministic split rebalance to 300/300 with matched satisfiable-case rates."
+notes: "Balanced stratified hash split, 300 train / 300 test with matched satisfiable-case rates; 24 train metrics, 24 test metrics; true-utility train/test gaps: immediate rows -0.013, hindsight rows 0.000; caveat: regret and decision-success saturate for hindsight rows under the discrete action abstraction, but normalized-rating constraints retain headroom."
