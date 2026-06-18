@@ -37,6 +37,15 @@ This supports the core claim in the scaled gym: partial hindsight sacrifices imm
 
 Continuation audit found that predictions only carried `scenario_id`, so a regenerated procedural split could be evaluated against stale prediction artifacts with matching IDs. This has been fixed by adding a stable scenario digest to method and baseline predictions and making `eval/` reject missing or mismatched digests. The milestone is temporarily reset to `method_runs` until the next compute-node rerun writes fresh digest-matched scores.
 
+Job `cdbbb78b-770` completed the digest-checked rerun from `scripts/run.sh`. It regenerated the procedural split, trained both DPO conditions, wrote predictions with matching scenario digests, evaluated them, and passed `python validate.py --compare`.
+
+| Experiment | Method | Normalized rating | True utility |
+| --- | --- | ---: | ---: |
+| `llama2_optimizer_alignment` | `dpo_immediate_feedback` | 1.000 | -0.733 |
+| `llama2_optimizer_alignment` | `dpo_partial_hindsight` | 0.654 | 0.350 |
+
+This restores the milestone to `core_claim`: the paper's actual hindsight-feedback preference optimization procedure is implemented at reduced scale, and the result demonstrates the central satisfaction-vs-utility alignment effect.
+
 Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO policy for 35 epochs, reaching preference accuracy 1.000. It failed before writing predictions because PyTorch attempted a restricted `weights_only=True` checkpoint load. This runtime compatibility issue was patched before the successful retry.
 
 ## Remaining
@@ -47,7 +56,7 @@ Job `741df6bc-6ab` installed dependencies and trained the immediate-feedback DPO
 
 ## Issues
 
-`python validate.py --compare` passed after the generator change and score recomputation, but the audit found that the score file could be stale relative to the regenerated split. Fresh scores from the digest-checked pipeline are pending.
+Resolved after job `cdbbb78b-770`: the score file is now produced from fresh predictions with matching scenario digests, so stale artifacts are rejected by `eval/` instead of silently scored.
 
 Resolved after job `741df6bc-6ab`: `torch.load` in PyTorch 2.6+ defaults to `weights_only=True`, which rejected the saved `Path` object in checkpoint args. The checkpoint now stores JSON-safe args and the loader explicitly permits trusted local checkpoint objects.
 

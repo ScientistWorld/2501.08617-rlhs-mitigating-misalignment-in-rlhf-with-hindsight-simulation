@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Audit found stale-artifact risk and fixed it with scenario digests. Run a clean CPU compute-node reproduction to generate digest-matched predictions, evaluate, and validate before restoring core_claim."
+milestone: core_claim
+notes: "Digest-checked rerun cdbbb78b-770 completed successfully. Core RLHS-vs-immediate DPO claim is reproduced at reduced scale and validate.py --compare passes."
