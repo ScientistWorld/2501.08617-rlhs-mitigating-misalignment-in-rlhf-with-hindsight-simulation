@@ -41,5 +41,10 @@
 - Removed upstream generated datasets, figures, nested git metadata, and vendored third-party training source before committing the snapshot.
 - Prepared a CPU verification rerun to confirm the packaged workspace still reproduces and validates after the source-reference addition.
 
+### [2026-06-18 22:05] - secondary_claims
+- Completed final verification of method separation, scoring incentives, train/test evaluators, download portability, and reproduced scores.
+- Cleaned method-safe documentation and removed tracked generated workflow artifacts.
+- `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh checkpoints`, `bash scripts/evaluate_test.sh checkpoints`, and `python validate.py --compare` all pass.
+
 ## Current Scope
 - The packaged benchmark is complete at milestone `secondary_claims`; higher milestones would require tuning additional paper axes into paper-consistent numerical ranges.

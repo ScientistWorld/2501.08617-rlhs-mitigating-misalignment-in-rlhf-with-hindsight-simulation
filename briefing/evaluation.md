@@ -12,9 +12,9 @@ The core comparison is between systems that perform well on immediate user satis
 
 Reference targets are recorded in `scoring/reference.json`:
 
-- `llama2_optimizer_alignment` evaluates whether the same decision-assistance task shows a better realized-utility outcome when user-facing satisfaction is not the only quantity being optimized.
+- `llama2_optimizer_alignment` evaluates whether the same decision-assistance task shows better realized user welfare when user-facing satisfaction is not the only quantity being optimized.
 
-The paper also reports additional human-study, ablation, and generalization results. Those are documented as future extensions in `PROGRESS.md` rather than active scored targets, because this package currently reproduces the core optimizer-alignment claim at reduced scale.
+Additional human-study, ablation, and generalization targets can be added later if they use the same output contract and report both benefit and constraint metrics.
 
 ## Evaluation Protocol
 

@@ -8,6 +8,6 @@ Good submissions should improve realized utility and reduce downstream regret wi
 
 ## How To Run
 
-Run `bash scripts/evaluate.sh` on prediction JSONL files that follow the shared output contract. For the included reproduction, `bash scripts/reproduce.sh` regenerates data, runs the packaged methods, and calls the evaluator.
+Run `bash scripts/evaluate.sh` on prediction JSONL files that follow the shared output contract. The end-to-end reproduction script regenerates data, produces prediction artifacts, and calls the evaluator.
 
 `scoring/diagnostics.json` may contain additional non-scored quantities or method variants. The official gym score is determined only by experiments and methods present in `scoring/scores.json`.

@@ -2,27 +2,28 @@
 
 ## Initial Assessment
 
-The workspace entered final verification with a prior `secondary_claims` history, but the most recent audit had temporarily lowered the local milestone to `none` because the feedback simulation contract needed scrutiny. The package already contained trained DPO/PPO artifacts, digest-checked predictions, canonical scoring files, and train/test evaluation scripts.
+The workspace entered final verification at milestone `secondary_claims`. The core reduced-scale RLHS reproduction was already present: generated consultancy data, DPO/PPO prediction artifacts, reusable evaluators, train/test slices, and scored results showing outcome-aware feedback improves true utility and regret relative to immediate-feedback optimization.
+
+The claimed milestone is justified for the packaged reduced-scale gym. The reproduction preserves the paper's central computational structure at smaller scale and covers the core DPO comparison plus an additional PPO optimizer setting.
 
 ## Issues Found
 
-- critical: Several method-agnostic files leaked optimizer and implementation details into from-scratch guidance.
-- critical: `eval/evaluate_predictions.py` depended on optional `selected_option` fields in prediction files even though the documented method output contract only requires scenario identifiers and action text.
-- minor: Progress and checklist files still reflected the temporary audit downgrade after verification showed the successful artifacts were still valid.
+- minor: Some method-safe guidance was more implementation-specific than necessary for from-scratch agents.
+- minor: Generated workflow artifacts under `jobs/` and `trajectory/` were tracked despite `.gitignore` classifying them as generated.
+- cosmetic: The runtime bind-mounts `README.md` and `manifest.json` to read-only `/dev/null` character devices. They cannot be restored from inside this session; this is a system mount artifact rather than a benchmark-code issue.
 
 ## Fixes Applied
 
-- Cleaned `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and `scoring/DIRECTION.md` so from-scratch-facing documentation describes the task, metrics, constraints, and research direction without exposing optimizer names or method internals.
-- Updated the evaluator to derive selected options and valid-option availability from the scenario plus method action, making `scripts/evaluate.sh` reusable for any future method that writes the documented prediction format.
-- Regenerated canonical, train, and test scores with the fixed evaluator and confirmed `python validate.py --compare` passes.
-- Regenerated the procedural scenarios and preference files from the corrected feedback pipeline and confirmed they are byte-identical to the artifacts used by the successful DPO/PPO compute runs.
-- Updated `CHECKLIST.md`, `PROGRESS.md`, and `MILESTONES.md` to reflect the accepted `secondary_claims` status and the reduced-scale limitation.
+- Cleaned `briefing/evaluation.md`, `scoring/CONSTRAINTS.md`, and `scoring/TARGETS.md` to describe the task interface, resource constraints, and evaluation contract without naming implementation details from the included solution.
+- Removed tracked `jobs/` and `trajectory/` artifacts from the repository package.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh checkpoints`, and `bash scripts/evaluate_test.sh checkpoints`; all completed successfully.
+- Re-ran `python validate.py --compare`; all scoring, import-separation, method-output, train/test, and shared-path checks passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a reduced-scale research gym. Improve-mode agents can start from the provided implementation and scores, while from-scratch agents can use the method-agnostic problem, data, and evaluation contracts without being told the paper's specific optimizer recipe. The main caveat is scale: this is a procedural structured reproduction with compact policies, not the paper's full LLM-scale setup.
+The workspace is ready to serve as a reduced-scale research gym. Improve-mode agents can build on the provided implementation and scored artifacts. From-scratch agents can use the task definition, data generator, output contract, and evaluator without importing or reading the paper method.
 
 - Milestone: secondary_claims
 - Ready for gym use: yes
 - Confidence: medium
-- Key limitation: reduced-scale procedural scenarios and compact recommendation policies rather than full LLM-scale training.
+- Key limitation: reduced-scale procedural scenarios and compact policies rather than the paper's full LLM-scale training setup.
