@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: secondary_claims
-notes: "Verified reduced-scale RLHS gym; docs, scoring, and reusable evaluation are clean and validation passes."
+notes: "CPU smoke job: rerun the packaged scaled RLHS reproduction after adding the pruned upstream source reference, then regenerate train/test scores and validate."

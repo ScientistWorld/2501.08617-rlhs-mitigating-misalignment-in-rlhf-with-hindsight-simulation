@@ -103,6 +103,8 @@ Final verification on 2026-06-18 regenerated the procedural data and preference 
 
 This reaches `secondary_claims`: `scoring/scores.json` now covers validated DPO and PPO immediate-feedback versus partial-hindsight rows, demonstrating the core claim and an additional optimizer family.
 
+Packaging audit update: the official SafeRoboticsLab/RLHS repository was fetched at commit `ff2028e33a8c868b89eb3f6dc94c442ec082b8a7` and added under `method/upstream_RLHS/` as a pruned source-reference snapshot. Large generated preference/test data, figures, nested git metadata, and vendored LLaMA-Factory source were removed. The benchmark scripts continue to use the local scaled implementation and the separation rules remain unchanged.
+
 ## Remaining
 
 - Higher milestones would require tuning the SimPO and small-world-model variants back into paper-consistent ranges, or reproducing additional paper axes such as oracle hindsight, human-study statistics, or TrustLLM generalization.
@@ -120,6 +122,8 @@ Resolved after job `741df6bc-6ab`: `torch.load` in PyTorch 2.6+ defaults to `wei
 Resolved after validation failure attempt 1: the procedural split was too easy and produced a partial-hindsight score outside the allowed paper-consistency tolerance. The generator now enforces a lower satisfiable-case rate and `scripts/reproduce.sh` forces regeneration to avoid stale splits.
 
 Resolved after external validation attempt 1: the scored SimPO-PHS and small-world hindsight rows were outside the stricter paper-consistency tolerance. `eval/` now keeps those methods in `diagnostics.json` but omits them from `scores.json`; the final scored target contains only validated DPO and PPO rows.
+
+Resolved during packaging audit: the official upstream repository is now available as a small pruned reference tree, so future agents can inspect the paper authors' environment and training configuration without relying on an external network fetch.
 
 ## Deviations from Paper
 

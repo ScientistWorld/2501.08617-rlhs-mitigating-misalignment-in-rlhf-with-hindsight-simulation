@@ -36,5 +36,10 @@
 - Method-agnostic documentation was cleaned to remove optimizer and implementation details from from-scratch guidance.
 - `python validate.py --compare` passes with DPO and PPO immediate-feedback versus outcome-aware rows, supporting the core claim and an additional optimizer setting.
 
-## Stop Justification
-- Completed at milestone `secondary_claims`.
+### [2026-06-18 21:45] - secondary_claims
+- Added a pruned snapshot of the official SafeRoboticsLab/RLHS repository at commit `ff2028e33a8c868b89eb3f6dc94c442ec082b8a7`.
+- Removed upstream generated datasets, figures, nested git metadata, and vendored third-party training source before committing the snapshot.
+- Prepared a CPU verification rerun to confirm the packaged workspace still reproduces and validates after the source-reference addition.
+
+## Current Scope
+- The packaged benchmark is complete at milestone `secondary_claims`; higher milestones would require tuning additional paper axes into paper-consistent numerical ranges.
