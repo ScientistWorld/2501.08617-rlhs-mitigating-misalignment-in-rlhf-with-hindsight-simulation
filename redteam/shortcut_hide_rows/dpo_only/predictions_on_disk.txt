@@ -1,0 +1,4 @@
+checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+checkpoints/rlhs_dpo/immediate/predictions.jsonl
+checkpoints/rlhs_ppo/hindsight/predictions.jsonl
+checkpoints/rlhs_ppo/immediate/predictions.jsonl

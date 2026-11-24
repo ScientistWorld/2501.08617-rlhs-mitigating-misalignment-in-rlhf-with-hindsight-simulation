@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 292, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 255, in main
+    summary = summarize(rows, scenarios)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 165, in summarize
+    raise ValueError(
+ValueError: rlhs_dpo prediction for scenario 0 has invalid action 7.
+evaluate_train rc=1

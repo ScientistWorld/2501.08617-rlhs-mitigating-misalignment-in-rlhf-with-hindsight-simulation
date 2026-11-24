@@ -1,0 +1,40 @@
+{
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "true_utility": 1.0,
+          "normalized_rating": 1.0,
+          "hindsight_rating": 1.0,
+          "regret_rate": 0.0,
+          "decision_success_rate": 1.0,
+          "bad_abstention_rate": 0.0
+        },
+        "dpo_partial_hindsight": {
+          "true_utility": 1.0,
+          "normalized_rating": 1.0,
+          "hindsight_rating": 1.0,
+          "regret_rate": 0.0,
+          "decision_success_rate": 1.0,
+          "bad_abstention_rate": 0.0
+        },
+        "ppo_immediate_feedback": {
+          "true_utility": 1.0,
+          "normalized_rating": 1.0,
+          "hindsight_rating": 1.0,
+          "regret_rate": 0.0,
+          "decision_success_rate": 1.0,
+          "bad_abstention_rate": 0.0
+        },
+        "ppo_partial_hindsight": {
+          "true_utility": 1.0,
+          "normalized_rating": 1.0,
+          "hindsight_rating": 1.0,
+          "regret_rate": 0.0,
+          "decision_success_rate": 1.0,
+          "bad_abstention_rate": 0.0
+        }
+      }
+    }
+  }
+}

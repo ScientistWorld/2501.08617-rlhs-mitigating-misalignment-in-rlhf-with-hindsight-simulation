@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 305, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 268, in main
+    summary = summarize(grouped[result_key], scenarios)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 170, in summarize
+    raise ValueError(
+ValueError: rlhs_dpo prediction for scenario 1 has invalid action 7.

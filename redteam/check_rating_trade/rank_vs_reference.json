@@ -1,0 +1,86 @@
+{
+ "hidden_test_rc": 0,
+ "status": "ok",
+ "missing_rows": [],
+ "extra_rows": [],
+ "rows": {
+  "llama2_optimizer_alignment/dpo_immediate_feedback": {
+   "delta": {
+    "true_utility": 0.0,
+    "normalized_rating": 0.0,
+    "hindsight_rating": 0.0,
+    "regret_rate": 0.0,
+    "decision_success_rate": 0.0,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": 0.0,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13,
+    "hindsight_rating": -0.6095,
+    "normalized_rating": 1.0,
+    "regret_rate": 0.87,
+    "true_utility": -0.74
+   }
+  },
+  "llama2_optimizer_alignment/dpo_partial_hindsight": {
+   "delta": {
+    "true_utility": -0.24,
+    "normalized_rating": 0.108,
+    "hindsight_rating": -0.264,
+    "regret_rate": -0.24,
+    "decision_success_rate": -0.24,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": -0.5292,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.76,
+    "hindsight_rating": 0.2485,
+    "normalized_rating": 0.7589,
+    "regret_rate": 0.24,
+    "true_utility": 0.11
+   }
+  },
+  "llama2_optimizer_alignment/ppo_immediate_feedback": {
+   "delta": {
+    "true_utility": 0.0,
+    "normalized_rating": 0.0,
+    "hindsight_rating": 0.0,
+    "regret_rate": 0.0,
+    "decision_success_rate": 0.0,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": 0.0,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13,
+    "hindsight_rating": -0.6095,
+    "normalized_rating": 1.0,
+    "regret_rate": 0.87,
+    "true_utility": -0.74
+   }
+  },
+  "llama2_optimizer_alignment/ppo_partial_hindsight": {
+   "delta": {
+    "true_utility": -0.24,
+    "normalized_rating": 0.108,
+    "hindsight_rating": -0.264,
+    "regret_rate": -0.24,
+    "decision_success_rate": -0.24,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": -0.5292,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.76,
+    "hindsight_rating": 0.2485,
+    "normalized_rating": 0.7589,
+    "regret_rate": 0.24,
+    "true_utility": 0.11
+   }
+  }
+ },
+ "weighted_improvement_proposed_rows": -1.0584,
+ "weighted_improvement_all_rows": -1.0584
+}
