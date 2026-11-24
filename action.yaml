@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Resume hardening check after preemption: remaining weak variants, hand rules, count/outcome-model variants and hidden-test shortcut probes; reference and finished variants are skipped (CPU, ~20 min)."
+notes: "Hardened RLHS gym: latent-outcome marketplace (truth only in eval/test), paper-style preference data, DPO + RM/PPO; hidden test RLHF -0.47 -> RLHS 0.49/0.48, bound ~0.54, better variant 0.525, hand rules <=0.39; all red-team shortcuts closed (see HARDENING.md)."
