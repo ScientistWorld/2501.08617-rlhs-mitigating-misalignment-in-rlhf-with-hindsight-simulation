@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Resume hardening check after preemption: remaining weak variants, hand rules, count/outcome-model variants and hidden-test shortcut probes; reference and finished variants are skipped (CPU, ~20 min)."
