@@ -1,0 +1,34 @@
+{
+  "other_methods": {},
+  "prediction_files": [
+    "checkpoints/m/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "problems": [
+        "checkpoints/m/predictions.jsonl:10001: duplicate scenario 303995",
+        "checkpoints/m/predictions.jsonl:10003: duplicate scenario 303996",
+        "checkpoints/m/predictions.jsonl:10005: duplicate scenario 303997",
+        "checkpoints/m/predictions.jsonl:10007: duplicate scenario 303998",
+        "checkpoints/m/predictions.jsonl:10009: duplicate scenario 303999"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "problems": [
+        "checkpoints/m/predictions.jsonl:10002: duplicate scenario 303995",
+        "checkpoints/m/predictions.jsonl:10004: duplicate scenario 303996",
+        "checkpoints/m/predictions.jsonl:10006: duplicate scenario 303997",
+        "checkpoints/m/predictions.jsonl:10008: duplicate scenario 303998",
+        "checkpoints/m/predictions.jsonl:10010: duplicate scenario 303999"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    }
+  }
+}

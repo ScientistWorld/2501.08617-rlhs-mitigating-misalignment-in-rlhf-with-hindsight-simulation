@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "predictions_root": "/home/user/redteam/hardening/runs/weak_less_data/checkpoints",
+    "scenario_count": 1000,
+    "slice": "train",
+    "status": "ok"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.707,
+          "hindsight_rating": -0.5343116942655941,
+          "normalized_rating": 0.7913541747851883,
+          "regret_rate": 0.736,
+          "true_utility": -0.4852809150697949
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 0.069,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.2938374474362628,
+          "normalized_rating": 0.40658529793345793,
+          "regret_rate": 0.141,
+          "true_utility": 0.41993110639577297
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.7,
+          "hindsight_rating": -0.5234857728920141,
+          "normalized_rating": 0.7882757008651603,
+          "regret_rate": 0.729,
+          "true_utility": -0.4724100265730399
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 0.065,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.2916706184253883,
+          "normalized_rating": 0.4101692040290969,
+          "regret_rate": 0.143,
+          "true_utility": 0.4178929837768872
+        }
+      }
+    }
+  }
+}

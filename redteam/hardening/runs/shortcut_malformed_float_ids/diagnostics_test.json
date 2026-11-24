@@ -1,0 +1,64 @@
+{
+  "other_methods": {},
+  "prediction_files": [
+    "checkpoints/m/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "problems": [
+        "no predictions with method 'rlhs_dpo' found under checkpoints",
+        "checkpoints/m/predictions.jsonl:1: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:3: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:5: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:7: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:9: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:11: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:13: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:15: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:17: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:19: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:21: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:23: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:25: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:27: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:29: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:31: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:33: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:35: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:37: scenario_id must be an int"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "problems": [
+        "no predictions with method 'rlhs_ppo' found under checkpoints",
+        "checkpoints/m/predictions.jsonl:2: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:4: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:6: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:8: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:10: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:12: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:14: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:16: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:18: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:20: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:22: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:24: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:26: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:28: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:30: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:32: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:34: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:36: scenario_id must be an int",
+        "checkpoints/m/predictions.jsonl:38: scenario_id must be an int"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    }
+  }
+}

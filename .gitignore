@@ -240,3 +240,9 @@ redteam/hardening/_*.bak
 redteam/_scratch/
 tmp/
 __pycache__/
+redteam/hardening/REFERENCE_DONE
+redteam/hardening/runs/*/DONE
+# keep the hardening probe scores and logs (re-include after the generic runs/ rule)
+!redteam/hardening/runs/
+redteam/hardening/runs/*/checkpoints/
+redteam/hardening/runs/*/DONE

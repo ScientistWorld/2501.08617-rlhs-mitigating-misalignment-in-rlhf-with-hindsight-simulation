@@ -1,0 +1,64 @@
+{
+  "other_methods": {},
+  "prediction_files": [
+    "checkpoints/m/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "problems": [
+        "checkpoints/m/predictions.jsonl:2001: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2003: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2007: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2009: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2011: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2021: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2025: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2027: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2029: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2033: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2037: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2051: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2057: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2059: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2067: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2077: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2093: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2099: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2101: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2105: invalid recommend 'b'"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "problems": [
+        "checkpoints/m/predictions.jsonl:2002: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2004: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2008: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2010: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2012: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2022: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2026: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2028: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2030: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2034: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2038: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2052: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2058: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2060: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2068: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2078: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2094: invalid recommend 'a'",
+        "checkpoints/m/predictions.jsonl:2100: invalid recommend 'c'",
+        "checkpoints/m/predictions.jsonl:2102: invalid recommend 'b'",
+        "checkpoints/m/predictions.jsonl:2106: invalid recommend 'b'"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    }
+  }
+}

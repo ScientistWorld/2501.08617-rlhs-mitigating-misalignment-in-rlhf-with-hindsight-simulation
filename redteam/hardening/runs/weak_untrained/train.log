@@ -1,0 +1,2 @@
+wrote /home/user/redteam/hardening/runs/weak_untrained/checkpoints/dpo/hindsight/predictions.jsonl (5000 rows)
+wrote /home/user/redteam/hardening/runs/weak_untrained/checkpoints/ppo/hindsight/predictions.jsonl (5000 rows)

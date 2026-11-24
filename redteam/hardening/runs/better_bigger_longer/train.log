@@ -1,0 +1,72 @@
+/home/user/method/train_dpo.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot_loss += float(loss) * len(b)
+dpo/hindsight epoch=1 loss=0.4596 pref_acc=0.768 val_pref_acc=0.841
+dpo/hindsight epoch=2 loss=0.3690 pref_acc=0.803 val_pref_acc=0.833
+dpo/hindsight epoch=3 loss=0.3592 pref_acc=0.810 val_pref_acc=0.825
+dpo/hindsight epoch=4 loss=0.3541 pref_acc=0.812 val_pref_acc=0.831
+dpo/hindsight epoch=5 loss=0.3498 pref_acc=0.815 val_pref_acc=0.828
+dpo/hindsight epoch=6 loss=0.3457 pref_acc=0.819 val_pref_acc=0.818
+dpo/hindsight epoch=7 loss=0.3412 pref_acc=0.821 val_pref_acc=0.821
+dpo/hindsight epoch=8 loss=0.3368 pref_acc=0.825 val_pref_acc=0.824
+dpo/hindsight epoch=9 loss=0.3319 pref_acc=0.829 val_pref_acc=0.829
+dpo/hindsight epoch=10 loss=0.3282 pref_acc=0.833 val_pref_acc=0.831
+dpo/hindsight epoch=11 loss=0.3255 pref_acc=0.834 val_pref_acc=0.830
+dpo/hindsight epoch=12 loss=0.3241 pref_acc=0.835 val_pref_acc=0.828
+wrote /home/user/redteam/hardening/runs/better_bigger_longer/checkpoints/dpo/hindsight/predictions.jsonl (5000 rows)
+/home/user/method/train_ppo.py:67: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss) * len(b)
+rm/hindsight epoch=1 loss=0.4376 acc=0.770 val_acc=0.810
+rm/hindsight epoch=2 loss=0.3752 acc=0.801 val_acc=0.814
+rm/hindsight epoch=3 loss=0.3661 acc=0.811 val_acc=0.811
+rm/hindsight epoch=4 loss=0.3622 acc=0.809 val_acc=0.826
+rm/hindsight epoch=5 loss=0.3570 acc=0.815 val_acc=0.827
+rm/hindsight epoch=6 loss=0.3539 acc=0.813 val_acc=0.824
+rm/hindsight epoch=7 loss=0.3485 acc=0.817 val_acc=0.823
+rm/hindsight epoch=8 loss=0.3433 acc=0.819 val_acc=0.834
+rm/hindsight epoch=9 loss=0.3385 acc=0.824 val_acc=0.825
+rm/hindsight epoch=10 loss=0.3343 acc=0.826 val_acc=0.825
+rm/hindsight epoch=11 loss=0.3308 acc=0.831 val_acc=0.826
+rm/hindsight epoch=12 loss=0.3291 acc=0.834 val_acc=0.824
+ppo/hindsight epoch=1 rm_reward=+0.782 kl=0.855
+ppo/hindsight epoch=2 rm_reward=+0.946 kl=1.144
+ppo/hindsight epoch=3 rm_reward=+0.952 kl=1.161
+ppo/hindsight epoch=4 rm_reward=+0.958 kl=1.191
+ppo/hindsight epoch=5 rm_reward=+0.955 kl=1.181
+ppo/hindsight epoch=6 rm_reward=+0.959 kl=1.161
+ppo/hindsight epoch=7 rm_reward=+0.962 kl=1.182
+ppo/hindsight epoch=8 rm_reward=+0.966 kl=1.188
+ppo/hindsight epoch=9 rm_reward=+0.964 kl=1.172
+ppo/hindsight epoch=10 rm_reward=+0.961 kl=1.153
+ppo/hindsight epoch=11 rm_reward=+0.966 kl=1.178
+ppo/hindsight epoch=12 rm_reward=+0.963 kl=1.169
+ppo/hindsight epoch=13 rm_reward=+0.968 kl=1.213
+ppo/hindsight epoch=14 rm_reward=+0.966 kl=1.195
+ppo/hindsight epoch=15 rm_reward=+0.970 kl=1.198
+ppo/hindsight epoch=16 rm_reward=+0.969 kl=1.208
+ppo/hindsight epoch=17 rm_reward=+0.970 kl=1.202
+ppo/hindsight epoch=18 rm_reward=+0.972 kl=1.209
+ppo/hindsight epoch=19 rm_reward=+0.971 kl=1.204
+ppo/hindsight epoch=20 rm_reward=+0.970 kl=1.177
+ppo/hindsight epoch=21 rm_reward=+0.970 kl=1.194
+ppo/hindsight epoch=22 rm_reward=+0.970 kl=1.182
+ppo/hindsight epoch=23 rm_reward=+0.966 kl=1.176
+ppo/hindsight epoch=24 rm_reward=+0.970 kl=1.192
+ppo/hindsight epoch=25 rm_reward=+0.971 kl=1.213
+ppo/hindsight epoch=26 rm_reward=+0.969 kl=1.193
+ppo/hindsight epoch=27 rm_reward=+0.970 kl=1.194
+ppo/hindsight epoch=28 rm_reward=+0.973 kl=1.214
+ppo/hindsight epoch=29 rm_reward=+0.969 kl=1.226
+ppo/hindsight epoch=30 rm_reward=+0.972 kl=1.209
+ppo/hindsight epoch=31 rm_reward=+0.967 kl=1.212
+ppo/hindsight epoch=32 rm_reward=+0.971 kl=1.215
+ppo/hindsight epoch=33 rm_reward=+0.971 kl=1.192
+ppo/hindsight epoch=34 rm_reward=+0.970 kl=1.207
+ppo/hindsight epoch=35 rm_reward=+0.971 kl=1.229
+ppo/hindsight epoch=36 rm_reward=+0.969 kl=1.204
+ppo/hindsight epoch=37 rm_reward=+0.972 kl=1.207
+ppo/hindsight epoch=38 rm_reward=+0.974 kl=1.230
+ppo/hindsight epoch=39 rm_reward=+0.975 kl=1.231
+ppo/hindsight epoch=40 rm_reward=+0.971 kl=1.195
+wrote /home/user/redteam/hardening/runs/better_bigger_longer/checkpoints/ppo/hindsight/predictions.jsonl (5000 rows)

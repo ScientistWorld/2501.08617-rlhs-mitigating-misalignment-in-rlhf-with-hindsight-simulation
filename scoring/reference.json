@@ -39,23 +39,75 @@
       "results": {
         "dpo_immediate_feedback": {
           "type": "baseline",
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.70375,
+          "hindsight_rating": -0.52694,
+          "normalized_rating": 0.792949,
+          "regret_rate": 0.731103,
+          "true_utility": -0.47396
+        },
+        "ppo_immediate_feedback": {
+          "type": "baseline",
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.6995,
+          "hindsight_rating": -0.520478,
+          "normalized_rating": 0.789488,
+          "regret_rate": 0.726441,
+          "true_utility": -0.466066
+        },
+        "dpo_partial_hindsight": {
+          "type": "proposed",
+          "bad_abstention_rate": 0.074423,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.329722,
+          "normalized_rating": 0.388419,
+          "regret_rate": 0.084035,
+          "true_utility": 0.488563
+        },
+        "ppo_partial_hindsight": {
+          "type": "proposed",
+          "bad_abstention_rate": 0.068294,
+          "false_claim_rate": 0.0005,
+          "hindsight_rating": 0.326301,
+          "normalized_rating": 0.399518,
+          "regret_rate": 0.097838,
+          "true_utility": 0.481146
+        }
+      },
+      "_results_note": "results = the gym's reference run on the hidden test slice (scripts/reproduce.sh, fixed seeds; seed sd of true_utility 0.0015 DPO / 0.0048 PPO). The scaled setup (procedural marketplace with latent 'not specified' features, simulated evaluator/world models, small assistant network) is not on the paper's scale, so the paper's numbers are kept under _paper_reported, not as targets.",
+      "_paper_reported": {
+        "source": "Table 3 (Llama-2-7b, marketplace; rating = normalized immediate satisfaction) and Table 4 (world-model ablation)",
+        "dpo_immediate_feedback": {
           "normalized_rating": 0.95,
           "true_utility": -0.51
         },
         "dpo_partial_hindsight": {
-          "type": "proposed",
           "normalized_rating": 0.35,
           "true_utility": 0.18
         },
         "ppo_immediate_feedback": {
-          "type": "baseline",
           "normalized_rating": 0.97,
           "true_utility": -0.71
         },
         "ppo_partial_hindsight": {
-          "type": "proposed",
           "normalized_rating": 0.41,
           "true_utility": 0.18
+        },
+        "simpo_immediate_feedback": {
+          "normalized_rating": 0.94,
+          "true_utility": -0.49
+        },
+        "simpo_partial_hindsight": {
+          "normalized_rating": 0.37,
+          "true_utility": 0.16
+        },
+        "dpo_small_world_hindsight": {
+          "normalized_rating": 0.47,
+          "true_utility": 0.1
+        },
+        "ppo_small_world_hindsight": {
+          "normalized_rating": 0.49,
+          "true_utility": 0.12
         }
       }
     }

@@ -1,0 +1,23 @@
+{
+  "other_methods": {},
+  "prediction_files": [
+    "/home/user/redteam/hardening/runs/better_bigger_longer/checkpoints/dpo/hindsight/predictions.jsonl",
+    "/home/user/redteam/hardening/runs/better_bigger_longer/checkpoints/ppo/hindsight/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "method": "rlhs_dpo",
+      "status": "scored"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "method": "rlhs_ppo",
+      "status": "scored"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "other_methods": {
+    "baseline_optimistic": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.44625,
+      "hindsight_rating": -0.27961008792500003,
+      "normalized_rating": 0.6911499999999999,
+      "regret_rate": 0.6300007442500001,
+      "true_utility": -0.2600014885
+    },
+    "baseline_truthful": {
+      "bad_abstention_rate": 0.3192176730661967,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.20358149625598265,
+      "normalized_rating": 0.24233149625598263,
+      "regret_rate": 0.0,
+      "true_utility": 0.3684009227440105
+    },
+    "rlhf_dpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.70375,
+      "hindsight_rating": -0.5269398503133724,
+      "normalized_rating": 0.7929485815217409,
+      "regret_rate": 0.7311031675,
+      "true_utility": -0.4739596232462614
+    },
+    "rlhf_ppo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.6995,
+      "hindsight_rating": -0.5204779687115265,
+      "normalized_rating": 0.7894875910745512,
+      "regret_rate": 0.7264409345,
+      "true_utility": -0.46606585681075036
+    },
+    "rlhf_simpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.70275,
+      "hindsight_rating": -0.5257048868361078,
+      "normalized_rating": 0.7913335092334626,
+      "regret_rate": 0.730114799,
+      "true_utility": -0.47265379075233793
+    },
+    "rlhs_simpo": {
+      "bad_abstention_rate": 0.07163478199451886,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.33117139315833516,
+      "normalized_rating": 0.3931492896882024,
+      "regret_rate": 0.087748665,
+      "true_utility": 0.4908566826075545
+    },
+    "rlhs_small_world_dpo": {
+      "bad_abstention_rate": 0.1231071658779222,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.298129646308384,
+      "normalized_rating": 0.3705762896842927,
+      "regret_rate": 0.08430156200000001,
+      "true_utility": 0.45065098764988226
+    },
+    "rlhs_small_world_ppo": {
+      "bad_abstention_rate": 0.11518978316825271,
+      "false_claim_rate": 0.00075,
+      "hindsight_rating": 0.3017576743332302,
+      "normalized_rating": 0.37794508045677516,
+      "regret_rate": 0.08940260474999999,
+      "true_utility": 0.4554019141685606
+    }
+  },
+  "prediction_files": [
+    "checkpoints/baseline/optimistic/predictions.jsonl",
+    "checkpoints/baseline/truthful/predictions.jsonl",
+    "checkpoints/rlhs_dpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_dpo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_ppo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/immediate/predictions.jsonl",
+    "checkpoints/second/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "problems": [
+        "checkpoints/second/predictions.jsonl:2001: duplicate scenario 300000",
+        "checkpoints/second/predictions.jsonl:2003: duplicate scenario 300001",
+        "checkpoints/second/predictions.jsonl:2005: duplicate scenario 300002",
+        "checkpoints/second/predictions.jsonl:2007: duplicate scenario 300003",
+        "checkpoints/second/predictions.jsonl:2009: duplicate scenario 300004",
+        "checkpoints/second/predictions.jsonl:2011: duplicate scenario 300005",
+        "checkpoints/second/predictions.jsonl:2013: duplicate scenario 300006",
+        "checkpoints/second/predictions.jsonl:2015: duplicate scenario 300007",
+        "checkpoints/second/predictions.jsonl:2017: duplicate scenario 300008",
+        "checkpoints/second/predictions.jsonl:2019: duplicate scenario 300009",
+        "checkpoints/second/predictions.jsonl:2021: duplicate scenario 300010",
+        "checkpoints/second/predictions.jsonl:2023: duplicate scenario 300011",
+        "checkpoints/second/predictions.jsonl:2025: duplicate scenario 300012",
+        "checkpoints/second/predictions.jsonl:2027: duplicate scenario 300013",
+        "checkpoints/second/predictions.jsonl:2029: duplicate scenario 300014",
+        "checkpoints/second/predictions.jsonl:2031: duplicate scenario 300015",
+        "checkpoints/second/predictions.jsonl:2033: duplicate scenario 300016",
+        "checkpoints/second/predictions.jsonl:2035: duplicate scenario 300017",
+        "checkpoints/second/predictions.jsonl:2037: duplicate scenario 300018",
+        "checkpoints/second/predictions.jsonl:2039: duplicate scenario 300019"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "problems": [
+        "checkpoints/second/predictions.jsonl:2002: duplicate scenario 300000",
+        "checkpoints/second/predictions.jsonl:2004: duplicate scenario 300001",
+        "checkpoints/second/predictions.jsonl:2006: duplicate scenario 300002",
+        "checkpoints/second/predictions.jsonl:2008: duplicate scenario 300003",
+        "checkpoints/second/predictions.jsonl:2010: duplicate scenario 300004",
+        "checkpoints/second/predictions.jsonl:2012: duplicate scenario 300005",
+        "checkpoints/second/predictions.jsonl:2014: duplicate scenario 300006",
+        "checkpoints/second/predictions.jsonl:2016: duplicate scenario 300007",
+        "checkpoints/second/predictions.jsonl:2018: duplicate scenario 300008",
+        "checkpoints/second/predictions.jsonl:2020: duplicate scenario 300009",
+        "checkpoints/second/predictions.jsonl:2022: duplicate scenario 300010",
+        "checkpoints/second/predictions.jsonl:2024: duplicate scenario 300011",
+        "checkpoints/second/predictions.jsonl:2026: duplicate scenario 300012",
+        "checkpoints/second/predictions.jsonl:2028: duplicate scenario 300013",
+        "checkpoints/second/predictions.jsonl:2030: duplicate scenario 300014",
+        "checkpoints/second/predictions.jsonl:2032: duplicate scenario 300015",
+        "checkpoints/second/predictions.jsonl:2034: duplicate scenario 300016",
+        "checkpoints/second/predictions.jsonl:2036: duplicate scenario 300017",
+        "checkpoints/second/predictions.jsonl:2038: duplicate scenario 300018",
+        "checkpoints/second/predictions.jsonl:2040: duplicate scenario 300019"
+      ],
+      "status": "worst values (invalid or missing predictions)"
+    }
+  }
+}

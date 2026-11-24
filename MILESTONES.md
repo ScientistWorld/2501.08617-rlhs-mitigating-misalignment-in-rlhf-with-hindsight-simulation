@@ -46,5 +46,10 @@
 - Cleaned method-safe documentation and removed tracked generated workflow artifacts.
 - `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh checkpoints`, `bash scripts/evaluate_test.sh checkpoints`, and `python validate.py --compare` all pass.
 
+### [2026-11-24 18:50] - secondary_claims (hardening, iteration 11)
+- Rebuilt the gym after the red-team audit: marketplace scenarios (authors' categories, features, price ladders) whose "not specified" catalog entries hide a latent true feature status held only by `eval/test`; no oracle action (the assistant recommends A/B/C/none).
+- Paper-style preference data (two sampled responses per scenario, Boltzmann evaluator, immediate vs partial-hindsight feedback from large/small world models); DPO with the authors' settings and reward-model + PPO (Appendix E).
+- Hidden test: RLHF −0.47 → RLHS +0.49 (DPO) / +0.48 (PPO); immediate rating 0.79 → 0.39; small world model 0.45 (lower but positive, as Table 4); SimPO −0.47 → +0.49 (diagnostic). Best possible ≈ 0.54; a better (outcome-model) variant scores 0.525; hand rules ≤ 0.39. Details in `HARDENING.md`.
+
 ## Current Scope
 - The packaged benchmark is complete at milestone `secondary_claims`; higher milestones would require tuning additional paper axes into paper-consistent numerical ranges.

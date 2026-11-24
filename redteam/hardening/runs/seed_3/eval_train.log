@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "predictions_root": "/home/user/redteam/hardening/runs/seed_3/checkpoints",
+    "scenario_count": 1000,
+    "slice": "train",
+    "status": "ok"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.707,
+          "hindsight_rating": -0.5343116942655941,
+          "normalized_rating": 0.7913541747851883,
+          "regret_rate": 0.736,
+          "true_utility": -0.4852809150697949
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 0.072,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.322323599871839,
+          "normalized_rating": 0.3839550239877725,
+          "regret_rate": 0.086,
+          "true_utility": 0.47939194100037513
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.7,
+          "hindsight_rating": -0.5234857728920141,
+          "normalized_rating": 0.7882757008651603,
+          "regret_rate": 0.729,
+          "true_utility": -0.4724100265730399
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 0.071,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.3264533556893558,
+          "normalized_rating": 0.3866164827809352,
+          "regret_rate": 0.087,
+          "true_utility": 0.4832136740532615
+        }
+      }
+    }
+  }
+}

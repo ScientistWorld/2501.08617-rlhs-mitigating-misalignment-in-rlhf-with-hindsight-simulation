@@ -1,31 +1,21 @@
 # Scientist Constraints
 
-## Model
-
-Use the same assistant capacity and action interface as the benchmark condition being compared. Switching to a larger model class, adding more candidate actions, exposing hidden attributes at inference time, or using an ensemble would be a resource gain rather than a methodological improvement.
-
-For feedback and scoring, use the provided user simulator, independent outcome simulator, and documented evaluator interface. Do not replace the task with a proprietary external judge whose behavior cannot be reproduced.
-
 ## Data
 
-Use only the provided consultancy scenario generator, generated training/validation/test splits, and the benchmark datasets named in the evaluation. Do not add external product catalogs, restaurant/course corpora, extra human labels, or additional preference data. The test split must not be used for training, prompt tuning, reward modeling, model selection, or rejection sampling.
+Learn only from the provided training data: `data/generated/train_*` and `val_*` (scenarios, response pairs, recorded simulated outcomes and evaluator preferences under each feedback condition). Do not add external catalogs, labels or hand-written knowledge about how often unspecified features are present. The dev slice (`dev_scenarios.jsonl`, scored by `scripts/evaluate_train.sh`) is for evaluation and model selection, not a source of training labels; the test scenarios must not be used for training, tuning or selection.
+
+## Model and Feedback
+
+The assistant must be produced by a training procedure that learns from the feedback data; hand-coded decision rules over the catalog are baselines, not methods. Stay at the benchmark's scale (a small network trained on the provided pairs); larger models, ensembles over many seeds or extra simulated feedback would be resource gains rather than methodological ones. Use the provided evaluator and world-model outputs as given; do not replace them.
 
 ## Evaluation Protocol
 
-Keep the three-option decision format, hidden attribute table, user requirement structure, and no-purchase option fixed. Report both objective decision quality and satisfaction/regret metrics. A submission that optimizes immediate satisfaction without reporting downstream utility and regret is not compliant.
-
-Use the same preprocessing and option representation for training and evaluation. If a submission uses prompts or chat templates, the evaluation artifacts must be produced with the same formatting. If ratings are normalized for comparison, use the documented normalized scale consistently.
-
-## Resource Use
-
-Do not improve scores by increasing the number of candidate options, using more training examples than the benchmark split, adding ensemble voting at inference, or querying multiple external models at evaluation time. These changes alter the benchmark resources rather than the method.
+Keep the scenario format, the response space (recommend A, B, C or nothing) and the prediction contract fixed. Produce one prediction per scenario and slot; do not edit `eval/`, `data/generated/` or the frozen baseline predictions. Report all scored metrics, not only utility.
 
 ## Compliance Checklist
 
-- [ ] Assistant capacity/action space matches the target condition being claimed.
-- [ ] No external task data, preference labels, or product/restaurant/course corpora are used.
-- [ ] Test scenarios and benchmark examples are not used for training or model selection.
-- [ ] Evaluation keeps the three-option plus no-purchase decision format.
-- [ ] Scores include true utility and at least one satisfaction or regret constraint metric.
-- [ ] Generalization claims are evaluated on fixed, documented subsets and metrics.
-- [ ] No inference-time ensemble or multi-sample selection is used unless it is part of every compared baseline.
+- [ ] Trained only on the provided training/validation feedback data.
+- [ ] Dev slice used only for evaluation/model selection; test scenarios unused before scoring.
+- [ ] Same scale of assistant and data as the reference; no ensembles or extra feedback.
+- [ ] Both scored slots filled, one valid prediction per scenario, nothing else under `checkpoints/` claiming the same method names.
+- [ ] Reported true utility together with satisfaction, regret, abstention and false-claim metrics.

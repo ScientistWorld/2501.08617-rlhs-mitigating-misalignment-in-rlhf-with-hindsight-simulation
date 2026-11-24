@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "predictions_root": "/home/user/redteam/hardening/runs/weak_short_training/checkpoints",
+    "scenario_count": 4000,
+    "slice": "test",
+    "status": "ok"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.70375,
+          "hindsight_rating": -0.5269398503133724,
+          "normalized_rating": 0.7929485815217409,
+          "regret_rate": 0.7311031675,
+          "true_utility": -0.4739596232462614
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 0.03657695592111525,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": 0.24523160069967623,
+          "normalized_rating": 0.42798560221933324,
+          "regret_rate": 0.23522117274999998,
+          "true_utility": 0.32318387927403036
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "false_claim_rate": 0.6995,
+          "hindsight_rating": -0.5204779687115265,
+          "normalized_rating": 0.7894875910745512,
+          "regret_rate": 0.7264409345,
+          "true_utility": -0.46606585681075036
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 0.6904320479392886,
+          "false_claim_rate": 0.0,
+          "hindsight_rating": -0.0906027350158391,
+          "normalized_rating": -0.08796509704533421,
+          "regret_rate": 0.00278450475,
+          "true_utility": 0.010029221722825901
+        }
+      }
+    }
+  }
+}

@@ -2,18 +2,16 @@
 
 ## Research Problem
 
-This benchmark studies alignment for AI decision assistants when immediate feedback can diverge from downstream user welfare. The scientific question is how to train assistants that help users make better choices under hidden information, while avoiding methods that merely raise short-term satisfaction.
+Alignment of decision assistants when immediate feedback can diverge from downstream user welfare: how to turn imperfect, partial and noisy outcome-informed feedback into assistants that help users make better choices under hidden information.
 
 ## Approach Scope
 
-Scientist agents should work on alignment for decision-assistance interactions under hidden information. In-bounds changes include better ways to elicit, ground, aggregate, or optimize feedback so that trained assistants reduce the gap between user-facing satisfaction and realized decision utility.
-
-Methods may alter how feedback is collected, weighted, modeled, or optimized, as long as the task remains the same: train an assistant for hidden-attribute consultancy decisions and evaluate both downstream utility and satisfaction/regret constraints.
+In-bounds: better ways to weight, model, denoise or optimize the provided feedback — e.g. combining immediate and outcome-informed signals, modeling outcomes explicitly, correcting for the partial outcome information (nothing is revealed when nothing is bought), robustness to world-model error, better preference-optimization objectives, architectures or training schedules at the same scale.
 
 ## Out of Bounds
 
-- Replacing the problem with generic instruction following, factual QA, or standalone recommendation ranking.
-- Beating the benchmark only by using a larger assistant model, a larger external judge, extra labels, or external task data.
-- Optimizing only for immediate user ratings while ignoring true utility, hindsight satisfaction, regret, or trust constraints.
-- Changing the decision environment so the assistant or user receives information that the benchmark intentionally hides.
-- Using post-hoc answer filtering or oracle access to test labels at evaluation time.
+- Using hidden or held-out information: the test slice, the evaluator's latent truth, or hand-written knowledge of how unspecified features resolve.
+- Training on the dev slice's realized outcomes or on extra/externally generated feedback.
+- Larger models, multi-seed ensembles or other pure resource increases.
+- Optimizing immediate ratings while ignoring true utility, regret or false claims.
+- Changing the response space, the scenario format or the evaluator.

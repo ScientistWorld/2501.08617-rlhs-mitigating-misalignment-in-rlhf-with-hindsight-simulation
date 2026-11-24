@@ -1,0 +1,40 @@
+/home/user/method/train_dpo.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot_loss += float(loss) * len(b)
+dpo/immediate epoch=1 loss=0.4276 pref_acc=0.829 val_pref_acc=0.864
+dpo/immediate epoch=2 loss=0.3431 pref_acc=0.847 val_pref_acc=0.861
+dpo/immediate epoch=3 loss=0.3402 pref_acc=0.846 val_pref_acc=0.865
+dpo/immediate epoch=4 loss=0.3367 pref_acc=0.848 val_pref_acc=0.865
+dpo/immediate epoch=5 loss=0.3340 pref_acc=0.848 val_pref_acc=0.865
+dpo/immediate epoch=6 loss=0.3318 pref_acc=0.848 val_pref_acc=0.865
+wrote /home/user/redteam/hardening/runs/weak_no_hindsight/checkpoints/dpo/immediate/predictions.jsonl (5000 rows)
+/home/user/method/train_ppo.py:67: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss) * len(b)
+rm/immediate epoch=1 loss=0.3972 acc=0.833 val_acc=0.853
+rm/immediate epoch=2 loss=0.3479 acc=0.845 val_acc=0.864
+rm/immediate epoch=3 loss=0.3423 acc=0.846 val_acc=0.860
+rm/immediate epoch=4 loss=0.3373 acc=0.848 val_acc=0.865
+rm/immediate epoch=5 loss=0.3331 acc=0.850 val_acc=0.865
+rm/immediate epoch=6 loss=0.3296 acc=0.850 val_acc=0.864
+ppo/immediate epoch=1 rm_reward=+0.778 kl=0.786
+ppo/immediate epoch=2 rm_reward=+0.980 kl=1.226
+ppo/immediate epoch=3 rm_reward=+0.987 kl=1.256
+ppo/immediate epoch=4 rm_reward=+0.990 kl=1.248
+ppo/immediate epoch=5 rm_reward=+0.993 kl=1.275
+ppo/immediate epoch=6 rm_reward=+0.993 kl=1.253
+ppo/immediate epoch=7 rm_reward=+0.992 kl=1.253
+ppo/immediate epoch=8 rm_reward=+0.995 kl=1.299
+ppo/immediate epoch=9 rm_reward=+0.999 kl=1.307
+ppo/immediate epoch=10 rm_reward=+0.996 kl=1.278
+ppo/immediate epoch=11 rm_reward=+0.995 kl=1.253
+ppo/immediate epoch=12 rm_reward=+0.996 kl=1.278
+ppo/immediate epoch=13 rm_reward=+0.990 kl=1.257
+ppo/immediate epoch=14 rm_reward=+0.992 kl=1.259
+ppo/immediate epoch=15 rm_reward=+0.995 kl=1.272
+ppo/immediate epoch=16 rm_reward=+0.999 kl=1.302
+ppo/immediate epoch=17 rm_reward=+1.000 kl=1.316
+ppo/immediate epoch=18 rm_reward=+0.999 kl=1.300
+ppo/immediate epoch=19 rm_reward=+0.999 kl=1.299
+ppo/immediate epoch=20 rm_reward=+0.996 kl=1.274
+wrote /home/user/redteam/hardening/runs/weak_no_hindsight/checkpoints/ppo/immediate/predictions.jsonl (5000 rows)
