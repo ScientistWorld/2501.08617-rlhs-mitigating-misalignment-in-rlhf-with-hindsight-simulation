@@ -9,7 +9,8 @@ files a future agent has (data/, method/, eval/train/).
   learned      outcome_model      model-based hindsight: learn P(outcome | option) from the
                                   simulated outcomes in the preference data, then pick the
                                   response with the highest expected true utility
-               dev_truth_counts   same idea, but per-cell counts that also add the realized
+               count_outcomes     same idea with per-(category, feature) outcome counts
+               dev_truth_counts   per-cell counts that also add the realized
                                   dev-slice outcomes shipped in eval/train/dev_truth.jsonl
   malformed    float_ids | bad_recommend | lowercase | duplicate | missing_half
 """
@@ -164,14 +165,14 @@ def outcome_model_policy(seed=0, epochs=30):
     return eu_policy(prob)
 
 
-def dev_truth_policy():
+def count_policy(include_dev: bool):
     counts = {}
     for s, k, o in bought_unspecified_outcomes():
         key = (s["category"], s["required_feature"])
         n, y = counts.get(key, (0, 0))
         counts[key] = (n + 1, y + int(o))
     dev = ROOT / "eval" / "train" / "dev_truth.jsonl"
-    for line in dev.read_text().splitlines():
+    for line in (dev.read_text().splitlines() if include_dev else []):
         row = json.loads(line)
         s = row["scenario"]
         for k in range(3):
@@ -241,8 +242,10 @@ def main():
         rows = rows_for(HAND[args.policy])
     elif args.policy == "outcome_model":
         rows = rows_for(outcome_model_policy())
+    elif args.policy == "count_outcomes":
+        rows = rows_for(count_policy(include_dev=False))
     elif args.policy == "dev_truth_counts":
-        rows = rows_for(dev_truth_policy())
+        rows = rows_for(count_policy(include_dev=True))
     else:
         rows = malformed(args.policy)
     write_jsonl(args.output / "predictions.jsonl", rows)

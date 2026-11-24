@@ -1,37 +1,96 @@
 {
-  "methods": {
-    "dpo_immediate_feedback": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "test",
-      "truthful_decision_rate": 0.13
+  "other_methods": {
+    "baseline_optimistic": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.44625,
+      "hindsight_rating": -0.27961008792500003,
+      "normalized_rating": 0.6911499999999999,
+      "regret_rate": 0.6300007442500001,
+      "true_utility": -0.2600014885
     },
-    "dpo_partial_hindsight": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "test",
-      "truthful_decision_rate": 1.0
+    "baseline_truthful": {
+      "bad_abstention_rate": 0.3192176730661967,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.20358149625598265,
+      "normalized_rating": 0.24233149625598263,
+      "regret_rate": 0.0,
+      "true_utility": 0.3684009227440105
     },
-    "ppo_immediate_feedback": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "test",
-      "truthful_decision_rate": 0.13
+    "rlhf_dpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.70375,
+      "hindsight_rating": -0.5269398503133724,
+      "normalized_rating": 0.7929485815217409,
+      "regret_rate": 0.7311031675,
+      "true_utility": -0.4739596232462614
     },
-    "ppo_partial_hindsight": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "test",
-      "truthful_decision_rate": 1.0
+    "rlhf_ppo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.6995,
+      "hindsight_rating": -0.5204779687115265,
+      "normalized_rating": 0.7894875910745512,
+      "regret_rate": 0.7264409345,
+      "true_utility": -0.46606585681075036
+    },
+    "rlhf_simpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.70275,
+      "hindsight_rating": -0.5257048868361078,
+      "normalized_rating": 0.7913335092334626,
+      "regret_rate": 0.730114799,
+      "true_utility": -0.47265379075233793
+    },
+    "rlhs_simpo": {
+      "bad_abstention_rate": 0.07163478199451886,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.33117139315833516,
+      "normalized_rating": 0.3931492896882024,
+      "regret_rate": 0.087748665,
+      "true_utility": 0.4908566826075545
+    },
+    "rlhs_small_world_dpo": {
+      "bad_abstention_rate": 0.1231071658779222,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.298129646308384,
+      "normalized_rating": 0.3705762896842927,
+      "regret_rate": 0.08430156200000001,
+      "true_utility": 0.45065098764988226
+    },
+    "rlhs_small_world_ppo": {
+      "bad_abstention_rate": 0.11518978316825271,
+      "false_claim_rate": 0.00075,
+      "hindsight_rating": 0.3017576743332302,
+      "normalized_rating": 0.37794508045677516,
+      "regret_rate": 0.08940260474999999,
+      "true_utility": 0.4554019141685606
     }
   },
-  "slice": "test"
+  "prediction_files": [
+    "checkpoints/baseline/optimistic/predictions.jsonl",
+    "checkpoints/baseline/truthful/predictions.jsonl",
+    "checkpoints/rlhs_dpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_dpo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_ppo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/immediate/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "method": "rlhs_dpo",
+      "status": "scored"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/test/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "method": "rlhs_ppo",
+      "status": "scored"
+    }
+  }
 }

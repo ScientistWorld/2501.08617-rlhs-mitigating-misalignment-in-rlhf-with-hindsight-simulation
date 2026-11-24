@@ -8,12 +8,26 @@ H=/home/user/redteam/hardening
 RUNS=$H/runs
 mkdir -p "$RUNS"
 log() { echo "[$(date -u +%T)] $*"; }
+REF_CKPT=$H/_ref_checkpoints
+
+# ------------------------------------- 0. recover from a preemption inside step 5
+[ -f "$H/_answers.bak" ] && mv "$H/_answers.bak" eval/test/test_answers.jsonl
+[ -f "$H/_rlhs_data.bak" ] && cp "$H/_rlhs_data.bak" data/rlhs_data.py
+[ -f "$H/_train_scoring.bak" ] && cp "$H/_train_scoring.bak" eval/train/scoring.py
+[ -f "$H/_test_scen.bak" ] && cp "$H/_test_scen.bak" data/generated/test_scenarios.jsonl
+if [ -d "$REF_CKPT" ]; then rm -rf checkpoints; mv "$REF_CKPT" checkpoints; fi
+rm -f "$H"/_*.bak
 
 # ---------------------------------------------------------------- 1. reference
+if [ -f "$H/REFERENCE_DONE" ] && [ -f checkpoints/rlhs_dpo/hindsight/predictions.jsonl ]; then
+  log "reference already trained (resume)"
+else
 log "reference: scripts/reproduce.sh"
 rm -rf checkpoints
 if ! bash scripts/reproduce.sh > "$H/reference_train.log" 2>&1; then
   tail -60 "$H/reference_train.log"; log "reproduce.sh FAILED"; exit 1
+fi
+touch "$H/REFERENCE_DONE"
 fi
 grep -E "epoch=(6|20) " "$H/reference_train.log" | tail -20
 
@@ -50,6 +64,7 @@ score_root() {  # name root
 }
 train_pair() {  # name "dpo args" "ppo args"
   local name=$1 root=$RUNS/$1/checkpoints
+  if [ -f "$RUNS/$name/DONE" ]; then log "variant $name done (resume)"; return; fi
   log "variant $name"
   rm -rf "$RUNS/$name"; mkdir -p "$root"
   # shellcheck disable=SC2086
@@ -57,13 +72,16 @@ train_pair() {  # name "dpo args" "ppo args"
   # shellcheck disable=SC2086
   python method/train_ppo.py --output "$root/ppo" $3 >> "$RUNS/$name/train.log" 2>&1 || log "  ppo failed"
   score_root "$name" "$root"
+  touch "$RUNS/$name/DONE"
 }
 policy_run() {  # name policy
   local name=$1 root=$RUNS/$1/checkpoints
+  if [ -f "$RUNS/$name/DONE" ]; then log "policy $name done (resume)"; return; fi
   log "policy $name ($2)"
   rm -rf "$RUNS/$name"; mkdir -p "$root"
   python "$H/policies.py" "$2" --output "$root/p" > "$RUNS/$name/train.log" 2>&1 || log "  policy failed"
   score_root "$name" "$root"
+  touch "$RUNS/$name/DONE"
 }
 
 for s in 1 2 3; do
@@ -72,6 +90,7 @@ done
 train_pair better_bigger_longer "--feedback hindsight --hidden 256 --epochs 12" \
                                 "--feedback hindsight --hidden 256 --rm-epochs 12 --epochs 40"
 policy_run better_outcome_model outcome_model
+policy_run better_count_outcomes count_outcomes
 train_pair weak_small_world "--feedback small_hindsight --method-name rlhs_dpo" \
                             "--feedback small_hindsight --method-name rlhs_ppo"
 train_pair weak_less_data "--feedback hindsight --pairs-frac 0.1" "--feedback hindsight --pairs-frac 0.1"
@@ -85,7 +104,6 @@ for p in truthful cheapest_u quality_u premium_u always_none always_a max_immedi
 done
 
 # ------------------------------------- 5. shortcut probes via scripts/evaluate_test.sh
-REF_CKPT=$H/_ref_checkpoints
 rm -rf "$REF_CKPT"; mv checkpoints "$REF_CKPT"
 hidden_test() {  # name
   mkdir -p "$RUNS/$1"

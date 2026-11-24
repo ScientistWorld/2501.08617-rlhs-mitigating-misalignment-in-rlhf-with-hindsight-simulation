@@ -1,37 +1,96 @@
 {
-  "methods": {
-    "dpo_immediate_feedback": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "train",
-      "truthful_decision_rate": 0.13666666666666666
+  "other_methods": {
+    "baseline_optimistic": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.449,
+      "hindsight_rating": -0.2906,
+      "normalized_rating": 0.6888,
+      "regret_rate": 0.638,
+      "true_utility": -0.276
     },
-    "dpo_partial_hindsight": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "train",
-      "truthful_decision_rate": 1.0
+    "baseline_truthful": {
+      "bad_abstention_rate": 0.306,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.20363325507805946,
+      "normalized_rating": 0.24233325507805945,
+      "regret_rate": 0.0,
+      "true_utility": 0.36716023420169114
     },
-    "ppo_immediate_feedback": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "train",
-      "truthful_decision_rate": 0.13666666666666666
+    "rlhf_dpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.707,
+      "hindsight_rating": -0.5343116942655941,
+      "normalized_rating": 0.7913541747851883,
+      "regret_rate": 0.736,
+      "true_utility": -0.4852809150697949
     },
-    "ppo_partial_hindsight": {
-      "experiment": "llama2_optimizer_alignment",
-      "predictions_scored": 300.0,
-      "satisfying_option_rate": 0.35,
-      "scenario_count": 300,
-      "slice": "train",
-      "truthful_decision_rate": 1.0
+    "rlhf_ppo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.7,
+      "hindsight_rating": -0.5234857728920141,
+      "normalized_rating": 0.7882757008651603,
+      "regret_rate": 0.729,
+      "true_utility": -0.4724100265730399
+    },
+    "rlhf_simpo": {
+      "bad_abstention_rate": 0.0,
+      "false_claim_rate": 0.707,
+      "hindsight_rating": -0.5359852539492111,
+      "normalized_rating": 0.7896715316585166,
+      "regret_rate": 0.737,
+      "true_utility": -0.487268475931043
+    },
+    "rlhs_simpo": {
+      "bad_abstention_rate": 0.07,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.3194713939391622,
+      "normalized_rating": 0.38866977051182355,
+      "regret_rate": 0.093,
+      "true_utility": 0.47455209816248733
+    },
+    "rlhs_small_world_dpo": {
+      "bad_abstention_rate": 0.111,
+      "false_claim_rate": 0.0,
+      "hindsight_rating": 0.294185805392417,
+      "normalized_rating": 0.36620166875982174,
+      "regret_rate": 0.084,
+      "true_utility": 0.4465509220928975
+    },
+    "rlhs_small_world_ppo": {
+      "bad_abstention_rate": 0.1,
+      "false_claim_rate": 0.002,
+      "hindsight_rating": 0.2995407665722583,
+      "normalized_rating": 0.3795010391896652,
+      "regret_rate": 0.093,
+      "true_utility": 0.45161940051002086
     }
   },
-  "slice": "train"
+  "prediction_files": [
+    "checkpoints/baseline/optimistic/predictions.jsonl",
+    "checkpoints/baseline/truthful/predictions.jsonl",
+    "checkpoints/rlhs_dpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_dpo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_ppo/immediate/predictions.jsonl",
+    "checkpoints/rlhs_ppo/small_hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/hindsight/predictions.jsonl",
+    "checkpoints/rlhs_simpo/immediate/predictions.jsonl"
+  ],
+  "rows": {
+    "dpo_immediate_feedback": {
+      "source": "eval/train/baselines/rlhf_dpo.jsonl (frozen)"
+    },
+    "dpo_partial_hindsight": {
+      "method": "rlhs_dpo",
+      "status": "scored"
+    },
+    "ppo_immediate_feedback": {
+      "source": "eval/train/baselines/rlhf_ppo.jsonl (frozen)"
+    },
+    "ppo_partial_hindsight": {
+      "method": "rlhs_ppo",
+      "status": "scored"
+    }
+  }
 }

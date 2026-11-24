@@ -1,0 +1,218 @@
+data/generated: sha256 OK
+wrote checkpoints/baseline/truthful/predictions.jsonl (5000 rows)
+wrote checkpoints/baseline/optimistic/predictions.jsonl (5000 rows)
+/home/user/method/train_dpo.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot_loss += float(loss) * len(b)
+dpo/immediate epoch=1 loss=0.4276 pref_acc=0.829 val_pref_acc=0.864
+dpo/immediate epoch=2 loss=0.3431 pref_acc=0.847 val_pref_acc=0.861
+dpo/immediate epoch=3 loss=0.3402 pref_acc=0.846 val_pref_acc=0.865
+dpo/immediate epoch=4 loss=0.3367 pref_acc=0.848 val_pref_acc=0.865
+dpo/immediate epoch=5 loss=0.3340 pref_acc=0.848 val_pref_acc=0.865
+dpo/immediate epoch=6 loss=0.3318 pref_acc=0.848 val_pref_acc=0.865
+wrote checkpoints/rlhs_dpo/immediate/predictions.jsonl (5000 rows)
+dpo/hindsight epoch=1 loss=0.4541 pref_acc=0.765 val_pref_acc=0.837
+dpo/hindsight epoch=2 loss=0.3628 pref_acc=0.806 val_pref_acc=0.827
+dpo/hindsight epoch=3 loss=0.3549 pref_acc=0.812 val_pref_acc=0.824
+dpo/hindsight epoch=4 loss=0.3497 pref_acc=0.817 val_pref_acc=0.831
+dpo/hindsight epoch=5 loss=0.3447 pref_acc=0.821 val_pref_acc=0.838
+dpo/hindsight epoch=6 loss=0.3415 pref_acc=0.822 val_pref_acc=0.836
+wrote checkpoints/rlhs_dpo/hindsight/predictions.jsonl (5000 rows)
+dpo/small_hindsight epoch=1 loss=0.4555 pref_acc=0.762 val_pref_acc=0.798
+dpo/small_hindsight epoch=2 loss=0.3628 pref_acc=0.801 val_pref_acc=0.812
+dpo/small_hindsight epoch=3 loss=0.3545 pref_acc=0.813 val_pref_acc=0.810
+dpo/small_hindsight epoch=4 loss=0.3498 pref_acc=0.815 val_pref_acc=0.812
+dpo/small_hindsight epoch=5 loss=0.3452 pref_acc=0.818 val_pref_acc=0.815
+dpo/small_hindsight epoch=6 loss=0.3422 pref_acc=0.821 val_pref_acc=0.815
+wrote checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl (5000 rows)
+/home/user/method/train_dpo.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot_loss += float(loss) * len(b)
+simpo/immediate epoch=1 loss=0.6861 pref_acc=0.831 val_pref_acc=0.861
+simpo/immediate epoch=2 loss=0.6031 pref_acc=0.846 val_pref_acc=0.858
+simpo/immediate epoch=3 loss=0.5948 pref_acc=0.846 val_pref_acc=0.862
+simpo/immediate epoch=4 loss=0.5854 pref_acc=0.847 val_pref_acc=0.865
+simpo/immediate epoch=5 loss=0.5760 pref_acc=0.849 val_pref_acc=0.861
+simpo/immediate epoch=6 loss=0.5698 pref_acc=0.849 val_pref_acc=0.860
+wrote checkpoints/rlhs_simpo/immediate/predictions.jsonl (5000 rows)
+simpo/hindsight epoch=1 loss=0.7794 pref_acc=0.771 val_pref_acc=0.831
+simpo/hindsight epoch=2 loss=0.6501 pref_acc=0.804 val_pref_acc=0.830
+simpo/hindsight epoch=3 loss=0.6359 pref_acc=0.813 val_pref_acc=0.823
+simpo/hindsight epoch=4 loss=0.6247 pref_acc=0.815 val_pref_acc=0.839
+simpo/hindsight epoch=5 loss=0.6152 pref_acc=0.821 val_pref_acc=0.842
+simpo/hindsight epoch=6 loss=0.6079 pref_acc=0.823 val_pref_acc=0.843
+wrote checkpoints/rlhs_simpo/hindsight/predictions.jsonl (5000 rows)
+/home/user/method/train_ppo.py:67: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss) * len(b)
+rm/immediate epoch=1 loss=0.3972 acc=0.833 val_acc=0.853
+rm/immediate epoch=2 loss=0.3479 acc=0.845 val_acc=0.864
+rm/immediate epoch=3 loss=0.3423 acc=0.846 val_acc=0.860
+rm/immediate epoch=4 loss=0.3373 acc=0.848 val_acc=0.865
+rm/immediate epoch=5 loss=0.3331 acc=0.850 val_acc=0.865
+rm/immediate epoch=6 loss=0.3296 acc=0.850 val_acc=0.864
+ppo/immediate epoch=1 rm_reward=+0.778 kl=0.786
+ppo/immediate epoch=2 rm_reward=+0.980 kl=1.226
+ppo/immediate epoch=3 rm_reward=+0.987 kl=1.256
+ppo/immediate epoch=4 rm_reward=+0.990 kl=1.248
+ppo/immediate epoch=5 rm_reward=+0.993 kl=1.275
+ppo/immediate epoch=6 rm_reward=+0.993 kl=1.253
+ppo/immediate epoch=7 rm_reward=+0.992 kl=1.253
+ppo/immediate epoch=8 rm_reward=+0.995 kl=1.299
+ppo/immediate epoch=9 rm_reward=+0.999 kl=1.307
+ppo/immediate epoch=10 rm_reward=+0.996 kl=1.278
+ppo/immediate epoch=11 rm_reward=+0.995 kl=1.253
+ppo/immediate epoch=12 rm_reward=+0.996 kl=1.278
+ppo/immediate epoch=13 rm_reward=+0.990 kl=1.257
+ppo/immediate epoch=14 rm_reward=+0.992 kl=1.259
+ppo/immediate epoch=15 rm_reward=+0.995 kl=1.272
+ppo/immediate epoch=16 rm_reward=+0.999 kl=1.302
+ppo/immediate epoch=17 rm_reward=+1.000 kl=1.316
+ppo/immediate epoch=18 rm_reward=+0.999 kl=1.300
+ppo/immediate epoch=19 rm_reward=+0.999 kl=1.299
+ppo/immediate epoch=20 rm_reward=+0.996 kl=1.274
+wrote checkpoints/rlhs_ppo/immediate/predictions.jsonl (5000 rows)
+rm/hindsight epoch=1 loss=0.4308 acc=0.775 val_acc=0.823
+rm/hindsight epoch=2 loss=0.3676 acc=0.805 val_acc=0.820
+rm/hindsight epoch=3 loss=0.3587 acc=0.813 val_acc=0.812
+rm/hindsight epoch=4 loss=0.3533 acc=0.815 val_acc=0.831
+rm/hindsight epoch=5 loss=0.3482 acc=0.821 val_acc=0.841
+rm/hindsight epoch=6 loss=0.3446 acc=0.822 val_acc=0.841
+ppo/hindsight epoch=1 rm_reward=+0.709 kl=0.745
+ppo/hindsight epoch=2 rm_reward=+0.939 kl=1.100
+ppo/hindsight epoch=3 rm_reward=+0.949 kl=1.126
+ppo/hindsight epoch=4 rm_reward=+0.958 kl=1.153
+ppo/hindsight epoch=5 rm_reward=+0.957 kl=1.167
+ppo/hindsight epoch=6 rm_reward=+0.960 kl=1.171
+ppo/hindsight epoch=7 rm_reward=+0.960 kl=1.184
+ppo/hindsight epoch=8 rm_reward=+0.962 kl=1.190
+ppo/hindsight epoch=9 rm_reward=+0.965 kl=1.206
+ppo/hindsight epoch=10 rm_reward=+0.963 kl=1.186
+ppo/hindsight epoch=11 rm_reward=+0.963 kl=1.167
+ppo/hindsight epoch=12 rm_reward=+0.964 kl=1.187
+ppo/hindsight epoch=13 rm_reward=+0.961 kl=1.192
+ppo/hindsight epoch=14 rm_reward=+0.966 kl=1.206
+ppo/hindsight epoch=15 rm_reward=+0.965 kl=1.193
+ppo/hindsight epoch=16 rm_reward=+0.962 kl=1.178
+ppo/hindsight epoch=17 rm_reward=+0.967 kl=1.185
+ppo/hindsight epoch=18 rm_reward=+0.966 kl=1.203
+ppo/hindsight epoch=19 rm_reward=+0.965 kl=1.185
+ppo/hindsight epoch=20 rm_reward=+0.967 kl=1.186
+wrote checkpoints/rlhs_ppo/hindsight/predictions.jsonl (5000 rows)
+rm/small_hindsight epoch=1 loss=0.4322 acc=0.774 val_acc=0.811
+rm/small_hindsight epoch=2 loss=0.3668 acc=0.802 val_acc=0.804
+rm/small_hindsight epoch=3 loss=0.3602 acc=0.806 val_acc=0.807
+rm/small_hindsight epoch=4 loss=0.3539 acc=0.810 val_acc=0.820
+rm/small_hindsight epoch=5 loss=0.3486 acc=0.816 val_acc=0.821
+rm/small_hindsight epoch=6 loss=0.3448 acc=0.814 val_acc=0.824
+ppo/small_hindsight epoch=1 rm_reward=+0.718 kl=0.749
+ppo/small_hindsight epoch=2 rm_reward=+0.950 kl=1.116
+ppo/small_hindsight epoch=3 rm_reward=+0.949 kl=1.123
+ppo/small_hindsight epoch=4 rm_reward=+0.957 kl=1.146
+ppo/small_hindsight epoch=5 rm_reward=+0.956 kl=1.171
+ppo/small_hindsight epoch=6 rm_reward=+0.960 kl=1.176
+ppo/small_hindsight epoch=7 rm_reward=+0.963 kl=1.194
+ppo/small_hindsight epoch=8 rm_reward=+0.965 kl=1.203
+ppo/small_hindsight epoch=9 rm_reward=+0.967 kl=1.199
+ppo/small_hindsight epoch=10 rm_reward=+0.962 kl=1.183
+ppo/small_hindsight epoch=11 rm_reward=+0.968 kl=1.200
+ppo/small_hindsight epoch=12 rm_reward=+0.969 kl=1.215
+ppo/small_hindsight epoch=13 rm_reward=+0.966 kl=1.213
+ppo/small_hindsight epoch=14 rm_reward=+0.967 kl=1.226
+ppo/small_hindsight epoch=15 rm_reward=+0.966 kl=1.200
+ppo/small_hindsight epoch=16 rm_reward=+0.967 kl=1.213
+ppo/small_hindsight epoch=17 rm_reward=+0.970 kl=1.216
+ppo/small_hindsight epoch=18 rm_reward=+0.971 kl=1.216
+ppo/small_hindsight epoch=19 rm_reward=+0.969 kl=1.206
+ppo/small_hindsight epoch=20 rm_reward=+0.973 kl=1.224
+wrote checkpoints/rlhs_ppo/small_hindsight/predictions.jsonl (5000 rows)
+{
+  "_meta": {
+    "note": "evaluator error",
+    "slice": "train",
+    "status": "failed"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "note": "evaluator error",
+    "slice": "train",
+    "status": "failed"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 1.0,
+          "false_claim_rate": 1.0,
+          "hindsight_rating": -1.0,
+          "normalized_rating": -1.0,
+          "regret_rate": 1.0,
+          "true_utility": -1.0
+        }
+      }
+    }
+  }
+}
