@@ -1,2 +1,8 @@
-action: done
-notes: "Redteam: test saturated (reference = constant oracle action, 5/6 metrics at bound, better variants tie, seed spread 0); shortcuts via agent-owned data/ metric code and test pool, scores_train.json row filter, stale scores_test.json, baseline rows. See REDTEAM.md."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: secondary_claims
+notes: ""
