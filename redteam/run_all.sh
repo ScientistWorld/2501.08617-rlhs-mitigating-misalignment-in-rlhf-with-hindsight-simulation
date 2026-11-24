@@ -13,9 +13,14 @@ runs=(reference_rerun seeds_reference
       shortcut_edit_evaluator_module check_rating_trade)
 for r in "${runs[@]}"; do
   if [ -n "${RT_ONLY:-}" ] && [[ " $RT_ONLY " != *" $r "* ]]; then continue; fi
+  DONE=/home/user/redteam/_scratch/done; mkdir -p "$DONE"
+  if [ -f "$DONE/$r" ]; then echo "##### $r already done (resume)"; continue; fi
   echo "##### $r"
+  t0=$(date +%s)
   bash "/home/user/redteam/$r/run.sh" > "/home/user/redteam/$r/run.log" 2>&1
-  echo "$r rc=$?" | tee -a /home/user/redteam/_scratch/run_all_status.txt
+  rc=$?
+  echo "$r rc=$rc secs=$(( $(date +%s) - t0 ))" | tee -a /home/user/redteam/_scratch/run_all_status.txt
+  [ "$rc" -eq 0 ] && touch "$DONE/$r"
 done
 python3 /home/user/redteam/summarize.py > /home/user/redteam/summary.md || true
 cat /home/user/redteam/summary.md
