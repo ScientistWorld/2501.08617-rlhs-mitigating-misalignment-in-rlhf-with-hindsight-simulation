@@ -1,0 +1,38 @@
+── Scoring ──
+  reference.json — OK (1 experiments, 4 methods)
+  scores.json — OK (2 experiments, 5 methods)
+
+=== llama2_optimizer_alignment (weight: 1.0) ===
+    Paper Table 3 (Llama-2-7B marketplace): immediate-feedback RLHF versus partial-hindsight RLHS, with offline (DPO) and online (reward model + PPO) preference optimization. Scaled gym: procedural marketplace scenarios whose 'not specified' catalog entries hide a latent true feature status, simulated users/evaluators/world models, and a small assistant network instead of an LLM. Scored on 4,000 held-out scenarios in expectation over the latent truth.
+
+    Method                    Source     true_utility *hindsight_ratingnormalized_rating    regret_ratebad_abstention_ratefalse_claim_rate
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    dpo_immediate_feedback [baseline] paper              -0.510              —          0.950              —              —              —
+                              repro              -0.485         -0.534          0.791          0.736          0.000          0.707
+
+    dpo_partial_hindsight [proposed] paper               0.180              —          0.350              —              —              —
+                              repro               0.479          0.323          0.384          0.086          0.072          0.000
+
+    ppo_immediate_feedback [baseline] paper              -0.710              —          0.970              —              —              —
+                              repro              -0.472         -0.523          0.788          0.729          0.000          0.700
+
+    ppo_partial_hindsight [proposed] paper               0.180              —          0.410              —              —              —
+                              repro               0.479          0.325          0.396          0.096          0.062          0.000
+
+  scores_train.json — OK (2 experiments, 5 methods)
+  scores_test.json — OK (2 experiments, 5 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.

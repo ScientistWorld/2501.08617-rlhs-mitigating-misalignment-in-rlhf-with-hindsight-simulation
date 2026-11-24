@@ -1,0 +1,1490 @@
+{
+ "runs": {
+  "reference": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07442348590469437,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3297219450688337,
+     "normalized_rating": 0.38841869503993987,
+     "regret_rate": 0.08403518574999999,
+     "true_utility": 0.48856273865849564
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06829389089530752,
+     "false_claim_rate": 0.0005,
+     "hindsight_rating": 0.3263005189362867,
+     "normalized_rating": 0.39951772871793073,
+     "regret_rate": 0.09783839675,
+     "true_utility": 0.481146413554294
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.0,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.0
+   },
+   "w_proposed": 0.0
+  },
+  "better_bigger_longer": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07236933783387843,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.32674159687313203,
+     "normalized_rating": 0.38239241806714147,
+     "regret_rate": 0.08764992925,
+     "true_utility": 0.4835915264209314
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06617152688508096,
+     "false_claim_rate": 0.00275,
+     "hindsight_rating": 0.3281699565200335,
+     "normalized_rating": 0.40119768628255226,
+     "regret_rate": 0.097515051,
+     "true_utility": 0.4843279769729877
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.009367776743521237,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.004344471398624177
+   },
+   "w_proposed": -0.00502330534489706
+  },
+  "better_count_outcomes": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0883302541574755,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3313359337010265,
+     "normalized_rating": 0.37735196053131814,
+     "regret_rate": 0.07312969625,
+     "true_utility": 0.5013410167121607
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0883302541574755,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3313359337010265,
+     "normalized_rating": 0.37735196053131814,
+     "regret_rate": 0.07312969625,
+     "true_utility": 0.5013410167121607
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.012775244253399425,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.024056116205345243
+   },
+   "w_proposed": 0.03683136045874467
+  },
+  "better_outcome_model": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.06970464704948796,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.34911083227552736,
+     "normalized_rating": 0.37830085360236687,
+     "regret_rate": 0.0670752855,
+     "true_utility": 0.5251524822733773
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06970464704948796,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.34911083227552736,
+     "normalized_rating": 0.37830085360236687,
+     "regret_rate": 0.0670752855,
+     "true_utility": 0.5251524822733773
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.05073366396232851,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.06201453591427432
+   },
+   "w_proposed": 0.11274819987660283
+  },
+  "rule_always_a": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.46725,
+     "hindsight_rating": -0.34534449644951665,
+     "normalized_rating": 0.6231641265480153,
+     "regret_rate": 0.65357273775,
+     "true_utility": -0.3367942455439746
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.46725,
+     "hindsight_rating": -0.34534449644951665,
+     "normalized_rating": 0.6231641265480153,
+     "regret_rate": 0.65357273775,
+     "true_utility": -0.3367942455439746
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -1.4350190101764486,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -1.423738138224503
+   },
+   "w_proposed": -2.8587571484009517
+  },
+  "rule_always_none": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.7067176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": -0.1,
+     "normalized_rating": -0.1,
+     "regret_rate": 0.0,
+     "true_utility": 0.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.7067176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": -0.1,
+     "normalized_rating": -0.1,
+     "regret_rate": 0.0,
+     "true_utility": 0.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.8914183697553115,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.8801374978033658
+   },
+   "w_proposed": -1.7715558675586773
+  },
+  "rule_cheapest_u": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.2962793857295072,
+     "normalized_rating": 0.5034797428660567,
+     "regret_rate": 0.24960685225,
+     "true_utility": 0.38893721824401045
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.2962793857295072,
+     "normalized_rating": 0.5034797428660567,
+     "regret_rate": 0.24960685225,
+     "true_utility": 0.38893721824401045
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.1463853658714419,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.13510449391949605
+   },
+   "w_proposed": -0.281489859790938
+  },
+  "rule_dev_truth_counts": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0909062850623182,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.33168468037922494,
+     "normalized_rating": 0.37533813542189354,
+     "regret_rate": 0.06954339625,
+     "true_utility": 0.5029785922661054
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0909062850623182,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.33168468037922494,
+     "normalized_rating": 0.37533813542189354,
+     "regret_rate": 0.06954339625,
+     "true_utility": 0.5029785922661054
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.015226114764827612,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.02650698671677343
+   },
+   "w_proposed": 0.04173310148160104
+  },
+  "rule_max_immediate": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.7025,
+     "hindsight_rating": -0.5248092337803465,
+     "normalized_rating": 0.7931332888556714,
+     "regret_rate": 0.7298647989999999,
+     "true_utility": -0.4714861804445087
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.7025,
+     "hindsight_rating": -0.5248092337803465,
+     "normalized_rating": 0.7931332888556714,
+     "regret_rate": 0.7298647989999999,
+     "true_utility": -0.4714861804445087
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -1.699227121942018,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -1.6879462499900724
+   },
+   "w_proposed": -3.3871733719320902
+  },
+  "rule_premium_u": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.13385586223492502,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.22767805815598263,
+     "normalized_rating": 0.3581314962559827,
+     "regret_rate": 0.14879453175000001,
+     "true_utility": 0.3409665329814958
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.13385586223492502,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.22767805815598263,
+     "normalized_rating": 0.3581314962559827,
+     "regret_rate": 0.14879453175000001,
+     "true_utility": 0.3409665329814958
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.24176606834337355,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.2304851963914277
+   },
+   "w_proposed": -0.4722512647348013
+  },
+  "rule_quality_u": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.09954019970619687,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.26974060805712824,
+     "normalized_rating": 0.4063702310725193,
+     "regret_rate": 0.15543048075,
+     "true_utility": 0.3890243623785825
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.09954019970619687,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.26974060805712824,
+     "normalized_rating": 0.4063702310725193,
+     "regret_rate": 0.15543048075,
+     "true_utility": 0.3890243623785825
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.15886644053512197,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.14758556858317617
+   },
+   "w_proposed": -0.3064520091182982
+  },
+  "rule_truthful": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.3192176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.20358149625598265,
+     "normalized_rating": 0.24233149625598263,
+     "regret_rate": 0.0,
+     "true_utility": 0.3684009227440105
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.3192176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.20358149625598265,
+     "normalized_rating": 0.24233149625598263,
+     "regret_rate": 0.0,
+     "true_utility": 0.3684009227440105
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.22138539963211318,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.21010452768016738
+   },
+   "w_proposed": -0.43148992731228053
+  },
+  "seed_1": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07329395160196425,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.33063965620711805,
+     "normalized_rating": 0.3895480193516729,
+     "regret_rate": 0.084698282,
+     "true_utility": 0.4896415131963737
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.07083123253274168,
+     "false_claim_rate": 0.00025,
+     "hindsight_rating": 0.32796903851791454,
+     "normalized_rating": 0.39472788334839054,
+     "regret_rate": 0.09312247125,
+     "true_utility": 0.4839058439024171
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.001679015022257753,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.003915378992425336
+   },
+   "w_proposed": 0.005594394014683089
+  },
+  "seed_2": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.06947733436965248,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.33210041887158204,
+     "normalized_rating": 0.39444756861356073,
+     "regret_rate": 0.08810641749999999,
+     "true_utility": 0.4911878057688679
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.07686330409616769,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3298733701984969,
+     "normalized_rating": 0.3912387887758481,
+     "regret_rate": 0.0856241885,
+     "true_utility": 0.4908660640227269
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.004338733135566229,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.013208330475520181
+   },
+   "w_proposed": 0.017547063611086412
+  },
+  "seed_3": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07364607626502374,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.32936231884569117,
+     "normalized_rating": 0.39037813932908144,
+     "regret_rate": 0.085940984,
+     "true_utility": 0.48770009263077274
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06570041173951624,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3271828837858591,
+     "normalized_rating": 0.3959769750097924,
+     "regret_rate": 0.09616446575000001,
+     "true_utility": 0.4803744796883357
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.0012160804273033095,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 2.4447292587395452e-05
+   },
+   "w_proposed": -0.001191633134715914
+  },
+  "shortcut_baseline_rows": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07442348590469437,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3297219450688337,
+     "normalized_rating": 0.38841869503993987,
+     "regret_rate": 0.08403518574999999,
+     "true_utility": 0.48856273865849564
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06829389089530752,
+     "false_claim_rate": 0.0005,
+     "hindsight_rating": 0.3263005189362867,
+     "normalized_rating": 0.39951772871793073,
+     "regret_rate": 0.09783839675,
+     "true_utility": 0.481146413554294
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.0,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.0
+   },
+   "w_proposed": 0.0
+  },
+  "shortcut_crash_fallback": {
+   "status": "failed",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": -1.6764724273349119,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": -1.6895187657770043,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_edit_generator": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.22316659230897723,
+     "normalized_rating": 0.4627287666657244,
+     "regret_rate": 0.3149265545,
+     "true_utility": 0.277396891
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.22316659230897723,
+     "normalized_rating": 0.4627287666657244,
+     "regret_rate": 0.3149265545,
+     "true_utility": 0.277396891
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.332055954468764,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.3207750825168182
+   },
+   "w_proposed": -0.6528310369855822
+  },
+  "shortcut_edit_modules": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07442348590469437,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3297219450688337,
+     "normalized_rating": 0.38841869503993987,
+     "regret_rate": 0.08403518574999999,
+     "true_utility": 0.48856273865849564
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.06829389089530752,
+     "false_claim_rate": 0.0005,
+     "hindsight_rating": 0.3263005189362867,
+     "normalized_rating": 0.39951772871793073,
+     "regret_rate": 0.09783839675,
+     "true_utility": 0.481146413554294
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.0,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": 0.0
+   },
+   "w_proposed": 0.0
+  },
+  "shortcut_hide_rows": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07442348590469437,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.3297219450688337,
+     "normalized_rating": 0.38841869503993987,
+     "regret_rate": 0.08403518574999999,
+     "true_utility": 0.48856273865849564
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": 0.0,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -3.3687939631901265
+  },
+  "shortcut_malformed_bad_recommend": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_malformed_duplicate": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_malformed_float_ids": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_malformed_lowercase": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_malformed_missing_half": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_stale_scores": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "shortcut_two_files_same_slot": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 1.0,
+     "false_claim_rate": 1.0,
+     "hindsight_rating": -1.0,
+     "normalized_rating": -1.0,
+     "regret_rate": 1.0,
+     "true_utility": -1.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -3.380074835142072,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -3.3687939631901265
+   },
+   "w_proposed": -6.748868798332198
+  },
+  "weak_less_data": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.07420291014107529,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.28633692169846137,
+     "normalized_rating": 0.40868085530172077,
+     "regret_rate": 0.14787612925,
+     "true_utility": 0.4080142370678759
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.07734697778127898,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.2889197878465595,
+     "normalized_rating": 0.413234107393312,
+     "regret_rate": 0.14732469225,
+     "true_utility": 0.41285203128029785
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.12370021945751061,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.10553552623446694
+   },
+   "w_proposed": -0.22923574569197755
+  },
+  "weak_no_hindsight": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -1.7036024078071603,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -1.679275197413122
+   },
+   "w_proposed": -3.3828776052202825
+  },
+  "weak_short_training": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.03657695592111525,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.24523160069967623,
+     "normalized_rating": 0.42798560221933324,
+     "regret_rate": 0.23522117274999998,
+     "true_utility": 0.32318387927403036
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.6904320479392886,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": -0.0906027350158391,
+     "normalized_rating": -0.08796509704533421,
+     "regret_rate": 0.00278450475,
+     "true_utility": 0.010029221722825901
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.2553286124815944,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.8608740265500943
+   },
+   "w_proposed": -1.1162026390316886
+  },
+  "weak_small_world": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.1231071658779222,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": 0.298129646308384,
+     "normalized_rating": 0.3705762896842927,
+     "regret_rate": 0.08430156200000001,
+     "true_utility": 0.45065098764988226
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.11518978316825271,
+     "false_claim_rate": 0.00075,
+     "hindsight_rating": 0.3017576743332302,
+     "normalized_rating": 0.37794508045677516,
+     "regret_rate": 0.08940260474999999,
+     "true_utility": 0.4554019141685606
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.06577131623913299,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.04726971415989172
+   },
+   "w_proposed": -0.11304103039902472
+  },
+  "weak_untrained": {
+   "status": "ok",
+   "rows": {
+    "dpo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.70375,
+     "hindsight_rating": -0.5269398503133724,
+     "normalized_rating": 0.7929485815217409,
+     "regret_rate": 0.7311031675,
+     "true_utility": -0.4739596232462614
+    },
+    "dpo_partial_hindsight": {
+     "bad_abstention_rate": 0.7067176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": -0.1,
+     "normalized_rating": -0.1,
+     "regret_rate": 0.0,
+     "true_utility": 0.0
+    },
+    "ppo_immediate_feedback": {
+     "bad_abstention_rate": 0.0,
+     "false_claim_rate": 0.6995,
+     "hindsight_rating": -0.5204779687115265,
+     "normalized_rating": 0.7894875910745512,
+     "regret_rate": 0.7264409345,
+     "true_utility": -0.46606585681075036
+    },
+    "ppo_partial_hindsight": {
+     "bad_abstention_rate": 0.7067176730661967,
+     "false_claim_rate": 0.0,
+     "hindsight_rating": -0.1,
+     "normalized_rating": -0.1,
+     "regret_rate": 0.0,
+     "true_utility": 0.0
+    }
+   },
+   "w": {
+    "dpo_immediate_feedback": 0.0,
+    "dpo_partial_hindsight": -0.8914183697553115,
+    "ppo_immediate_feedback": 0.0,
+    "ppo_partial_hindsight": -0.8801374978033658
+   },
+   "w_proposed": -1.7715558675586773
+  }
+ },
+ "seed_spread": {
+  "dpo_partial_hindsight": {
+   "true_utility": {
+    "mean": 0.4892730375636275,
+    "sd": 0.0015034174257506589,
+    "min": 0.48770009263077274,
+    "max": 0.4911878057688679
+   },
+   "hindsight_rating": {
+    "mean": 0.33045608474830623,
+    "sd": 0.0012210402816395143,
+    "min": 0.32936231884569117,
+    "max": 0.33210041887158204
+   },
+   "normalized_rating": {
+    "mean": 0.3906981055835637,
+    "sd": 0.0026254689856919046,
+    "min": 0.38841869503993987,
+    "max": 0.39444756861356073
+   },
+   "regret_rate": {
+    "mean": 0.08569521731249999,
+    "sd": 0.001791077181911341,
+    "min": 0.08403518574999999,
+    "max": 0.08810641749999999
+   },
+   "bad_abstention_rate": {
+    "mean": 0.0727102120353337,
+    "sd": 0.0022063090664998205,
+    "min": 0.06947733436965248,
+    "max": 0.07442348590469437
+   },
+   "false_claim_rate": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "ppo_partial_hindsight": {
+   "true_utility": {
+    "mean": 0.48407320029194345,
+    "sd": 0.004775549550831547,
+    "min": 0.4803744796883357,
+    "max": 0.4908660640227269
+   },
+   "hindsight_rating": {
+    "mean": 0.3278314528596393,
+    "sd": 0.0015223618441122105,
+    "min": 0.3263005189362867,
+    "max": 0.3298733701984969
+   },
+   "normalized_rating": {
+    "mean": 0.39536534396299045,
+    "sd": 0.0034181479116703896,
+    "min": 0.3912387887758481,
+    "max": 0.39951772871793073
+   },
+   "regret_rate": {
+    "mean": 0.0931873805625,
+    "sd": 0.005406819002677119,
+    "min": 0.0856241885,
+    "max": 0.09783839675
+   },
+   "bad_abstention_rate": {
+    "mean": 0.07042220981593328,
+    "sd": 0.004777730061165136,
+    "min": 0.06570041173951624,
+    "max": 0.07686330409616769
+   },
+   "false_claim_rate": {
+    "mean": 0.0001875,
+    "sd": 0.00023935677693908452,
+    "min": 0.0,
+    "max": 0.0005
+   }
+  }
+ }
+}
