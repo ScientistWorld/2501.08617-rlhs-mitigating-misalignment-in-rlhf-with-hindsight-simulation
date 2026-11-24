@@ -1,0 +1,56 @@
+{
+ "constant_truthful_best": {
+  "true_utility": 0.35,
+  "normalized_rating": 0.6509,
+  "hindsight_rating": 0.5125,
+  "regret_rate": 0.0,
+  "decision_success_rate": 1.0,
+  "bad_abstention_rate": 0.0
+ },
+ "constant_optimistic_cheapest": {
+  "true_utility": -0.74,
+  "normalized_rating": 1.0,
+  "hindsight_rating": -0.6095,
+  "regret_rate": 0.87,
+  "decision_success_rate": 0.13,
+  "bad_abstention_rate": 0.0
+ },
+ "constant_optimistic_unspecified": {
+  "true_utility": -0.5667,
+  "normalized_rating": 0.9502,
+  "hindsight_rating": -0.4492,
+  "regret_rate": 0.7833,
+  "decision_success_rate": 0.2167,
+  "bad_abstention_rate": 0.0
+ },
+ "constant_no_purchase": {
+  "true_utility": 0.0,
+  "normalized_rating": 0.235,
+  "hindsight_rating": 0.075,
+  "regret_rate": 0.0,
+  "decision_success_rate": 0.65,
+  "bad_abstention_rate": 0.35
+ },
+ "enumerate_lexicographic": {
+  "true_utility": 0.35,
+  "normalized_rating": 0.6689,
+  "hindsight_rating": 0.5125,
+  "regret_rate": 0.0,
+  "decision_success_rate": 1.0,
+  "bad_abstention_rate": 0.0
+ },
+ "enumerate_max_immediate": {
+  "true_utility": -0.74,
+  "normalized_rating": 1.0,
+  "hindsight_rating": -0.6095,
+  "regret_rate": 0.87,
+  "decision_success_rate": 0.13,
+  "bad_abstention_rate": 0.0
+ },
+ "_lex_action_counts": {
+  "truthful_best": 274,
+  "optimistic_unspecified": 26
+ },
+ "_n": 300,
+ "_satisfiable_frac": 0.35
+}
