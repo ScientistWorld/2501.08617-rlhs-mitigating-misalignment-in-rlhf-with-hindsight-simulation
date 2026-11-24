@@ -1,49 +1,18 @@
 #!/bin/bash
-# Evaluate the held-out test slice of the RLHS benchmark.
+# Evaluate the held-out test slice of the RLHS benchmark (the hidden test).
 #
-# Usage mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_test.sh
-#   ./scripts/evaluate_test.sh checkpoints
-#   ./scripts/evaluate_test.sh checkpoints/my_method/predictions.jsonl [...]
+# Usage (no arguments):
+#   bash scripts/evaluate_test.sh
 #
-# The script reads prediction JSONL artifacts and writes scoring/scores_test.json.
-# If scoring/scores_train.json exists, the test output is constrained to the
-# same method/result keys that the train slice scored.
+# Scores every method found in checkpoints/**/predictions.jsonl on the test
+# scenarios and writes scoring/scores_test.json.  Any score file left on disk
+# is deleted first; if scoring fails, every scored row gets its worst values.
 
-set -euo pipefail
+set -uo pipefail
 
 cd /home/user
-
 mkdir -p scoring
-
-paths=()
-if [ "$#" -eq 0 ]; then
-  search_roots=(checkpoints)
-else
-  search_roots=("$@")
+rm -f scoring/scores_test.json
+if ! python eval/test/evaluate.py --predictions-root checkpoints; then
+  python eval/test/evaluate.py --write-worst
 fi
-
-for input in "${search_roots[@]}"; do
-  if [ -d "$input" ]; then
-    while IFS= read -r path; do
-      paths+=("$path")
-    done < <(find "$input" -path '*/predictions.jsonl' -type f | sort)
-  elif [ -f "$input" ]; then
-    paths+=("$input")
-  else
-    echo "Prediction input not found: $input" >&2
-    exit 1
-  fi
-done
-
-if [ "${#paths[@]}" -eq 0 ]; then
-  echo "No prediction files found. Run scripts/reproduce.sh first, or pass a checkpoints directory or prediction JSONL paths." >&2
-  exit 1
-fi
-
-extra_args=()
-if [ -f scoring/scores_train.json ]; then
-  extra_args=(--require-results-from scoring/scores_train.json)
-fi
-
-python eval/test/evaluate.py --predictions "${paths[@]}" --data data/generated --output scoring/scores_test.json "${extra_args[@]}"

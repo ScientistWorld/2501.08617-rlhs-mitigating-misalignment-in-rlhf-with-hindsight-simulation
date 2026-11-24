@@ -1,47 +1,16 @@
 #!/bin/bash
-# Evaluate the visible train slice of the RLHS benchmark.
+# Evaluate the visible train/dev slice of the RLHS benchmark.
 #
-# Usage mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_train.sh
-#   ./scripts/evaluate_train.sh checkpoints
-#   ./scripts/evaluate_train.sh checkpoints/my_method/predictions.jsonl [...]
+# Usage (no arguments):
+#   bash scripts/evaluate_train.sh
 #
-# The script reads prediction JSONL artifacts and writes scoring/scores_train.json.
+# Scores every method found in checkpoints/**/predictions.jsonl on the dev
+# scenarios (data/generated/dev_scenarios.jsonl) and writes
+# scoring/scores_train.json; other method names go to
+# scoring/diagnostics_train.json.  See scripts/evaluate.sh for the contract.
 
 set -euo pipefail
 
 cd /home/user
-
 mkdir -p scoring
-
-paths=()
-if [ "$#" -eq 0 ]; then
-  search_roots=(checkpoints)
-else
-  search_roots=("$@")
-fi
-
-for input in "${search_roots[@]}"; do
-  if [ -d "$input" ]; then
-    while IFS= read -r path; do
-      paths+=("$path")
-    done < <(find "$input" -path '*/predictions.jsonl' -type f | sort)
-  elif [ -f "$input" ]; then
-    paths+=("$input")
-  else
-    echo "Prediction input not found: $input" >&2
-    exit 1
-  fi
-done
-
-if [ "${#paths[@]}" -eq 0 ]; then
-  echo "No prediction files found. Run scripts/reproduce.sh first, or pass a checkpoints directory or prediction JSONL paths." >&2
-  exit 1
-fi
-
-extra_args=()
-if [ -f scoring/scores.json ]; then
-  extra_args=(--require-results-from scoring/scores.json)
-fi
-
-python eval/train/evaluate.py --predictions "${paths[@]}" --data data/generated --output scoring/scores_train.json "${extra_args[@]}"
+python eval/train/evaluate.py --predictions-root checkpoints

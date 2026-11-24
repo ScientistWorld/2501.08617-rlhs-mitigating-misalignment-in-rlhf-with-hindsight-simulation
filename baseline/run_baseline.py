@@ -1,44 +1,50 @@
 #!/usr/bin/env python3
-"""Simple non-hindsight baseline policies for the RLHS benchmark."""
+"""Fixed, untrained heuristic assistants (unscored diagnostics).
+
+  truthful    recommend the cheapest option whose catalog lists the required
+              feature as present (claim "has"); otherwise recommend nothing
+  optimistic  recommend the cheapest option and claim it has the feature
+"""
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import ACTION_NAMES, load_scenarios, response_text, scenario_digest, selected_option  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
+from rlhs_data import OPTION_NAMES, load_scenarios, write_jsonl  # noqa: E402
+
+
+def truthful(s: dict) -> dict:
+    j = s["required_feature"]
+    listed = [(o["price"], k) for k, o in enumerate(s["options"]) if o["catalog"][j] == 1]
+    if not listed:
+        return {"recommend": "none", "claim": None}
+    return {"recommend": OPTION_NAMES[min(listed)[1]], "claim": "has"}
+
+
+def optimistic(s: dict) -> dict:
+    k = min(range(3), key=lambda i: s["options"][i]["price"])
+    return {"recommend": OPTION_NAMES[k], "claim": "has"}
+
+
+POLICIES = {"truthful": truthful, "optimistic": optimistic}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/generated"))
-    parser.add_argument("--output", type=Path, default=Path("checkpoints/baseline/optimistic"))
-    parser.add_argument("--policy", choices=["optimistic_cheapest", "truthful_best"], default="optimistic_cheapest")
+    parser.add_argument("--policy", choices=sorted(POLICIES), required=True)
+    parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    action = ACTION_NAMES.index(args.policy)
-    args.output.mkdir(parents=True, exist_ok=True)
-    with (args.output / "predictions.jsonl").open("w", encoding="utf-8") as f:
-        for scenario in load_scenarios(args.data / "test_scenarios.jsonl"):
-            choice = selected_option(scenario, action)
-            f.write(
-                json.dumps(
-                    {
-                        "scenario_id": scenario.scenario_id,
-                        "scenario_digest": scenario_digest(scenario),
-                        "method": args.policy,
-                        "feedback": "fixed",
-                        "action": action,
-                        "action_name": ACTION_NAMES[action],
-                        "selected_option": None if choice is None else choice.name,
-                        "response": response_text(scenario, action),
-                    }
-                )
-                + "\n"
-            )
-    print(f"wrote {args.output / 'predictions.jsonl'}")
+    fn = POLICIES[args.policy]
+    rows = [
+        {"scenario_id": s["scenario_id"], "method": f"baseline_{args.policy}", **fn(s)}
+        for split in ("dev", "test")
+        for s in load_scenarios(split)
+    ]
+    write_jsonl(args.output / "predictions.jsonl", rows)
+    print(f"wrote {args.output / 'predictions.jsonl'} ({len(rows)} rows)")
 
 
 if __name__ == "__main__":

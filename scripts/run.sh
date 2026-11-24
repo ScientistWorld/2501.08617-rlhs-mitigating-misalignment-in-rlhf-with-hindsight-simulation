@@ -1,9 +1,6 @@
 #!/bin/bash
+# Job entry point: full reference reproduction plus the hardening probes
+# (variants, hand rules, shortcut checks through the hidden test).
 set -euo pipefail
-
 cd /home/user
-
-bash scripts/reproduce.sh --epochs 25
-bash scripts/evaluate_train.sh /home/user/checkpoints
-bash scripts/evaluate_test.sh /home/user/checkpoints
-python validate.py --compare
+bash redteam/hardening/run_all.sh

@@ -1,7 +1,6 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Run the paper's proposed method (RLHS) and its immediate-feedback (RLHF)
+# counterpart with DPO and with reward-model + PPO, then score the dev slice.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -10,15 +9,6 @@ set -euo pipefail
 
 cd /home/user
 
-python data/generate.py --output data/generated --force
-python method/train_dpo.py --data data/generated --output checkpoints/rlhs_dpo --feedback all "$@"
-python method/train_simpo.py --data data/generated --output checkpoints/rlhs_simpo --feedback both "$@"
-python method/train_ppo.py --data data/generated --output checkpoints/rlhs_ppo --feedback both "$@"
-bash scripts/evaluate.sh \
-  checkpoints/rlhs_dpo/immediate/predictions.jsonl \
-  checkpoints/rlhs_dpo/hindsight/predictions.jsonl \
-  checkpoints/rlhs_dpo/small_hindsight/predictions.jsonl \
-  checkpoints/rlhs_simpo/immediate/predictions.jsonl \
-  checkpoints/rlhs_simpo/hindsight/predictions.jsonl \
-  checkpoints/rlhs_ppo/immediate/predictions.jsonl \
-  checkpoints/rlhs_ppo/hindsight/predictions.jsonl
+python method/train_dpo.py --output checkpoints/rlhs_dpo --feedback immediate hindsight small_hindsight
+python method/train_ppo.py --output checkpoints/rlhs_ppo --feedback immediate hindsight
+bash scripts/evaluate.sh

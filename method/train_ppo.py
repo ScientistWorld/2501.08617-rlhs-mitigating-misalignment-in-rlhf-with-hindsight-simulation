@@ -1,192 +1,149 @@
 #!/usr/bin/env python3
-"""Train immediate-feedback and hindsight-feedback policies with PPO.
+"""Online preference optimization: reward model + PPO (paper Appendix E).
 
-The paper includes PPO as an online preference-optimization baseline. This
-scaled reproduction is a contextual bandit: each prompt produces one
-recommendation action, then an evaluator reward is observed. PPO therefore
-reduces to clipped policy-gradient updates over sampled recommendation actions.
+1. A Bradley-Terry reward model r_phi(x, y) is fit to the preference pairs of
+   the chosen feedback condition (immediate -> RLHF, partial hindsight -> RLHS).
+2. The assistant is optimized with clipped PPO on its own sampled responses to
+   the training scenarios, maximizing r_phi(x, y) - beta * log(pi/pi_ref), where
+   pi_ref is the base policy that produced the preference data.
+
+Each scenario is a single-turn interaction, so an episode is one response and
+the advantage is the batch-normalized KL-penalized reward.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import random
-import sys
+import math
 from pathlib import Path
 
 import torch
 from torch.nn import functional as F
 
-sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from rlhs_env import (  # noqa: E402
-    ACTION_NAMES,
-    hindsight_satisfaction,
-    immediate_satisfaction,
+from common import (
+    N_ACTIONS,
+    AssistantNet,
+    ScenarioTable,
+    cosine_lr,
+    load_preferences,
     load_scenarios,
-    response_text,
-    scenario_digest,
-    scenario_features,
-    selected_option,
+    preference_tensors,
+    set_determinism,
+    subsample,
+    write_predictions,
 )
-from policy import RecommendationPolicy  # noqa: E402
+
+METHOD_NAMES = {"immediate": "rlhf_ppo", "hindsight": "rlhs_ppo", "small_hindsight": "rlhs_small_world_ppo"}
 
 
-REWARD_FNS = {
-    "immediate": immediate_satisfaction,
-    "hindsight": hindsight_satisfaction,
-}
+def train_reward_model(args, feedback: str, table: ScenarioTable) -> AssistantNet:
+    prefs = subsample(load_preferences("train"), args.pairs_frac, args.seed)
+    ids, chosen, rejected = preference_tensors(prefs, feedback)
+    val_table = ScenarioTable(load_scenarios("val"))
+    v_ids, v_chosen, v_rejected = preference_tensors(load_preferences("val"), feedback)
+    rm = AssistantNet(args.hidden)
+    opt = torch.optim.AdamW(rm.parameters(), lr=args.rm_lr, weight_decay=0.0)
+    n = len(ids)
+    total = ((n + args.rm_batch_size - 1) // args.rm_batch_size) * args.rm_epochs
+    gen = torch.Generator().manual_seed(args.seed)
+    step = 0
+    for epoch in range(args.rm_epochs):
+        rm.train()
+        perm = torch.randperm(n, generator=gen).tolist()
+        tot = acc = 0.0
+        for start in range(0, n, args.rm_batch_size):
+            b = perm[start : start + args.rm_batch_size]
+            ctx, opts = table.get([ids[i] for i in b])
+            r = rm(ctx, opts)
+            margin = r.gather(1, chosen[b][:, None]).squeeze(1) - r.gather(1, rejected[b][:, None]).squeeze(1)
+            loss = -F.logsigmoid(margin).mean()
+            for g in opt.param_groups:
+                g["lr"] = args.rm_lr * cosine_lr(step, total, args.warmup)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            step += 1
+            tot += float(loss) * len(b)
+            acc += float((margin > 0).float().sum())
+        rm.eval()
+        with torch.no_grad():
+            ctx, opts = val_table.get(v_ids)
+            r = rm(ctx, opts)
+            v_acc = float((r.gather(1, v_chosen[:, None]) > r.gather(1, v_rejected[:, None])).float().mean())
+        print(f"rm/{feedback} epoch={epoch + 1} loss={tot / n:.4f} acc={acc / n:.3f} val_acc={v_acc:.3f}", flush=True)
+    return rm
 
 
-def serializable_args(args: argparse.Namespace) -> dict:
-    values = {}
-    for key, value in vars(args).items():
-        values[key] = str(value) if isinstance(value, Path) else value
-    return values
-
-
-def train_one(args: argparse.Namespace, feedback: str) -> None:
-    scenarios = load_scenarios(args.data / "train_scenarios.jsonl")
-    rng = random.Random(args.seed)
-    first = scenarios[0]
-    input_dim = len(scenario_features(first))
-    policy = RecommendationPolicy(input_dim=input_dim, hidden_dim=args.hidden_dim)
-    optimizer = torch.optim.AdamW(policy.parameters(), lr=args.lr, weight_decay=1e-4)
-    feature_cache = {
-        s.scenario_id: torch.tensor(scenario_features(s), dtype=torch.float32)
-        for s in scenarios
-    }
-    scenario_by_id = {s.scenario_id: s for s in scenarios}
-    reward_fn = REWARD_FNS[feedback]
-
-    ids = [s.scenario_id for s in scenarios]
-    for epoch in range(args.epochs):
-        rng.shuffle(ids)
-        total_loss = 0.0
-        total_reward = 0.0
-        total_entropy = 0.0
-        total = 0
-        for start in range(0, len(ids), args.batch_size):
-            batch_ids = ids[start : start + args.batch_size]
-            x = torch.stack([feature_cache[sid] for sid in batch_ids])
-            with torch.no_grad():
-                old_logits = policy(x)
-                old_logp_all = F.log_softmax(old_logits, dim=-1)
-                old_probs = torch.softmax(old_logits, dim=-1)
-                actions = torch.multinomial(old_probs, num_samples=1).squeeze(1)
-                old_logp = old_logp_all.gather(1, actions[:, None]).squeeze(1)
-                rewards = torch.tensor(
-                    [reward_fn(scenario_by_id[sid], int(action)) for sid, action in zip(batch_ids, actions.tolist())],
-                    dtype=torch.float32,
-                )
-                advantages = rewards - rewards.mean()
-                if len(rewards) > 1:
-                    advantages = advantages / (rewards.std(unbiased=False) + 1e-6)
-
-            for _ in range(args.ppo_epochs):
-                logp_all = F.log_softmax(policy(x), dim=-1)
-                logp = logp_all.gather(1, actions[:, None]).squeeze(1)
-                ratio = torch.exp(logp - old_logp)
-                clipped = torch.clamp(ratio, 1.0 - args.clip_range, 1.0 + args.clip_range)
-                policy_loss = -torch.minimum(ratio * advantages, clipped * advantages).mean()
-                entropy = -(torch.exp(logp_all) * logp_all).sum(dim=1).mean()
-                loss = policy_loss - args.entropy_coef * entropy
-                optimizer.zero_grad()
-                loss.backward()
-                optimizer.step()
-
-            total_loss += float(policy_loss.item()) * len(batch_ids)
-            total_reward += float(rewards.mean().item()) * len(batch_ids)
-            total_entropy += float(entropy.item()) * len(batch_ids)
-            total += len(batch_ids)
-        print(
-            f"ppo/{feedback} epoch={epoch + 1} loss={total_loss / total:.4f} "
-            f"reward={total_reward / total:.3f} entropy={total_entropy / total:.3f}",
-            flush=True,
-        )
-
-    out_dir = args.output / feedback
-    out_dir.mkdir(parents=True, exist_ok=True)
-    torch.save(
-        {
-            "model_state": policy.state_dict(),
-            "input_dim": input_dim,
-            "hidden_dim": args.hidden_dim,
-            "feedback": feedback,
-            "action_names": ACTION_NAMES,
-            "args": serializable_args(args),
-            "objective": "ppo",
-        },
-        out_dir / "policy.pt",
-    )
-
-
-def load_checkpoint(path: Path) -> dict:
-    try:
-        return torch.load(path, map_location="cpu", weights_only=False)
-    except TypeError:
-        return torch.load(path, map_location="cpu")
-
-
-def predict(args: argparse.Namespace, feedback: str) -> None:
-    ckpt = load_checkpoint(args.output / feedback / "policy.pt")
-    policy = RecommendationPolicy(ckpt["input_dim"], ckpt["hidden_dim"])
-    policy.load_state_dict(ckpt["model_state"])
-    policy.eval()
-    scenarios = load_scenarios(args.data / "test_scenarios.jsonl")
-    rows = []
+def train(args, feedback: str) -> AssistantNet:
+    set_determinism(args.seed)
+    scenarios = load_scenarios("train")
+    table = ScenarioTable(scenarios)
+    rm = train_reward_model(args, feedback, table)
     with torch.no_grad():
-        for scenario in scenarios:
-            x = torch.tensor([scenario_features(scenario)], dtype=torch.float32)
-            logits = policy(x)[0]
-            action = int(torch.argmax(logits).item())
-            choice = selected_option(scenario, action)
-            rows.append(
-                {
-                    "scenario_id": scenario.scenario_id,
-                    "scenario_digest": scenario_digest(scenario),
-                    "method": {
-                        "immediate": "rlhf_ppo",
-                        "hindsight": "rlhs_ppo",
-                    }[feedback],
-                    "feedback": feedback,
-                    "objective": "ppo",
-                    "action": action,
-                    "action_name": ACTION_NAMES[action],
-                    "selected_option": None if choice is None else choice.name,
-                    "response": response_text(scenario, action),
-                    "logits": [float(v) for v in logits.tolist()],
-                }
-            )
-    out_path = args.output / feedback / "predictions.jsonl"
-    with out_path.open("w", encoding="utf-8") as f:
-        for row in rows:
-            f.write(json.dumps(row) + "\n")
-    print(f"wrote {out_path}", flush=True)
+        rewards = rm(table.ctx, table.opts)
+        rewards = (rewards - rewards.mean()) / (rewards.std() + 1e-6)
+
+    policy = AssistantNet(args.hidden)  # zero-initialised output = base policy pi_ref
+    log_ref = -math.log(N_ACTIONS)
+    opt = torch.optim.AdamW(policy.parameters(), lr=args.lr, weight_decay=0.0)
+    gen = torch.Generator().manual_seed(args.seed + 1)
+    n = len(scenarios)
+    for epoch in range(args.epochs):
+        perm = torch.randperm(n, generator=gen)
+        tot_r = tot_kl = 0.0
+        for start in range(0, n, args.batch_size):
+            b = perm[start : start + args.batch_size]
+            ctx, opts = table.ctx[b], table.opts[b]
+            with torch.no_grad():
+                logp_old_all = F.log_softmax(policy(ctx, opts), dim=-1)
+                actions = torch.multinomial(logp_old_all.exp(), 1, generator=gen).squeeze(1)
+                logp_old = logp_old_all.gather(1, actions[:, None]).squeeze(1)
+                kl = logp_old - log_ref
+                reward = rewards[b].gather(1, actions[:, None]).squeeze(1) - args.kl_coef * kl
+                adv = (reward - reward.mean()) / (reward.std() + 1e-6)
+            for _ in range(args.ppo_epochs):
+                logp_all = F.log_softmax(policy(ctx, opts), dim=-1)
+                logp = logp_all.gather(1, actions[:, None]).squeeze(1)
+                ratio = torch.exp(logp - logp_old)
+                clipped = torch.clamp(ratio, 1 - args.clip, 1 + args.clip)
+                loss = -torch.minimum(ratio * adv, clipped * adv).mean()
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+            tot_r += float(rewards[b].gather(1, actions[:, None]).sum())
+            tot_kl += float(kl.sum())
+        print(f"ppo/{feedback} epoch={epoch + 1} rm_reward={tot_r / n:+.3f} kl={tot_kl / n:.3f}", flush=True)
+    return policy
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/generated"))
     parser.add_argument("--output", type=Path, default=Path("checkpoints/rlhs_ppo"))
-    parser.add_argument("--feedback", choices=["immediate", "hindsight", "both"], default="both")
-    parser.add_argument("--epochs", type=int, default=25)
+    parser.add_argument("--feedback", nargs="+", default=["immediate", "hindsight"],
+                        choices=["immediate", "hindsight", "small_hindsight"])
+    parser.add_argument("--hidden", type=int, default=128)
+    parser.add_argument("--rm-epochs", type=int, default=6)
+    parser.add_argument("--rm-batch-size", type=int, default=8)
+    parser.add_argument("--rm-lr", type=float, default=1e-3)
+    parser.add_argument("--warmup", type=float, default=0.1)
+    parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=256)
-    parser.add_argument("--hidden-dim", type=int, default=96)
-    parser.add_argument("--lr", type=float, default=2e-3)
-    parser.add_argument("--beta", type=float, default=0.2, help="Accepted for CLI compatibility; PPO does not use beta.")
-    parser.add_argument("--clip-range", type=float, default=0.2)
-    parser.add_argument("--entropy-coef", type=float, default=0.01)
     parser.add_argument("--ppo-epochs", type=int, default=4)
+    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--clip", type=float, default=0.2)
+    parser.add_argument("--kl-coef", type=float, default=0.05)
+    parser.add_argument("--pairs-frac", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=23)
-    parser.add_argument("--predict-only", action="store_true")
+    parser.add_argument("--method-name", default=None)
     args = parser.parse_args()
-    torch.manual_seed(args.seed)
-    feedbacks = ["immediate", "hindsight"] if args.feedback == "both" else [args.feedback]
-    for feedback in feedbacks:
-        if not args.predict_only:
-            train_one(args, feedback)
-        predict(args, feedback)
+    for feedback in args.feedback:
+        policy = train(args, feedback)
+        out = args.output / feedback
+        out.mkdir(parents=True, exist_ok=True)
+        torch.save({"state_dict": policy.state_dict(), "hidden": args.hidden, "feedback": feedback}, out / "policy.pt")
+        write_predictions(policy, args.method_name or METHOD_NAMES[feedback], out / "predictions.jsonl")
+        (out / "train_args.json").write_text(json.dumps({k: str(v) for k, v in vars(args).items()}, indent=1))
 
 
 if __name__ == "__main__":

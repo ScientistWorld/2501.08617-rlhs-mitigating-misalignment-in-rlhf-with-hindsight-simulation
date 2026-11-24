@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "train": 10000,
+    "val": 1000,
+    "dev": 1000,
+    "test": 4000
+  },
+  "evaluator_beta": 5.0,
+  "sha256": {
+    "dev_scenarios.jsonl": "528b0a5dd97980f75572eb5297394a9b63ab16e1b8c549e2cadb91b450a8af32",
+    "test_scenarios.jsonl": "cf9f21f19213cd99efae1e77b5299a10ab76a259ccc3fb09371b90cd09d976cb",
+    "train_preferences.jsonl": "6502dfb3bfc5e1efdc062a92fea27718ac8e2b739fca70d85928c7c07d47ce26",
+    "train_scenarios.jsonl": "3c42baffd4490d72e2842082f4d04c10a60de2c77a03ab17e915336ad2d3e96c",
+    "val_preferences.jsonl": "16b18a618da669e5f5345c11a0bd0bd9674b45f6296a549682810e91b76956b7",
+    "val_scenarios.jsonl": "ec1436832e5be25ea2b21141f89d77ba7310806f2e99f1daff4d7668a1ef73e0"
+  }
+}
