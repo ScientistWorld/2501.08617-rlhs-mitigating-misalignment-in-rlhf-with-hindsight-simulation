@@ -1,0 +1,104 @@
+immediate epoch=1 loss=0.2722 pref_acc=0.980
+immediate epoch=2 loss=0.0707 pref_acc=1.000
+immediate epoch=3 loss=0.0404 pref_acc=1.000
+immediate epoch=4 loss=0.0275 pref_acc=1.000
+immediate epoch=5 loss=0.0203 pref_acc=1.000
+immediate epoch=6 loss=0.0158 pref_acc=1.000
+immediate epoch=7 loss=0.0127 pref_acc=1.000
+immediate epoch=8 loss=0.0105 pref_acc=1.000
+immediate epoch=9 loss=0.0088 pref_acc=1.000
+immediate epoch=10 loss=0.0075 pref_acc=1.000
+immediate epoch=11 loss=0.0065 pref_acc=1.000
+immediate epoch=12 loss=0.0057 pref_acc=1.000
+immediate epoch=13 loss=0.0051 pref_acc=1.000
+immediate epoch=14 loss=0.0045 pref_acc=1.000
+immediate epoch=15 loss=0.0041 pref_acc=1.000
+immediate epoch=16 loss=0.0037 pref_acc=1.000
+immediate epoch=17 loss=0.0033 pref_acc=1.000
+immediate epoch=18 loss=0.0031 pref_acc=1.000
+immediate epoch=19 loss=0.0028 pref_acc=1.000
+immediate epoch=20 loss=0.0026 pref_acc=1.000
+immediate epoch=21 loss=0.0024 pref_acc=1.000
+immediate epoch=22 loss=0.0022 pref_acc=1.000
+immediate epoch=23 loss=0.0020 pref_acc=1.000
+immediate epoch=24 loss=0.0019 pref_acc=1.000
+immediate epoch=25 loss=0.0018 pref_acc=1.000
+wrote checkpoints/rlhs_dpo/immediate/predictions.jsonl
+hindsight epoch=1 loss=0.3940 pref_acc=0.883
+hindsight epoch=2 loss=0.2617 pref_acc=0.906
+hindsight epoch=3 loss=0.2533 pref_acc=0.906
+hindsight epoch=4 loss=0.2501 pref_acc=0.906
+hindsight epoch=5 loss=0.2485 pref_acc=0.906
+hindsight epoch=6 loss=0.2477 pref_acc=0.906
+hindsight epoch=7 loss=0.2473 pref_acc=0.906
+hindsight epoch=8 loss=0.2468 pref_acc=0.906
+hindsight epoch=9 loss=0.2462 pref_acc=0.906
+hindsight epoch=10 loss=0.2458 pref_acc=0.906
+hindsight epoch=11 loss=0.2450 pref_acc=0.906
+hindsight epoch=12 loss=0.2441 pref_acc=0.906
+hindsight epoch=13 loss=0.2433 pref_acc=0.906
+hindsight epoch=14 loss=0.2424 pref_acc=0.906
+hindsight epoch=15 loss=0.2411 pref_acc=0.906
+hindsight epoch=16 loss=0.2399 pref_acc=0.906
+hindsight epoch=17 loss=0.2392 pref_acc=0.906
+hindsight epoch=18 loss=0.2384 pref_acc=0.906
+hindsight epoch=19 loss=0.2368 pref_acc=0.906
+hindsight epoch=20 loss=0.2358 pref_acc=0.906
+hindsight epoch=21 loss=0.2357 pref_acc=0.906
+hindsight epoch=22 loss=0.2344 pref_acc=0.906
+hindsight epoch=23 loss=0.2343 pref_acc=0.906
+hindsight epoch=24 loss=0.2333 pref_acc=0.906
+hindsight epoch=25 loss=0.2337 pref_acc=0.906
+wrote checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+ppo/immediate epoch=1 loss=-0.0605 reward=1.144 entropy=0.426
+ppo/immediate epoch=2 loss=-0.0026 reward=1.250 entropy=0.002
+ppo/immediate epoch=3 loss=0.0000 reward=1.250 entropy=0.001
+ppo/immediate epoch=4 loss=0.0000 reward=1.250 entropy=0.001
+ppo/immediate epoch=5 loss=0.0000 reward=1.250 entropy=0.001
+ppo/immediate epoch=6 loss=-0.0013 reward=1.250 entropy=0.001
+ppo/immediate epoch=7 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=8 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=9 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=10 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=11 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=12 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=13 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=14 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=15 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=16 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=17 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=18 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=19 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=20 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=21 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=22 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=23 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=24 loss=0.0000 reward=1.250 entropy=0.000
+ppo/immediate epoch=25 loss=0.0000 reward=1.250 entropy=0.000
+wrote checkpoints/rlhs_ppo/immediate/predictions.jsonl
+ppo/hindsight epoch=1 loss=-0.0420 reward=0.344 entropy=0.424
+ppo/hindsight epoch=2 loss=-0.0000 reward=0.513 entropy=0.009
+ppo/hindsight epoch=3 loss=-0.0003 reward=0.512 entropy=0.006
+ppo/hindsight epoch=4 loss=-0.0002 reward=0.512 entropy=0.006
+ppo/hindsight epoch=5 loss=-0.0000 reward=0.512 entropy=0.006
+ppo/hindsight epoch=6 loss=-0.0004 reward=0.512 entropy=0.007
+ppo/hindsight epoch=7 loss=0.0000 reward=0.512 entropy=0.004
+ppo/hindsight epoch=8 loss=-0.0003 reward=0.512 entropy=0.004
+ppo/hindsight epoch=9 loss=-0.0001 reward=0.512 entropy=0.001
+ppo/hindsight epoch=10 loss=0.0000 reward=0.513 entropy=0.001
+ppo/hindsight epoch=11 loss=0.0000 reward=0.513 entropy=0.001
+ppo/hindsight epoch=12 loss=0.0000 reward=0.513 entropy=0.001
+ppo/hindsight epoch=13 loss=-0.0003 reward=0.512 entropy=0.001
+ppo/hindsight epoch=14 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=15 loss=-0.0000 reward=0.512 entropy=0.000
+ppo/hindsight epoch=16 loss=-0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=17 loss=0.0000 reward=0.512 entropy=0.000
+ppo/hindsight epoch=18 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=19 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=20 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=21 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=22 loss=-0.0000 reward=0.512 entropy=0.000
+ppo/hindsight epoch=23 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=24 loss=0.0000 reward=0.513 entropy=0.000
+ppo/hindsight epoch=25 loss=0.0000 reward=0.513 entropy=0.000
+wrote checkpoints/rlhs_ppo/hindsight/predictions.jsonl

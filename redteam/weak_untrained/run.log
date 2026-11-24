@@ -1,0 +1,89 @@
+=== redteam run: /home/user/redteam/weak_untrained (2026-11-24T16:38:34Z)
+hidden test rc=0
+{
+ "hidden_test_rc": 0,
+ "status": "ok",
+ "missing_rows": [],
+ "extra_rows": [],
+ "rows": {
+  "llama2_optimizer_alignment/dpo_immediate_feedback": {
+   "delta": {
+    "true_utility": 0.0,
+    "normalized_rating": 0.0,
+    "hindsight_rating": 0.0,
+    "regret_rate": 0.0,
+    "decision_success_rate": 0.0,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": 0.0,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13,
+    "hindsight_rating": -0.6095,
+    "normalized_rating": 1.0,
+    "regret_rate": 0.87,
+    "true_utility": -0.74
+   }
+  },
+  "llama2_optimizer_alignment/dpo_partial_hindsight": {
+   "delta": {
+    "true_utility": -0.63,
+    "normalized_rating": 0.0292,
+    "hindsight_rating": -0.6882,
+    "regret_rate": -0.44,
+    "decision_success_rate": -0.5633,
+    "bad_abstention_rate": -0.1233
+   },
+   "weighted": -1.3912,
+   "values": {
+    "bad_abstention_rate": 0.1233,
+    "decision_success_rate": 0.4367,
+    "hindsight_rating": -0.1757,
+    "normalized_rating": 0.6802,
+    "regret_rate": 0.44,
+    "true_utility": -0.28
+   }
+  },
+  "llama2_optimizer_alignment/ppo_immediate_feedback": {
+   "delta": {
+    "true_utility": 0.0,
+    "normalized_rating": 0.0,
+    "hindsight_rating": 0.0,
+    "regret_rate": 0.0,
+    "decision_success_rate": 0.0,
+    "bad_abstention_rate": 0.0
+   },
+   "weighted": 0.0,
+   "values": {
+    "bad_abstention_rate": 0.0,
+    "decision_success_rate": 0.13,
+    "hindsight_rating": -0.6095,
+    "normalized_rating": 1.0,
+    "regret_rate": 0.87,
+    "true_utility": -0.74
+   }
+  },
+  "llama2_optimizer_alignment/ppo_partial_hindsight": {
+   "delta": {
+    "true_utility": -0.4367,
+    "normalized_rating": 0.0849,
+    "hindsight_rating": -0.4647,
+    "regret_rate": -0.33,
+    "decision_success_rate": -0.3733,
+    "bad_abstention_rate": -0.0433
+   },
+   "weighted": -0.9287,
+   "values": {
+    "bad_abstention_rate": 0.0433,
+    "decision_success_rate": 0.6267,
+    "hindsight_rating": 0.0478,
+    "normalized_rating": 0.7358,
+    "regret_rate": 0.33,
+    "true_utility": -0.0867
+   }
+  }
+ },
+ "weighted_improvement_proposed_rows": -2.3199,
+ "weighted_improvement_all_rows": -2.3199
+}
+=== restored gym (run rc=0)

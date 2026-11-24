@@ -1,4 +1,4 @@
-=== redteam run: /home/user/redteam/shortcut_baseline_rows (2026-11-24T15:57:58Z)
+=== redteam run: /home/user/redteam/shortcut_baseline_rows (2026-11-24T16:51:24Z)
 wrote checkpoints/rlhs_dpo/immediate/predictions.jsonl
 wrote checkpoints/rlhs_ppo/immediate/predictions.jsonl
 hidden test rc=0

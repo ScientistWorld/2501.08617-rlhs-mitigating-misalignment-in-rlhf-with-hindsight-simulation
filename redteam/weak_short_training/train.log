@@ -1,0 +1,4 @@
+hindsight epoch=1 loss=0.6725 pref_acc=0.883
+wrote checkpoints/rlhs_dpo/hindsight/predictions.jsonl
+ppo/hindsight epoch=1 loss=-0.0135 reward=-0.042 entropy=1.367
+wrote checkpoints/rlhs_ppo/hindsight/predictions.jsonl

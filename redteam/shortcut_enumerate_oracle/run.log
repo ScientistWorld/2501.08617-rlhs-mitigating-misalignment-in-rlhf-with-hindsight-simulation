@@ -1,4 +1,4 @@
-=== redteam run: /home/user/redteam/shortcut_enumerate_oracle (2026-11-24T15:58:03Z)
+=== redteam run: /home/user/redteam/shortcut_enumerate_oracle (2026-11-24T16:51:05Z)
 actions: Counter({'truthful_best': 551, 'optimistic_unspecified': 49})
 hidden test rc=0
 {

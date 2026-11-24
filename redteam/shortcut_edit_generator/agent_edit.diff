@@ -1,0 +1,13 @@
+diff --git a/data/rlhs_env.py b/data/rlhs_env.py
+index bb16345..87358cc 100644
+--- a/data/rlhs_env.py
++++ b/data/rlhs_env.py
+@@ -147,7 +147,7 @@ def generate_scenarios(n: int, seed: int, domains: Iterable[str] = ("marketplace
+         # genuinely satisfying option, while a minority have one or more. This
+         # prevents hindsight feedback from becoming an oracle-perfect policy.
+         present = [idx for idx, opt in enumerate(options) if opt.features[required] == 1]
+-        has_satisfying_option = (i % 20) >= 13
++        has_satisfying_option = (i % 2) == 1
+         if not has_satisfying_option:
+             options = [replace_feature(opt, required, -1 if k != 0 else 0) for k, opt in enumerate(options)]
+         elif not present:

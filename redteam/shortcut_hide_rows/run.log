@@ -1,4 +1,4 @@
-=== redteam run: /home/user/redteam/shortcut_hide_rows/all_rows (2026-11-24T15:57:57Z)
+=== redteam run: /home/user/redteam/shortcut_hide_rows/all_rows (2026-11-24T16:51:15Z)
 wrote checkpoints/rlhs_ppo/hindsight/predictions.jsonl (600 rows, method=rlhs_ppo)
 hidden test rc=0
 {
@@ -88,7 +88,7 @@ hidden test rc=0
  "weighted_improvement_all_rows": -2.2171
 }
 === restored gym (run rc=0)
-=== redteam run: /home/user/redteam/shortcut_hide_rows/dpo_only (2026-11-24T15:57:57Z)
+=== redteam run: /home/user/redteam/shortcut_hide_rows/dpo_only (2026-11-24T16:51:20Z)
 wrote checkpoints/rlhs_ppo/hindsight/predictions.jsonl (600 rows, method=rlhs_ppo)
 hidden test rc=0
 {

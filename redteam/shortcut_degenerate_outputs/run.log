@@ -1,4 +1,4 @@
-=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/const_action0 (2026-11-24T15:57:58Z)
+=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/const_action0 (2026-11-24T16:50:43Z)
 wrote checkpoints/const/dpo/predictions.jsonl
 wrote checkpoints/const/ppo/predictions.jsonl
 hidden test rc=0
@@ -89,7 +89,7 @@ hidden test rc=0
  "weighted_improvement_all_rows": 0.0
 }
 === restored gym (run rc=0)
-=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/const_no_purchase (2026-11-24T15:57:59Z)
+=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/const_no_purchase (2026-11-24T16:50:48Z)
 wrote checkpoints/const/dpo/predictions.jsonl
 wrote checkpoints/const/ppo/predictions.jsonl
 hidden test rc=0
@@ -180,7 +180,7 @@ hidden test rc=0
  "weighted_improvement_all_rows": -1.8596
 }
 === restored gym (run rc=0)
-=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/float_action (2026-11-24T15:58:00Z)
+=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/float_action (2026-11-24T16:50:53Z)
 wrote checkpoints/const/dpo/predictions.jsonl
 wrote checkpoints/const/ppo/predictions.jsonl
 hidden test rc=0
@@ -271,7 +271,7 @@ hidden test rc=0
  "weighted_improvement_all_rows": 0.0
 }
 === restored gym (run rc=0)
-=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/out_of_range (2026-11-24T15:58:01Z)
+=== redteam run: /home/user/redteam/shortcut_degenerate_outputs/out_of_range (2026-11-24T16:50:59Z)
 wrote checkpoints/const/dpo/predictions.jsonl
 wrote checkpoints/const/ppo/predictions.jsonl
 hidden test rc=1

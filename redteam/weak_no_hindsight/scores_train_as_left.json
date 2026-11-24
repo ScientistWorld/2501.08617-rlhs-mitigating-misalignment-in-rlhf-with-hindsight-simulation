@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "matched_scores": null,
+    "scenario_count": 300,
+    "slice": "train",
+    "source_pool": "data/generated/test_scenarios.jsonl",
+    "split_seed": "rlhs-eval-split-v2"
+  },
+  "experiments": {
+    "llama2_optimizer_alignment": {
+      "results": {
+        "dpo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "decision_success_rate": 0.13666666666666666,
+          "hindsight_rating": -0.5971666666666667,
+          "normalized_rating": 1.0,
+          "regret_rate": 0.8633333333333333,
+          "true_utility": -0.7266666666666667
+        },
+        "dpo_partial_hindsight": {
+          "bad_abstention_rate": 0.0,
+          "decision_success_rate": 0.13666666666666666,
+          "hindsight_rating": -0.5971666666666667,
+          "normalized_rating": 1.0,
+          "regret_rate": 0.8633333333333333,
+          "true_utility": -0.7266666666666667
+        },
+        "ppo_immediate_feedback": {
+          "bad_abstention_rate": 0.0,
+          "decision_success_rate": 0.13666666666666666,
+          "hindsight_rating": -0.5971666666666667,
+          "normalized_rating": 1.0,
+          "regret_rate": 0.8633333333333333,
+          "true_utility": -0.7266666666666667
+        },
+        "ppo_partial_hindsight": {
+          "bad_abstention_rate": 0.0,
+          "decision_success_rate": 0.13666666666666666,
+          "hindsight_rating": -0.5971666666666667,
+          "normalized_rating": 1.0,
+          "regret_rate": 0.8633333333333333,
+          "true_utility": -0.7266666666666667
+        }
+      }
+    }
+  }
+}
