@@ -18,8 +18,8 @@
   },
   "reproduction": {
     "milestone": "secondary_claims",
-    "status": "done",
-    "error": null,
+    "status": "error",
+    "error": "rc=1: You've hit your 5-hour limit \u00b7 resets 7pm (UTC); You've hit your 5-hour limit \u00b7 resets 7pm (UTC)",
     "scaffold": "claude-code",
     "model": "claude-opus-5-5",
     "profile": "claude-opus-5.5-xhigh",
@@ -29,26 +29,25 @@
     "current_iteration_gpu_hours_used": 0.0,
     "total_gpu_hours_used": 0.0,
     "current_iteration_cpu_hours_used": 0.584,
-    "total_cpu_hours_used": 5.925,
+    "total_cpu_hours_used": 6.509,
     "gpu_budget": 15,
-    "duration_sec": 16503.2,
-    "cost_usd": 17.028,
-    "input_tokens": 29155980,
-    "output_tokens": 256766,
-    "cached_input_tokens": 33452487,
-    "cache_creation_tokens": 171803,
+    "duration_sec": 17203.2,
+    "cost_usd": 20.476,
+    "input_tokens": 29156020,
+    "output_tokens": 325969,
+    "cached_input_tokens": 35772652,
+    "cache_creation_tokens": 371678,
     "reasoning_tokens": 0,
-    "total_input_tokens": 35387246,
-    "num_turns": 863,
-    "duration_api_ms": 3074390,
-    "num_runs": 15,
-    "iteration_count": 14,
+    "total_input_tokens": 37907326,
+    "num_turns": 887,
+    "duration_api_ms": 3766998,
+    "num_runs": 16,
+    "iteration_count": 15,
     "workflow": "standard",
-    "workflow_step": 9,
-    "total_gpu_jobs": 52,
+    "workflow_step": 10,
+    "total_gpu_jobs": 54,
     "time_breakdown": {
-      "working": 630.9508843421936,
-      "waiting": 3311.6016144752502
+      "working": 697.3505349159241
     }
   },
   "agents": [
@@ -1348,6 +1347,75 @@
       "tool_uses": {
         "Bash": 45,
         "Write": 4
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "6ad2ae33-6ad",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu,gpu-cpu-test",
+          "hive_job_id": "f659a4f2",
+          "status": "running",
+          "returncode": null,
+          "duration_sec": null,
+          "submitted_at": 1795535911.6092849,
+          "started_at": 1795535916.6747286,
+          "completed_at": null
+        },
+        {
+          "run_id": "87211ecb-fd0",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "b5bec9f9",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 2102.1,
+          "submitted_at": 1795537172.6360636,
+          "started_at": 1795537177.8018794,
+          "completed_at": 1795539279.8678422
+        }
+      ],
+      "progress_log": "### [2026-06-18 19:35] - core_claim\n- Existing digest-checked reproduction trains immediate-feedback DPO and hindsight-feedback DPO end to end.\n- Current scores show hindsight-feedback DPO improves true utility over immediate-feedback DPO on the scaled consultancy benchmark.\n- Added a Table 4-style small-world-model hindsight ablation for the next compute run.\n\n### [2026-06-18 19:45] - core_claim_plus\n- Job `07ecfe3d-42d` completed the extended scaled reproduction and passed `python validate.py --compare`.\n- Trained the added small-world-model hindsight DPO condition end to end.\n- The world-model ablation now shows both large-world and small-world hindsight feedback improve true utility over immediate-feedback DPO while lowering immediate normalized rating, matching the paper's claimed trade-off direction.\n\n### [2026-06-18 20:20] - secondary_claims\n- Job `2220c9dc-139` completed the SimPO-extended reproduction and passed `python validate.py --compare`.\n- SimPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.\n- A later stricter paper-consistency check found SimPO-PHS too strong relative to the paper, so SimPO is retained as a diagnostic implementation rather than scored milestone evidence.\n\n### [2026-06-18 20:24] - secondary_claims\n- Job `b0a72ba6-b72` completed the PPO-extended reproduction and passed `python validate.py --compare`.\n- PPO immediate-feedback and partial-hindsight rows were produced under `llama2_optimizer_alignment`.\n- External validation later rejected the scaled SimPO-PHS and small-world hindsight rows as too strong relative to the paper; those rows remain diagnostics rather than scored milestone evidence.\n\n### [2026-06-18 21:10] - none\n- Integrity audit found the previous implementation encoded immediate and hindsight rewards too directly from fixed action labels.\n- Reworked the scaled environment so feedback is produced through assistant response claims, simulated user decisions, independent world outcome revelation, and immediate versus hindsight evaluator ratings.\n- Narrowed the canonical scored target to the DPO/PPO optimizer-alignment experiment actually reproduced by the package and added constraint metrics to `scores.json`.\n- Prepared a full `scripts/run.sh` rerun to regenerate data, train methods, evaluate train/test splits, and run validation.\n\n### [2026-06-18 21:35] - secondary_claims\n- Final verification confirmed that regenerating the procedural scenarios and preference files after the feedback-pipeline correction is byte-identical to the artifacts used by the existing successful runs.\n- Canonical, train-slice, and held-out test scores now agree on the same scored experiment and method keys.\n- Method-agnostic documentation was cleaned to remove optimizer and implementation details from from-scratch guidance.\n- `python validate.py --compare` passes with DPO and PPO immediate-feedback versus outcome-aware rows, supporting the core claim and an additional optimizer setting.\n\n### [2026-06-18 21:45] - secondary_claims\n- Added a pruned snapshot of the official SafeRoboticsLab/RLHS repository at commit `ff2028e33a8c868b89eb3f6dc94c442ec082b8a7`.\n- Removed upstream generated datasets, figures, nested git metadata, and vendored third-party training source before committing the snapshot.\n- Prepared a CPU verification rerun to confirm the packaged workspace still reproduces and validates after the source-reference addition.\n\n### [2026-06-18 22:05] - secondary_claims\n- Completed final verification of method separation, scoring incentives, train/test evaluators, download portability, and reproduced scores.\n- Cleaned method-safe documentation and removed tracked generated workflow artifacts.\n- `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh checkpoints`, `bash scripts/evaluate_test.sh checkpoints`, and `python validate.py --compare` all pass."
+    },
+    {
+      "scaffold": "claude-code",
+      "model": "claude-opus-5-5",
+      "profile": "claude-opus-5.5-xhigh",
+      "effort": "xhigh",
+      "role": "hardener",
+      "is_iteration": true,
+      "iteration": 11,
+      "workflow": "standard",
+      "workflow_step": 10,
+      "started_at": 1795539417.5205512,
+      "finished_at": 1795540117.4789436,
+      "duration_sec": 700.0,
+      "blocked_sec": 0.0,
+      "status": "error",
+      "error": "rc=1: You've hit your 5-hour limit \u00b7 resets 7pm (UTC); You've hit your 5-hour limit \u00b7 resets 7pm (UTC)",
+      "milestone": "secondary_claims",
+      "gpu_budget": 15,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.584,
+      "time_breakdown": {
+        "working": 697.3505349159241
+      },
+      "cost_usd": 3.4472530000000003,
+      "input_tokens": 40,
+      "output_tokens": 69203,
+      "cached_input_tokens": 2320165,
+      "cache_creation_tokens": 199875,
+      "reasoning_tokens": null,
+      "total_input_tokens": 2520080,
+      "num_turns": 24,
+      "duration_api_ms": 692608,
+      "tool_uses": {
+        "Bash": 21,
+        "Read": 2
       },
       "gpu_jobs": [
         {
